@@ -1,5 +1,4 @@
 ---
-vis---
 title: "Incendios en una grilla"
 subtitle: "Trabajo práctico 06"
 ---
