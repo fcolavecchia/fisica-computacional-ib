@@ -39,10 +39,11 @@ a temas abiertos al final de la cursada. Por ejemplo:
 
 ## Entrega
 
-Cada trabajo práctico se entrega **a la cátedra** como un tag de git. La
-cátedra lo revisa en dos pasos:
+Para cada trabajo práctico se considera entregado el último commit subido al
+repositorio antes del horario límite indicado por la cátedra. La cátedra lo
+revisa en dos pasos:
 
-1. **Un script** clona el tag, instala el entorno, corre los tests y regenera
+1. **Un script** obtiene el commit entregado, instala el entorno, corre los tests y regenera
    los resultados citados en `lab.md`.
 2. **Lectura docente** con la [rúbrica](04-evaluacion.md).
 

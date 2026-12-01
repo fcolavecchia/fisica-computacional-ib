@@ -150,11 +150,13 @@ Formato y reglas en [Trabajo con IA](02-trabajo-con-ia.md).
 
 ## Entrega
 
-Una entrega es un **tag de git** sobre un commit que cumple dos condiciones:
+La entrega es el **último commit subido al repositorio antes del horario límite**
+indicado por la cátedra. Recuerden hacer `git push`: los cambios que sólo estén
+en su computadora no se revisan. El commit entregado debe cumplir dos condiciones:
 
 - `uv run pytest` termina sin fallas inesperadas. Un test que documenta una
   falla conocida se marca con `@pytest.mark.xfail(reason="...")` y se explica
   en `lab.md`.
 - Cada resultado citado en `lab.md` se regenera con su script.
 
-Lo que no está en el tag no se revisa.
+Lo que no esté en ese commit no se revisa.

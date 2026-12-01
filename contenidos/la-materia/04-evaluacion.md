@@ -87,10 +87,10 @@ en la medida en que afecta la claridad, la corrección y la reproducibilidad.
 
 | Nivel        | Qué se ve                                                                                     |
 | ------------ | --------------------------------------------------------------------------------------------- |
-| Insuficiente | Los resultados no se regeneran desde el tag entregado.                                        |
+| Insuficiente | Los resultados no se regeneran desde el commit entregado.                                     |
 | Suficiente   | `uv run pytest` pasa y los resultados principales salen de un comando.                        |
 | Bueno        | Todo resultado citado tiene script, semilla y commit.                                         |
-| Muy bueno    | El script de la cátedra regenera todos los resultados citados desde el tag, sin intervención. |
+| Muy bueno    | El script de la cátedra regenera todos los resultados citados desde el commit, sin intervención. |
 
 ### Comunicación
 

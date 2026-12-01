@@ -31,6 +31,10 @@ limitaciones.
   camino mínimo, qué parte del frente es del fuego y qué parte de la grilla,
   focos en un mapa generado, auditoría de informes y pavesas.
 
+- [Rayos en un medio de índice variable](08-rayos-gradiente/index.md):
+  candidato para el examen final, individual; integrador de rayos, cuadratura
+  independiente y distancia a la que empieza un espejismo.
+
 Los enlaces a los repositorios de trabajo aparecen en la página de cada
 actividad. En la actividad inicial y el TP 01, cada estudiante crea un
 repositorio privado a partir del template público. En el TP 02, también
