@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 490" role="img" aria-labelledby="title desc">
+  <title id="title">Vectores asociados a un rayo en un medio con índice n(y)</title>
+  <desc id="desc">Un rayo curvo, con una flecha que indica su sentido de avance, desciende hacia la derecha y se curva hacia arriba. En un punto P se muestran el vector posición desde el origen, el vector tangente unitario y el momento, ambos en la dirección del rayo, y el gradiente del índice, vertical hacia arriba. El ángulo theta se mide entre la horizontal y la tangente. Una flecha indica que el índice crece con la altura.</desc>
+  <defs>
+    <marker id="axis" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L10 5 L0 10 Z" fill="#64748b"/></marker>
+    <marker id="position" markerWidth="12" markerHeight="12" refX="11" refY="6" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L12 6 L0 12 Z" fill="#475569"/></marker>
+    <marker id="tangent" markerWidth="13" markerHeight="13" refX="12" refY="6.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L13 6.5 L0 13 Z" fill="#0f172a"/></marker>
+    <marker id="momentum" markerWidth="13" markerHeight="13" refX="12" refY="6.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L13 6.5 L0 13 Z" fill="#2563eb"/></marker>
+    <marker id="ray" markerWidth="14" markerHeight="14" refX="13" refY="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L14 7 L0 14 Z" fill="#172033"/></marker>
+    <marker id="gradient" markerWidth="13" markerHeight="13" refX="12" refY="6.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L13 6.5 L0 13 Z" fill="#c2413a"/></marker>
+  </defs>
+  <rect width="940" height="490" fill="white"/>
+  <g font-family="system-ui, sans-serif" fill="#172033">
+    <g stroke="#e2e8f0" stroke-width="1.5" stroke-dasharray="5 7">
+      <path d="M105 105 H750 M105 175 H750 M105 245 H750 M105 315 H750"/>
+    </g>
+    <path d="M110 405 H760 M110 405 V55" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#axis)"/>
+    <text x="763" y="410" font-size="20" fill="#475569">x</text>
+    <text x="99" y="50" font-size="20" fill="#475569">y</text>
+    <text x="91" y="428" font-size="17" fill="#475569">O</text>
+
+    <path d="M180 80 C225 175 320 250 420 290 C540 338 635 355 725 340" fill="none" stroke="#172033" stroke-width="3.5" marker-end="url(#ray)"/>
+    <text x="196" y="84" font-size="19" fill="#172033">rayo</text>
+    <path d="M110 405 L420 290" fill="none" stroke="#475569" stroke-width="2.5" marker-end="url(#position)"/>
+    <text x="228" y="327" font-size="20" fill="#475569">r(s)</text>
+
+    <path d="M420 290 H590" fill="none" stroke="#64748b" stroke-width="1.7" stroke-dasharray="6 6"/>
+    <path d="M480 290 A60 60 0 0 1 475.7 312.3" fill="none" stroke="#64748b" stroke-width="1.8"/>
+    <text x="487" y="311" font-size="20" font-style="italic" fill="#475569">θ</text>
+    <path d="M420 290 V165" fill="none" stroke="#c2413a" stroke-width="3" marker-end="url(#gradient)"/>
+    <text x="431" y="171" font-size="21" font-weight="600" fill="#c2413a">∇n</text>
+    <path d="M420 290 L633 375.2" fill="none" stroke="#2563eb" stroke-width="5" marker-end="url(#momentum)"/>
+    <path d="M420 290 L551 342.4" fill="none" stroke="#0f172a" stroke-width="3" marker-end="url(#tangent)"/>
+    <circle cx="420" cy="290" r="5" fill="#0f172a"/>
+    <text x="401" y="279" font-size="18" font-weight="700">P</text>
+    <text x="460" y="353" font-size="19" fill="#0f172a">dr/ds</text>
+    <text x="555" y="397" font-size="19" fill="#2563eb">p = n dr/ds</text>
+
+    <path d="M815 325 V125" fill="none" stroke="#64748b" stroke-width="2.5" marker-end="url(#axis)"/>
+    <text x="830" y="213" font-size="20" fill="#475569">n(y)</text>
+    <text x="830" y="237" font-size="15" fill="#64748b">crece</text>
+    <text x="110" y="461" font-size="15" fill="#475569">Esquema sin escala: se exageran la curvatura y la diferencia de longitud entre p y dr/ds.</text>
+  </g>
+</svg>

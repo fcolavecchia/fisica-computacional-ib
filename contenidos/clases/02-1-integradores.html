@@ -1,0 +1,1786 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es" xml:lang="es"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.5.57">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Orden, estabilidad y estructura – Física Computacional</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { display: inline-block; text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<link href="../../contenidos/clases/03-1-colisiones.html" rel="next">
+<link href="../../contenidos/clases/01-1-implicitos.html" rel="prev">
+<script src="../../site_libs/quarto-html/quarto.js"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap.min.css" rel="stylesheet" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Sin resultados",
+    "search-matching-documents-text": "documentos encontrados",
+    "search-copy-link-title": "Copiar el enlace en la búsqueda",
+    "search-hide-matches-text": "Ocultar resultados adicionales",
+    "search-more-match-text": "resultado adicional en este documento",
+    "search-more-matches-text": "resultados adicionales en este documento",
+    "search-clear-button-title": "Borrar",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancelar",
+    "search-submit-button-title": "Enviar",
+    "search-label": "Buscar"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN") {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-sidebar docked nav-fixed">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">Física Computacional</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Buscar"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Navegación de palanca" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../index.html"> 
+<span class="menu-text">Inicio</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/fcolavecchia/fisica-computacional-ib"> <i class="bi bi-github" role="img" aria-label="Repositorio en GitHub">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../contenidos/clases/00-1-apertura-navier-stokes.html">Clases</a></li><li class="breadcrumb-item"><a href="../../contenidos/clases/02-1-integradores.html">Orden, estabilidad y estructura</a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../contenidos/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">La materia</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false" aria-label="Alternar sección">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../contenidos/la-materia/01-organizacion.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Organización</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../contenidos/la-materia/02-trabajo-con-ia.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Trabajo con IA</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../contenidos/la-materia/03-entrega-tps.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Paquete de afirmación</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../contenidos/la-materia/04-evaluacion.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Evaluación</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../contenidos/la-materia/05-grupos-y-revision.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Grupos y presentaciones</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../contenidos/la-materia/06-instalacion.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Instalación</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../contenidos/la-materia/07-modelos.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Modelos de IA en VS Code</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../contenidos/la-materia/08-merge-how-to.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Cómo trabajar en grupo y resolver un merge</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Clases</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Alternar sección">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../contenidos/clases/00-1-apertura-navier-stokes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">De Newton a Navier–Stokes a IA</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../contenidos/clases/00-2-euler.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">De Newton al método de Euler</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../contenidos/clases/01-1-implicitos.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Euler implícito: calcular el estado siguiente</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../contenidos/clases/02-1-integradores.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Orden, estabilidad y estructura</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../contenidos/clases/03-1-colisiones.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Colisiones y dispersión de Rutherford</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../contenidos/clases/04-1-n-cuerpos.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Tres cuerpos, caos y N cuerpos gravitatorios</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../contenidos/clases/05-1-dinamica-molecular.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Dinámica molecular</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../contenidos/clases/06-1-monte-carlo.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Monte Carlo y Metropolis</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../contenidos/clases/07-1-markov-agentes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Cadenas de Markov y modelos de agentes</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../contenidos/clases/08-1-difusion.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Ecuación de difusión y FTCS</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../contenidos/clases/09-1-reaccion-difusion.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Reacción-difusión en dos dimensiones</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../contenidos/clases/10-1-schrodinger-estacionaria.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Schrödinger independiente del tiempo</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../contenidos/clases/11-1-schrodinger-temporal.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Schrödinger dependiente del tiempo y colisiones cuánticas</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../contenidos/clases/anexo-punto-flotante.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Punto flotante: los números que la computadora puede escribir</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../contenidos/TPs/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Trabajos prácticos</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false" aria-label="Alternar sección">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../contenidos/TPs/00-euler/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Euler y tiro oblicuo</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../contenidos/TPs/01-oscilador/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Oscilador con los dos Euler</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../contenidos/TPs/02-oscilador-recargado/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Oscilador recargado</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../contenidos/TPs/03-dispersion/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Dispersión</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../contenidos/TPs/04-colapso/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Colapso frío y gravedad aproximada</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../contenidos/TPs/05-dinamica-molecular/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Dinámica molecular y Metropolis</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../contenidos/TPs/06-incendios/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Incendios en una grilla</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../contenidos/TPs/07-doble-pozo/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Doble pozo</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">En esta página</h2>
+   
+  <ul>
+  <li><a href="#un-resultado-plausible-puede-estar-equivocado" id="toc-un-resultado-plausible-puede-estar-equivocado" class="nav-link active" data-scroll-target="#un-resultado-plausible-puede-estar-equivocado">1. Un resultado plausible puede estar equivocado</a>
+  <ul class="collapse">
+  <li><a href="#un-paso-gráficamente" id="toc-un-paso-gráficamente" class="nav-link" data-scroll-target="#un-paso-gráficamente">1.1. Un paso, gráficamente</a></li>
+  <li><a href="#la-energía-en-un-paso" id="toc-la-energía-en-un-paso" class="nav-link" data-scroll-target="#la-energía-en-un-paso">1.2. La energía en un paso</a></li>
+  <li><a href="#un-paso-más-grande" id="toc-un-paso-más-grande" class="nav-link" data-scroll-target="#un-paso-más-grande">1.3. Un paso más grande</a></li>
+  </ul></li>
+  <li><a href="#tres-preguntas-distintas" id="toc-tres-preguntas-distintas" class="nav-link" data-scroll-target="#tres-preguntas-distintas">2. Tres preguntas distintas</a>
+  <ul class="collapse">
+  <li><a href="#converge-al-refinar-el-paso" id="toc-converge-al-refinar-el-paso" class="nav-link" data-scroll-target="#converge-al-refinar-el-paso">2.1. ¿Converge al refinar el paso?</a></li>
+  <li><a href="#el-cálculo-permanece-acotado" id="toc-el-cálculo-permanece-acotado" class="nav-link" data-scroll-target="#el-cálculo-permanece-acotado">2.2. ¿El cálculo permanece acotado?</a></li>
+  <li><a href="#respeta-la-estructura-del-problema" id="toc-respeta-la-estructura-del-problema" class="nav-link" data-scroll-target="#respeta-la-estructura-del-problema">2.3. ¿Respeta la estructura del problema?</a></li>
+  </ul></li>
+  <li><a href="#rungekutta-representar-mejor-lo-que-ocurre-dentro-del-paso" id="toc-rungekutta-representar-mejor-lo-que-ocurre-dentro-del-paso" class="nav-link" data-scroll-target="#rungekutta-representar-mejor-lo-que-ocurre-dentro-del-paso">3. Runge–Kutta: representar mejor lo que ocurre dentro del paso</a>
+  <ul class="collapse">
+  <li><a href="#deducción-de-rk2" id="toc-deducción-de-rk2" class="nav-link" data-scroll-target="#deducción-de-rk2">3.1. Deducción de RK2</a></li>
+  <li><a href="#rk4" id="toc-rk4" class="nav-link" data-scroll-target="#rk4">3.2. RK4</a></li>
+  </ul></li>
+  <li><a href="#verlet-aprovechar-la-forma-de-las-ecuaciones" id="toc-verlet-aprovechar-la-forma-de-las-ecuaciones" class="nav-link" data-scroll-target="#verlet-aprovechar-la-forma-de-las-ecuaciones">4. Verlet: aprovechar la forma de las ecuaciones</a>
+  <ul class="collapse">
+  <li><a href="#deducción-störmerverlet" id="toc-deducción-störmerverlet" class="nav-link" data-scroll-target="#deducción-störmerverlet">4.1. Deducción: Störmer–Verlet</a></li>
+  <li><a href="#leapfrog-velocidades-a-mitad-del-paso" id="toc-leapfrog-velocidades-a-mitad-del-paso" class="nav-link" data-scroll-target="#leapfrog-velocidades-a-mitad-del-paso">4.2. Leapfrog: velocidades a mitad del paso</a></li>
+  <li><a href="#velocity-verlet-posiciones-y-velocidades-en-el-mismo-tiempo" id="toc-velocity-verlet-posiciones-y-velocidades-en-el-mismo-tiempo" class="nav-link" data-scroll-target="#velocity-verlet-posiciones-y-velocidades-en-el-mismo-tiempo">4.3. Velocity Verlet: posiciones y velocidades en el mismo tiempo</a></li>
+  </ul></li>
+  <li><a href="#el-experimento-decisivo" id="toc-el-experimento-decisivo" class="nav-link" data-scroll-target="#el-experimento-decisivo">5. El experimento decisivo</a>
+  <ul class="collapse">
+  <li><a href="#tabla-de-convergencia" id="toc-tabla-de-convergencia" class="nav-link" data-scroll-target="#tabla-de-convergencia">5.1. Tabla de convergencia</a></li>
+  <li><a href="#retrato-de-fase" id="toc-retrato-de-fase" class="nav-link" data-scroll-target="#retrato-de-fase">5.2. Retrato de fase</a></li>
+  <li><a href="#energía-durante-mil-períodos" id="toc-energía-durante-mil-períodos" class="nav-link" data-scroll-target="#energía-durante-mil-períodos">5.3. Energía durante mil períodos</a></li>
+  <li><a href="#discusión-en-grupos" id="toc-discusión-en-grupos" class="nav-link" data-scroll-target="#discusión-en-grupos">Discusión en grupos</a></li>
+  </ul></li>
+  <li><a href="#qué-podemos-concluir-y-qué-no" id="toc-qué-podemos-concluir-y-qué-no" class="nav-link" data-scroll-target="#qué-podemos-concluir-y-qué-no">6. Qué podemos concluir y qué no</a>
+  <ul class="collapse">
+  <li><a href="#puente-con-el-tp-02" id="toc-puente-con-el-tp-02" class="nav-link" data-scroll-target="#puente-con-el-tp-02">Puente con el TP 02</a></li>
+  </ul></li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.com/fcolavecchia/fisica-computacional-ib/blob/2026/contenidos/clases/02-1-integradores.qmd" class="toc-action"><i class="bi bi-github"></i>Ver el código</a></li><li><a href="https://github.com/fcolavecchia/fisica-computacional-ib/issues/new" class="toc-action"><i class="bi empty"></i>Informar de un problema</a></li></ul></div><div class="quarto-other-links"><h2>Otros Enlaces</h2><ul><li><a href="../notebooks/02-1-integradores.ipynb"><i class="bi bi-download"></i>Descargar notebook</a></li><li><a href="https://colab.research.google.com/github/fcolavecchia/fisica-computacional-ib/blob/2026/contenidos/notebooks/02-1-integradores.ipynb"><i class="bi bi-google"></i>Abrir en Colab</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../contenidos/clases/00-1-apertura-navier-stokes.html">Clases</a></li><li class="breadcrumb-item"><a href="../../contenidos/clases/02-1-integradores.html">Orden, estabilidad y estructura</a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title">Orden, estabilidad y estructura</h1>
+<p class="subtitle lead">Cómo elegir un integrador — Física Computacional 2026</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>En las clases anteriores construimos Euler explícito y Euler implícito. Los dos son métodos de orden uno, pero aplicados al mismo problema pueden producir resultados cualitativamente opuestos. Esto plantea una pregunta más importante que aprender una nueva receta:</p>
+<blockquote class="blockquote">
+<p><strong>¿Qué evidencia necesitamos para confiar en una simulación?</strong></p>
+</blockquote>
+<p>Al terminar esta clase podremos distinguir <strong>precisión</strong>, <strong>estabilidad</strong> y <strong>fidelidad física</strong>; medir el orden de convergencia de un método; y explicar por qué RK4 y Verlet pueden ser buenas elecciones por razones diferentes.</p>
+<section id="un-resultado-plausible-puede-estar-equivocado" class="level2">
+<h2 class="anchored" data-anchor-id="un-resultado-plausible-puede-estar-equivocado">1. Un resultado plausible puede estar equivocado</h2>
+<p>Consideremos el oscilador armónico sin rozamiento,</p>
+<p><span class="math display">\[
+m\ddot x=-kx.
+\]</span></p>
+<p>Con <span class="math inline">\(v=\dot x\)</span> y <span class="math inline">\(\omega^2=k/m\)</span> obtenemos el sistema de primer orden</p>
+<p><span class="math display">\[
+\dot x=v,
+\qquad
+\dot v=-\omega^2x.
+\]</span></p>
+<p>Usaremos <span class="math inline">\(m=k=1\)</span>, por lo que <span class="math inline">\(\omega=1\)</span> y el período exacto es <span class="math inline">\(T=2\pi\)</span>. Partimos de <span class="math inline">\(x(0)=1\)</span> y <span class="math inline">\(v(0)=0\)</span>.</p>
+<p>En el <a href="../../contenidos/TPs/01-oscilador/index.html">TP 01</a> integraron este oscilador con los dos métodos de Euler. Reescribimos los dos pasos con la forma que usaremos en toda la clase:</p>
+<div id="integradores-euler" class="cell" data-execution_count="2">
+<div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> euler_explicito(t, y, dt, omega<span class="op">=</span><span class="fl">1.0</span>):</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>    x, v <span class="op">=</span> y</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> np.array([x <span class="op">+</span> dt <span class="op">*</span> v, v <span class="op">-</span> dt <span class="op">*</span> omega<span class="op">**</span><span class="dv">2</span> <span class="op">*</span> x])</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> euler_implicito(t, y, dt, omega<span class="op">=</span><span class="fl">1.0</span>):</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>    x, v <span class="op">=</span> y</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>    denominador <span class="op">=</span> <span class="fl">1.0</span> <span class="op">+</span> (omega <span class="op">*</span> dt) <span class="op">**</span> <span class="dv">2</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>    x_nuevo <span class="op">=</span> (x <span class="op">+</span> dt <span class="op">*</span> v) <span class="op">/</span> denominador</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>    v_nuevo <span class="op">=</span> (v <span class="op">-</span> dt <span class="op">*</span> omega<span class="op">**</span><span class="dv">2</span> <span class="op">*</span> x) <span class="op">/</span> denominador</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> np.array([x_nuevo, v_nuevo])</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> integrar(paso, y0, t_final, dt, <span class="op">**</span>parametros):</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>    n_pasos <span class="op">=</span> <span class="bu">int</span>(<span class="bu">round</span>(t_final <span class="op">/</span> dt))</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>    tiempos <span class="op">=</span> np.arange(n_pasos <span class="op">+</span> <span class="dv">1</span>) <span class="op">*</span> dt</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>    estados <span class="op">=</span> np.empty((n_pasos <span class="op">+</span> <span class="dv">1</span>, <span class="bu">len</span>(y0)), dtype<span class="op">=</span><span class="bu">float</span>)</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>    estados[<span class="dv">0</span>] <span class="op">=</span> y0</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> n <span class="kw">in</span> <span class="bu">range</span>(n_pasos):</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>        estados[n <span class="op">+</span> <span class="dv">1</span>] <span class="op">=</span> paso(tiempos[n], estados[n], dt, <span class="op">**</span>parametros)</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> tiempos, estados</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p>Todos los pasos de esta clase reciben <code>(t, y, dt)</code>, aunque el oscilador no dependa explícitamente del tiempo. Así <code>integrar</code> sirve para cualquiera de ellos y para problemas forzados.</p>
+<p>Ésta es la figura del TP 01, con <span class="math inline">\(\Delta t=0.02\)</span> durante diez períodos:</p>
+<div id="cell-fig-tp01" class="cell" data-execution_count="3">
+<div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>y0 <span class="op">=</span> np.array([<span class="fl">1.0</span>, <span class="fl">0.0</span>])</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>dt_tp <span class="op">=</span> <span class="fl">0.02</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>t_final_tp <span class="op">=</span> <span class="dv">10</span> <span class="op">*</span> <span class="dv">2</span> <span class="op">*</span> np.pi</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>fig, (fases, energias) <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">2</span>, figsize<span class="op">=</span>(<span class="dv">10</span>, <span class="dv">4</span>), layout<span class="op">=</span><span class="st">"constrained"</span>)</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> paso, nombre <span class="kw">in</span> [</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>    (euler_explicito, <span class="st">"Euler explícito"</span>),</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>    (euler_implicito, <span class="st">"Euler implícito"</span>),</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>]:</span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>    t, y <span class="op">=</span> integrar(paso, y0, t_final_tp, dt_tp)</span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>    energia <span class="op">=</span> <span class="fl">0.5</span> <span class="op">*</span> (y[:, <span class="dv">0</span>] <span class="op">**</span> <span class="dv">2</span> <span class="op">+</span> y[:, <span class="dv">1</span>] <span class="op">**</span> <span class="dv">2</span>)</span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>    fases.plot(y[:, <span class="dv">0</span>], y[:, <span class="dv">1</span>], lw<span class="op">=</span><span class="fl">0.8</span>, label<span class="op">=</span>nombre)</span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>    energias.plot(t <span class="op">/</span> (<span class="dv">2</span> <span class="op">*</span> np.pi), energia <span class="op">/</span> energia[<span class="dv">0</span>], label<span class="op">=</span>nombre)</span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>theta <span class="op">=</span> np.linspace(<span class="dv">0</span>, <span class="dv">2</span> <span class="op">*</span> np.pi, <span class="dv">400</span>)</span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>fases.plot(np.cos(theta), np.sin(theta), <span class="st">"k--"</span>, lw<span class="op">=</span><span class="dv">1</span>, label<span class="op">=</span><span class="st">"exacta"</span>)</span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a>fases.<span class="bu">set</span>(xlabel<span class="op">=</span><span class="st">"$x$"</span>, ylabel<span class="op">=</span><span class="st">"$v$"</span>, aspect<span class="op">=</span><span class="st">"equal"</span>, title<span class="op">=</span><span class="st">"Espacio de fases"</span>)</span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a>energias.axhline(<span class="dv">1</span>, color<span class="op">=</span><span class="st">"black"</span>, ls<span class="op">=</span><span class="st">"--"</span>, lw<span class="op">=</span><span class="dv">1</span>)</span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a>energias.<span class="bu">set</span>(xlabel<span class="op">=</span><span class="st">"tiempo [períodos]"</span>, ylabel<span class="op">=</span><span class="st">"$E/E_0$"</span>, title<span class="op">=</span><span class="st">"Energía relativa"</span>)</span>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a>energias.legend()</span>
+<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div id="fig-tp01" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-tp01-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="02-1-integradores_files/figure-html/fig-tp01-output-1.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-tp01-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;1: Espacio de fases y energía con los dos Euler, como en el TP 01.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>Euler explícito produce una espiral que se abre y Euler implícito una que se cierra: la energía crece en un caso y decrece en el otro. ¿De dónde sale esa diferencia, si los dos métodos tienen orden uno?</p>
+<section id="un-paso-gráficamente" class="level3">
+<h3 class="anchored" data-anchor-id="un-paso-gráficamente">1.1. Un paso, gráficamente</h3>
+<p>Miremos un solo paso en el problema más simple, el decaimiento <span class="math inline">\(\dot y=-y\)</span> de la <a href="../../contenidos/clases/01-1-implicitos.html">clase 01-1</a>. Cada curva gris es una solución exacta que parte de otra condición inicial: por cada punto del plano <span class="math inline">\((t,y)\)</span> pasa una, y <span class="math inline">\(f(y)=-y\)</span> es su pendiente en ese punto. Usamos un paso grande, <span class="math inline">\(h=0.6\)</span>, para que las diferencias se vean.</p>
+<div id="cell-fig-un-paso" class="cell" data-execution_count="4">
+<div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>h <span class="op">=</span> <span class="fl">0.6</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>y_n <span class="op">=</span> <span class="fl">1.0</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>y_explicito <span class="op">=</span> y_n <span class="op">+</span> h <span class="op">*</span> (<span class="op">-</span>y_n)</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>y_implicito <span class="op">=</span> y_n <span class="op">/</span> (<span class="dv">1</span> <span class="op">+</span> h)</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>tt <span class="op">=</span> np.linspace(<span class="op">-</span><span class="fl">0.15</span>, h <span class="op">+</span> <span class="fl">0.25</span>, <span class="dv">200</span>)</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>fig, ejes <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">2</span>, figsize<span class="op">=</span>(<span class="dv">10</span>, <span class="dv">4</span>), sharey<span class="op">=</span><span class="va">True</span>, layout<span class="op">=</span><span class="st">"constrained"</span>)</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> ax, nombre, y_nuevo, color <span class="kw">in</span> [</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>    (ejes[<span class="dv">0</span>], <span class="st">"explícito"</span>, y_explicito, <span class="st">"C0"</span>),</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>    (ejes[<span class="dv">1</span>], <span class="st">"implícito"</span>, y_implicito, <span class="st">"C1"</span>),</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>]:</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> c <span class="kw">in</span> np.linspace(<span class="fl">0.2</span>, <span class="fl">1.4</span>, <span class="dv">13</span>):</span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>        ax.plot(tt, c <span class="op">*</span> np.exp(<span class="op">-</span>tt), color<span class="op">=</span><span class="st">"0.85"</span>, lw<span class="op">=</span><span class="fl">0.8</span>)</span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>    ax.plot(tt, y_n <span class="op">*</span> np.exp(<span class="op">-</span>tt), <span class="st">"k-"</span>, lw<span class="op">=</span><span class="fl">1.5</span>, label<span class="op">=</span><span class="st">"solución por $y_n$"</span>)</span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> nombre <span class="op">==</span> <span class="st">"explícito"</span>:</span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>        ax.plot([<span class="dv">0</span>, h], [y_n, y_nuevo], <span class="st">"-"</span>, color<span class="op">=</span>color, lw<span class="op">=</span><span class="dv">2</span>, label<span class="op">=</span><span class="st">"pendiente $f(y_n)$"</span>)</span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>        ax.set_title(<span class="vs">r"Explícito: $y_{n+1}=y_n+h\,f(y_n)$"</span>)</span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>    <span class="cf">else</span>:</span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a>        ax.plot(tt, y_nuevo <span class="op">*</span> np.exp(h <span class="op">-</span> tt), <span class="st">"--"</span>, color<span class="op">=</span>color, lw<span class="op">=</span><span class="fl">1.2</span>, label<span class="op">=</span><span class="st">"solución por $y_{n+1}$"</span>)</span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a>        ax.plot([<span class="dv">0</span>, h], [y_n, y_nuevo], <span class="st">"-"</span>, color<span class="op">=</span>color, lw<span class="op">=</span><span class="dv">2</span>, label<span class="op">=</span><span class="st">"pendiente $f(y_{n+1})$"</span>)</span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a>        ax.set_title(<span class="vs">r"Implícito: $y_{n+1}=y_n+h\,f(y_{n+1})$"</span>)</span>
+<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a>    ax.plot(<span class="dv">0</span>, y_n, <span class="st">"ko"</span>, ms<span class="op">=</span><span class="dv">7</span>)</span>
+<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a>    ax.plot(h, y_nuevo, <span class="st">"o"</span>, color<span class="op">=</span>color, ms<span class="op">=</span><span class="dv">7</span>)</span>
+<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a>    ax.plot(h, y_n <span class="op">*</span> np.exp(<span class="op">-</span>h), <span class="st">"kx"</span>, ms<span class="op">=</span><span class="dv">8</span>, label<span class="op">=</span><span class="st">"exacta en $t_{n+1}$"</span>)</span>
+<span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1"></a>    ax.annotate(<span class="st">"$y_n$"</span>, (<span class="dv">0</span>, y_n), xytext<span class="op">=</span>(<span class="op">-</span><span class="dv">22</span>, <span class="dv">4</span>), textcoords<span class="op">=</span><span class="st">"offset points"</span>)</span>
+<span id="cb3-26"><a href="#cb3-26" aria-hidden="true" tabindex="-1"></a>    ax.annotate(<span class="st">"$y_{n+1}$"</span>, (h, y_nuevo), xytext<span class="op">=</span>(<span class="dv">6</span>, <span class="op">-</span><span class="dv">4</span>), textcoords<span class="op">=</span><span class="st">"offset points"</span>)</span>
+<span id="cb3-27"><a href="#cb3-27" aria-hidden="true" tabindex="-1"></a>    ax.set_xticks([<span class="dv">0</span>, h], [<span class="st">"$t_n$"</span>, <span class="st">"$t_{n+1}$"</span>])</span>
+<span id="cb3-28"><a href="#cb3-28" aria-hidden="true" tabindex="-1"></a>    ax.<span class="bu">set</span>(xlim<span class="op">=</span>(tt[<span class="dv">0</span>], tt[<span class="op">-</span><span class="dv">1</span>]), ylim<span class="op">=</span>(<span class="dv">0</span>, <span class="fl">1.25</span>))</span>
+<span id="cb3-29"><a href="#cb3-29" aria-hidden="true" tabindex="-1"></a>    ax.legend(loc<span class="op">=</span><span class="st">"upper right"</span>, fontsize<span class="op">=</span><span class="dv">8</span>)</span>
+<span id="cb3-30"><a href="#cb3-30" aria-hidden="true" tabindex="-1"></a>ejes[<span class="dv">0</span>].set_ylabel(<span class="st">"$y$"</span>)</span>
+<span id="cb3-31"><a href="#cb3-31" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div id="fig-un-paso" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-un-paso-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="02-1-integradores_files/figure-html/fig-un-paso-output-1.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-un-paso-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;2: Un paso de cada Euler para el decaimiento. La cruz marca la solución exacta en t_{n+1}.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<ul>
+<li><strong>Explícito:</strong> la recta sale de <span class="math inline">\(y_n\)</span> con la pendiente de la solución que pasa por <span class="math inline">\(y_n\)</span>: es la tangente en el punto de <strong>partida</strong>. Como la solución es convexa, la tangente queda por debajo y el paso termina debajo de la cruz.</li>
+<li><strong>Implícito:</strong> la recta llega a <span class="math inline">\(y_{n+1}\)</span> con la pendiente de la solución que pasa por <span class="math inline">\(y_{n+1}\)</span>, en trazos: es la tangente en el punto de <strong>llegada</strong>. Hay que buscar el <span class="math inline">\(y_{n+1}\)</span> cuya tangente, prolongada hacia atrás, pasa por <span class="math inline">\(y_n\)</span>; por eso cada paso es una ecuación. El paso termina encima de la cruz.</li>
+</ul>
+<p>A primer orden, los dos errores locales tienen el mismo tamaño, <span class="math inline">\(h^2/2\)</span>, y signos opuestos.</p>
+<p>En el oscilador pasa lo mismo, pero en el plano <span class="math inline">\((x,v)\)</span>. Las órbitas exactas son circunferencias centradas en el origen y el campo <span class="math inline">\((v,-x)\)</span> es tangente a ellas.</p>
+<div id="cell-fig-un-paso-fases" class="cell" data-execution_count="5">
+<div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>h <span class="op">=</span> <span class="fl">0.5</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>estado <span class="op">=</span> np.array([np.cos(<span class="fl">0.9</span>), <span class="op">-</span>np.sin(<span class="fl">0.9</span>)])</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">5</span>, <span class="dv">5</span>), layout<span class="op">=</span><span class="st">"constrained"</span>)</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>ax.plot(np.cos(theta), np.sin(theta), <span class="st">"k-"</span>, lw<span class="op">=</span><span class="dv">1</span>, label<span class="op">=</span><span class="st">"órbita exacta por $y_n$"</span>)</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> paso, nombre, color <span class="kw">in</span> [</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>    (euler_explicito, <span class="st">"explícito"</span>, <span class="st">"C0"</span>),</span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>    (euler_implicito, <span class="st">"implícito"</span>, <span class="st">"C1"</span>),</span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>]:</span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>    nuevo <span class="op">=</span> paso(<span class="fl">0.0</span>, estado, h)</span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>    radio <span class="op">=</span> np.hypot(<span class="op">*</span>nuevo)</span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>    ax.plot(radio <span class="op">*</span> np.cos(theta), radio <span class="op">*</span> np.sin(theta), <span class="st">":"</span>, color<span class="op">=</span>color, lw<span class="op">=</span><span class="dv">1</span>)</span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>    ax.annotate(<span class="st">""</span>, xy<span class="op">=</span>nuevo, xytext<span class="op">=</span>estado, arrowprops<span class="op">=</span><span class="bu">dict</span>(arrowstyle<span class="op">=</span><span class="st">"-&gt;"</span>, color<span class="op">=</span>color, lw<span class="op">=</span><span class="dv">2</span>))</span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a>    ax.plot(<span class="op">*</span>nuevo, <span class="st">"o"</span>, color<span class="op">=</span>color, ms<span class="op">=</span><span class="dv">7</span>, label<span class="op">=</span><span class="ss">f"paso </span><span class="sc">{</span>nombre<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a>ax.plot(<span class="op">*</span>estado, <span class="st">"ko"</span>, ms<span class="op">=</span><span class="dv">7</span>)</span>
+<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a>ax.annotate(<span class="st">"$y_n$"</span>, estado, xytext<span class="op">=</span>(<span class="dv">8</span>, <span class="dv">4</span>), textcoords<span class="op">=</span><span class="st">"offset points"</span>)</span>
+<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a>ax.<span class="bu">set</span>(xlabel<span class="op">=</span><span class="st">"$x$"</span>, ylabel<span class="op">=</span><span class="st">"$v$"</span>, aspect<span class="op">=</span><span class="st">"equal"</span>, xlim<span class="op">=</span>(<span class="op">-</span><span class="fl">1.3</span>, <span class="fl">1.3</span>), ylim<span class="op">=</span>(<span class="op">-</span><span class="fl">1.3</span>, <span class="fl">1.3</span>))</span>
+<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a>ax.legend(loc<span class="op">=</span><span class="st">"lower left"</span>, fontsize<span class="op">=</span><span class="dv">8</span>)</span>
+<span id="cb4-19"><a href="#cb4-19" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div id="fig-un-paso-fases" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-un-paso-fases-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="02-1-integradores_files/figure-html/fig-un-paso-fases-output-1.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-un-paso-fases-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;3: Un paso de cada Euler en el plano de fases, con dt = 0.5. Las circunferencias punteadas pasan por cada y_{n+1}.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>El paso explícito sigue la tangente en <span class="math inline">\(y_n\)</span>, y una recta tangente a una circunferencia queda siempre afuera de ella: el radio crece. El implícito llega a <span class="math inline">\(y_{n+1}\)</span> siguiendo la tangente en <span class="math inline">\(y_{n+1}\)</span>; ahora es <span class="math inline">\(y_n\)</span> el que queda sobre esa tangente, afuera de la circunferencia de <span class="math inline">\(y_{n+1}\)</span>: el radio decrece.</p>
+</section>
+<section id="la-energía-en-un-paso" class="level3">
+<h3 class="anchored" data-anchor-id="la-energía-en-un-paso">1.2. La energía en un paso</h3>
+<p>Con <span class="math inline">\(\omega=1\)</span> la energía es <span class="math inline">\(E=\tfrac12(x^2+v^2)\)</span>, la mitad del radio al cuadrado. Un paso explícito es</p>
+<p><span class="math display">\[
+x_{n+1}=x_n+\Delta t\,v_n,
+\qquad
+v_{n+1}=v_n-\Delta t\,x_n .
+\]</span></p>
+<p>Al sumar los cuadrados, los términos cruzados <span class="math inline">\(\pm2\Delta t\,x_nv_n\)</span> se cancelan:</p>
+<p><span class="math display">\[
+x_{n+1}^2+v_{n+1}^2=(1+\Delta t^2)\,(x_n^2+v_n^2)
+\qquad\Longrightarrow\qquad
+E_{n+1}=(1+\Delta t^2)\,E_n .
+\]</span></p>
+<p>Es el teorema de Pitágoras de la figura anterior: el desplazamiento <span class="math inline">\(\Delta t\,(v_n,-x_n)\)</span> es perpendicular al radio <span class="math inline">\((x_n,v_n)\)</span> y mide <span class="math inline">\(\Delta t\)</span> veces el radio.</p>
+<p>Un paso implícito es</p>
+<p><span class="math display">\[
+x_{n+1}=x_n+\Delta t\,v_{n+1},
+\qquad
+v_{n+1}=v_n-\Delta t\,x_{n+1}.
+\]</span></p>
+<p>Despejando el estado <strong>viejo</strong>,</p>
+<p><span class="math display">\[
+x_n=x_{n+1}-\Delta t\,v_{n+1},
+\qquad
+v_n=v_{n+1}+\Delta t\,x_{n+1},
+\]</span></p>
+<p>y la misma cuenta, con los papeles invertidos, da</p>
+<p><span class="math display">\[
+x_n^2+v_n^2=(1+\Delta t^2)\,(x_{n+1}^2+v_{n+1}^2)
+\qquad\Longrightarrow\qquad
+E_{n+1}=\frac{E_n}{1+\Delta t^2}.
+\]</span></p>
+<p>Euler implícito es Euler explícito recorrido hacia atrás en el tiempo. Después de <span class="math inline">\(n\)</span> pasos,</p>
+<p><span class="math display">\[
+\frac{E_n}{E_0}=(1+\Delta t^2)^{n}\ \text{(explícito)},
+\qquad
+\frac{E_n}{E_0}=(1+\Delta t^2)^{-n}\ \text{(implícito)}.
+\]</span></p>
+<p>Lo comprobamos con la simulación de la figura del TP 01:</p>
+<div id="energia-un-paso" class="cell" data-execution_count="6">
+<div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> paso, nombre, signo <span class="kw">in</span> [</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>    (euler_explicito, <span class="st">"Euler explícito"</span>, <span class="dv">1</span>),</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>    (euler_implicito, <span class="st">"Euler implícito"</span>, <span class="op">-</span><span class="dv">1</span>),</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>]:</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>    t, y <span class="op">=</span> integrar(paso, y0, t_final_tp, dt_tp)</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>    n <span class="op">=</span> <span class="bu">len</span>(t) <span class="op">-</span> <span class="dv">1</span></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>    simulado <span class="op">=</span> np.<span class="bu">sum</span>(y[<span class="op">-</span><span class="dv">1</span>] <span class="op">**</span> <span class="dv">2</span>) <span class="op">/</span> np.<span class="bu">sum</span>(y0<span class="op">**</span><span class="dv">2</span>)</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>    predicho <span class="op">=</span> (<span class="dv">1</span> <span class="op">+</span> dt_tp<span class="op">**</span><span class="dv">2</span>) <span class="op">**</span> (signo <span class="op">*</span> n)</span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>nombre<span class="sc">}</span><span class="ss">: n = </span><span class="sc">{</span>n<span class="sc">}</span><span class="ss"> pasos, E_n/E_0 simulado </span><span class="sc">{</span>simulado<span class="sc">:.10f}</span><span class="ss">, predicho </span><span class="sc">{</span>predicho<span class="sc">:.10f}</span><span class="ss">"</span>)</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Euler explícito: n = 3142 pasos, E_n/E_0 simulado 3.5132751972, predicho 3.5132751972
+Euler implícito: n = 3142 pasos, E_n/E_0 simulado 0.2846346910, predicho 0.2846346910</code></pre>
+</div>
+</div>
+</section>
+<section id="un-paso-más-grande" class="level3">
+<h3 class="anchored" data-anchor-id="un-paso-más-grande">1.3. Un paso más grande</h3>
+<p>Con esos factores podemos predecir sin simular. Usemos <span class="math inline">\(\Delta t=0.15\)</span> durante doce períodos. Antes de ejecutar la celda siguiente:</p>
+<ol type="1">
+<li>¿Cuánto valdrá, aproximadamente, la amplitud final con cada Euler?</li>
+<li>Si ambos tienen orden uno, ¿deberían equivocarse de la misma manera?</li>
+</ol>
+<div id="cell-fig-dos-euler" class="cell" data-execution_count="7">
+<div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>y0 <span class="op">=</span> np.array([<span class="fl">1.0</span>, <span class="fl">0.0</span>])</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>dt <span class="op">=</span> <span class="fl">0.15</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>t_final <span class="op">=</span> <span class="dv">12</span> <span class="op">*</span> <span class="dv">2</span> <span class="op">*</span> np.pi</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">8</span>, <span class="dv">4</span>))</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> paso, nombre <span class="kw">in</span> [</span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>    (euler_explicito, <span class="st">"Euler explícito"</span>),</span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>    (euler_implicito, <span class="st">"Euler implícito"</span>),</span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>]:</span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>    t, y <span class="op">=</span> integrar(paso, y0, t_final, dt)</span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a>    ax.plot(t, y[:, <span class="dv">0</span>], label<span class="op">=</span>nombre)</span>
+<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>nombre<span class="sc">}</span><span class="ss">: </span><span class="sc">{</span><span class="bu">len</span>(t) <span class="op">-</span> <span class="dv">1</span><span class="sc">}</span><span class="ss"> pasos, amplitud final </span><span class="sc">{</span>np<span class="sc">.</span>hypot(<span class="op">*</span>y[<span class="op">-</span><span class="dv">1</span>])<span class="sc">:.3g}</span><span class="ss">"</span>)</span>
+<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a>ax.plot(t, np.cos(t), <span class="st">"k--"</span>, lw<span class="op">=</span><span class="fl">1.5</span>, label<span class="op">=</span><span class="st">"solución exacta"</span>)</span>
+<span id="cb7-15"><a href="#cb7-15" aria-hidden="true" tabindex="-1"></a>ax.<span class="bu">set</span>(xlabel<span class="op">=</span><span class="st">"$t$"</span>, ylabel<span class="op">=</span><span class="st">"$x(t)$"</span>)</span>
+<span id="cb7-16"><a href="#cb7-16" aria-hidden="true" tabindex="-1"></a>ax.legend()</span>
+<span id="cb7-17"><a href="#cb7-17" aria-hidden="true" tabindex="-1"></a>ax.grid(alpha<span class="op">=</span><span class="fl">0.25</span>)</span>
+<span id="cb7-18"><a href="#cb7-18" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Euler explícito: 503 pasos, amplitud final 269
+Euler implícito: 503 pasos, amplitud final 0.00371</code></pre>
+</div>
+<div class="cell-output cell-output-display">
+<div id="fig-dos-euler" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-dos-euler-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="02-1-integradores_files/figure-html/fig-dos-euler-output-2.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-dos-euler-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;4: El mismo oscilador integrado con los dos métodos de Euler.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>Euler explícito aumenta la amplitud; Euler implícito la reduce. El segundo no “resuelve mejor” el oscilador por ser estable: introduce disipación numérica en un sistema que físicamente no disipa.</p>
+</section>
+</section>
+<section id="tres-preguntas-distintas" class="level2">
+<h2 class="anchored" data-anchor-id="tres-preguntas-distintas">2. Tres preguntas distintas</h2>
+<section id="converge-al-refinar-el-paso" class="level3">
+<h3 class="anchored" data-anchor-id="converge-al-refinar-el-paso">2.1. ¿Converge al refinar el paso?</h3>
+<p>Llamemos <span class="math inline">\(e(\Delta t)\)</span> al error a un <strong>tiempo final fijo</strong> <span class="math inline">\(T\)</span>, por ejemplo <span class="math inline">\(e=|x_N-x(T)|\)</span> con <span class="math inline">\(N=T/\Delta t\)</span>. Distingamos dos errores:</p>
+<ul>
+<li>el <strong>error local</strong> es el que comete un solo paso partiendo de la solución exacta; para Euler es <span class="math inline">\(O(\Delta t^2)\)</span>, porque el método reproduce el desarrollo de Taylor hasta el término lineal;</li>
+<li>el <strong>error global</strong> es el que se acumula en los <span class="math inline">\(N=T/\Delta t\)</span> pasos. Si cada paso agrega un error local <span class="math inline">\(O(\Delta t^{p+1})\)</span>, al final tenemos, en el peor caso, <span class="math inline">\(N\cdot O(\Delta t^{p+1})=O(\Delta t^{p})\)</span>.</li>
+</ul>
+<p>Decimos que un método tiene <strong>orden global</strong> <span class="math inline">\(p\)</span> si, para pasos suficientemente pequeños,</p>
+<p><span class="math display">\[
+e(\Delta t)\approx C\,\Delta t^p,
+\]</span></p>
+<p>donde <span class="math inline">\(C\)</span> depende del problema y de <span class="math inline">\(T\)</span>, pero no de <span class="math inline">\(\Delta t\)</span>. No conocemos <span class="math inline">\(C\)</span>, pero podemos eliminarlo comparando dos pasos. Es la misma deducción de la <a href="../../contenidos/clases/01-1-implicitos.html">clase 01-1</a>; la repetimos para tenerla a mano. Si dividimos el paso por dos,</p>
+<p><span class="math display">\[
+e(\Delta t/2)\approx C\left(\frac{\Delta t}{2}\right)^p
+=\frac{C\,\Delta t^p}{2^p},
+\qquad\text{de modo que}\qquad
+\frac{e(\Delta t)}{e(\Delta t/2)}\approx 2^p .
+\]</span></p>
+<p>Tomando logaritmo,</p>
+<p><span class="math display">\[
+p\approx
+\frac{\log(e(\Delta t)/e(\Delta t/2))}{\log 2}.
+\]</span></p>
+<p>Dividir por dos no tiene nada de especial: es una elección cómoda. Si el segundo paso es <span class="math inline">\(\Delta t/r\)</span>, el cociente de errores es <span class="math inline">\(r^p\)</span> y <span class="math inline">\(p\approx\log[e(\Delta t)/e(\Delta t/r)]/\log r\)</span>. Con varios pasos, <span class="math inline">\(p\)</span> es la pendiente de <span class="math inline">\(\log e\)</span> contra <span class="math inline">\(\log\Delta t\)</span>. Como referencia: un método de orden uno reduce el error a la mitad al dividir el paso por dos; uno de orden cuatro lo reduce dieciséis veces.</p>
+<p>Esta estimación sólo tiene sentido dentro del <strong>régimen asintótico</strong>, donde el término <span class="math inline">\(C\Delta t^p\)</span> domina a los de orden superior: reducir una vez un paso grande no alcanza para demostrar el orden. Con pasos demasiado chicos aparece el problema opuesto: el error deja de bajar porque domina el redondeo.</p>
+<p><strong>¿Y si no conocemos la solución exacta?</strong> La fórmula usa <span class="math inline">\(e(\Delta t)\)</span>, que necesita <span class="math inline">\(x(T)\)</span>. En casi todos los problemas de interés no lo tenemos. Podemos usar la propia simulación como referencia. Si <span class="math inline">\(y_{\Delta t}\)</span> es el resultado con paso <span class="math inline">\(\Delta t\)</span> y <span class="math inline">\(y_{\Delta t}\approx y(T)+C\Delta t^p\)</span>, la diferencia entre dos refinamientos sucesivos es</p>
+<p><span class="math display">\[
+\delta(\Delta t)=\left|y_{\Delta t}-y_{\Delta t/2}\right|
+\approx C\,\Delta t^p\left(1-2^{-p}\right),
+\]</span></p>
+<p>que también cae como <span class="math inline">\(\Delta t^p\)</span>: el factor <span class="math inline">\(1-2^{-p}\)</span> no depende del paso. Entonces</p>
+<p><span class="math display">\[
+p\approx\frac{\log[\delta(\Delta t)/\delta(\Delta t/2)]}{\log 2},
+\]</span></p>
+<p>y hacen falta <strong>tres</strong> simulaciones, con <span class="math inline">\(\Delta t\)</span>, <span class="math inline">\(\Delta t/2\)</span> y <span class="math inline">\(\Delta t/4\)</span>, para una estimación. Se llama <strong>autoconvergencia</strong>. Conocido <span class="math inline">\(p\)</span>, la misma diferencia estima el error de la simulación más fina: <span class="math inline">\(e(\Delta t/2)\approx\delta(\Delta t)/(2^p-1)\)</span>.</p>
+<div id="autoconvergencia" class="cell" data-execution_count="8">
+<div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>periodo <span class="op">=</span> <span class="dv">2</span> <span class="op">*</span> np.pi</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>numeros_de_pasos <span class="op">=</span> [<span class="dv">40</span>, <span class="dv">80</span>, <span class="dv">160</span>, <span class="dv">320</span>, <span class="dv">640</span>, <span class="dv">1280</span>]</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>finales <span class="op">=</span> [integrar(euler_explicito, y0, periodo, periodo <span class="op">/</span> n)[<span class="dv">1</span>][<span class="op">-</span><span class="dv">1</span>] <span class="cf">for</span> n <span class="kw">in</span> numeros_de_pasos]</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>diferencias <span class="op">=</span> [np.<span class="bu">max</span>(np.<span class="bu">abs</span>(a <span class="op">-</span> b)) <span class="cf">for</span> a, b <span class="kw">in</span> <span class="bu">zip</span>(finales, finales[<span class="dv">1</span>:])]</span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span><span class="st">'N'</span><span class="sc">:&gt;5}</span><span class="ss"> </span><span class="sc">{</span><span class="st">'delta'</span><span class="sc">:&gt;11}</span><span class="ss"> </span><span class="sc">{</span><span class="st">'p observado'</span><span class="sc">:&gt;12}</span><span class="ss">"</span>)</span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i, (n, delta) <span class="kw">in</span> <span class="bu">enumerate</span>(<span class="bu">zip</span>(numeros_de_pasos, diferencias)):</span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>    orden <span class="op">=</span> <span class="ss">f"</span><span class="sc">{</span>np<span class="sc">.</span>log2(diferencias[i <span class="op">-</span> <span class="dv">1</span>] <span class="op">/</span> delta)<span class="sc">:.3f}</span><span class="ss">"</span> <span class="cf">if</span> i <span class="op">&gt;</span> <span class="dv">0</span> <span class="cf">else</span> <span class="st">"—"</span></span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>n<span class="sc">:5d}</span><span class="ss"> </span><span class="sc">{</span>delta<span class="sc">:11.3e}</span><span class="ss"> </span><span class="sc">{</span>orden<span class="sc">:&gt;12}</span><span class="ss">"</span>)</span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a>estimado <span class="op">=</span> diferencias[<span class="op">-</span><span class="dv">1</span>] <span class="op">/</span> (<span class="dv">2</span><span class="op">**</span><span class="dv">1</span> <span class="op">-</span> <span class="dv">1</span>)</span>
+<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a>real <span class="op">=</span> np.<span class="bu">max</span>(np.<span class="bu">abs</span>(finales[<span class="op">-</span><span class="dv">1</span>] <span class="op">-</span> y0))</span>
+<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"</span><span class="ch">\n</span><span class="ss">error de N = </span><span class="sc">{</span>numeros_de_pasos[<span class="op">-</span><span class="dv">1</span>]<span class="sc">}</span><span class="ss">: estimado </span><span class="sc">{</span>estimado<span class="sc">:.3e}</span><span class="ss">, real </span><span class="sc">{</span>real<span class="sc">:.3e}</span><span class="ss">"</span>)</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>    N       delta  p observado
+   40   3.473e-01            —
+   80   1.476e-01        1.235
+  160   6.758e-02        1.127
+  320   3.229e-02        1.065
+  640   1.578e-02        1.033
+
+error de N = 1280: estimado 1.578e-02, real 1.554e-02</code></pre>
+</div>
+</div>
+<p>La autoconvergencia muestra que el cálculo converge, con el orden esperado, a <strong>algo</strong>: a la solución de las ecuaciones que el código implementa. Si esas ecuaciones no son las del modelo que queríamos, converge igual de bien a la respuesta equivocada.</p>
+</section>
+<section id="el-cálculo-permanece-acotado" class="level3">
+<h3 class="anchored" data-anchor-id="el-cálculo-permanece-acotado">2.2. ¿El cálculo permanece acotado?</h3>
+<p>La convergencia habla del límite <span class="math inline">\(\Delta t\to0\)</span> con el tiempo final <span class="math inline">\(T\)</span> fijo. La <strong>estabilidad</strong> pregunta lo opuesto: con <span class="math inline">\(\Delta t\)</span> <strong>fijo</strong>, ¿qué pasa cuando el número de pasos <span class="math inline">\(n\)</span> crece? Si la solución exacta permanece acotada, ¿la numérica también?</p>
+<p>En un problema lineal la respuesta está en el <strong>factor de amplificación</strong>: el número por el que cada paso multiplica la cantidad que debería mantenerse acotada. Ya calculamos los de los dos Euler:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Problema</th>
+<th>Exacto</th>
+<th>Euler explícito</th>
+<th>Euler implícito</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Decaimiento <span class="math inline">\(\dot y=-\lambda y\)</span> (<a href="../../contenidos/clases/01-1-implicitos.html">clase 01-1</a>)</td>
+<td><span class="math inline">\(e^{-\lambda\Delta t}\)</span></td>
+<td><span class="math inline">\(1-\lambda\Delta t\)</span></td>
+<td><span class="math inline">\(1/(1+\lambda\Delta t)\)</span></td>
+</tr>
+<tr class="even">
+<td>Oscilador, amplitud (sección 1.2)</td>
+<td><span class="math inline">\(1\)</span></td>
+<td><span class="math inline">\(\sqrt{1+\Delta t^2}\)</span></td>
+<td><span class="math inline">\(1/\sqrt{1+\Delta t^2}\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>Después de <span class="math inline">\(n\)</span> pasos, el factor queda elevado a la <span class="math inline">\(n\)</span>. Si su módulo es mayor que uno, el resultado crece sin cota aunque cada paso sea preciso; si es menor que uno, queda acotado. Con esa regla:</p>
+<ul>
+<li><strong>decaimiento:</strong> el explícito es estable sólo si <span class="math inline">\(\lambda\Delta t&lt;2\)</span>; el implícito, para cualquier <span class="math inline">\(\Delta t\)</span>;</li>
+<li><strong>oscilador:</strong> el factor del explícito es mayor que uno para <strong>todo</strong> <span class="math inline">\(\Delta t&gt;0\)</span>; el del implícito, menor que uno para todo <span class="math inline">\(\Delta t\)</span>.</li>
+</ul>
+<p>Dos consecuencias:</p>
+<ul>
+<li><strong>Convergente no implica estable con el paso elegido.</strong> En el oscilador, Euler explícito converge (el error a <span class="math inline">\(T\)</span> fijo cae como <span class="math inline">\(\Delta t\)</span>) y, sin embargo, ningún paso lo vuelve estable.</li>
+<li><strong>Estable no implica correcto.</strong> Euler implícito queda acotado porque su factor es menor que uno, y es el mismo motivo por el que disipa una energía que el sistema físico no pierde. Eso es lo que mira la tercera pregunta.</li>
+</ul>
+</section>
+<section id="respeta-la-estructura-del-problema" class="level3">
+<h3 class="anchored" data-anchor-id="respeta-la-estructura-del-problema">2.3. ¿Respeta la estructura del problema?</h3>
+<p>Para la solución exacta, la energía <span class="math inline">\(E=\tfrac12(v^2+x^2)\)</span> se conserva: <span class="math inline">\(E(t)=E(0)\)</span>. Como vimos en la sección 1.2, es un control independiente de mirar si la curva “parece una oscilación”, y tiene una propiedad que lo hace especialmente útil: no hace falta conocer la solución exacta para medirlo.</p>
+<div id="cell-fig-energia-euler" class="cell" data-execution_count="9">
+<div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">8</span>, <span class="dv">4</span>))</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> paso, nombre <span class="kw">in</span> [</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>    (euler_explicito, <span class="st">"Euler explícito"</span>),</span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>    (euler_implicito, <span class="st">"Euler implícito"</span>),</span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>]:</span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>    t, y <span class="op">=</span> integrar(paso, y0, t_final, dt)</span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a>    energia <span class="op">=</span> <span class="fl">0.5</span> <span class="op">*</span> (y[:, <span class="dv">0</span>] <span class="op">**</span> <span class="dv">2</span> <span class="op">+</span> y[:, <span class="dv">1</span>] <span class="op">**</span> <span class="dv">2</span>)</span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a>    ax.plot(t, energia <span class="op">/</span> energia[<span class="dv">0</span>] <span class="op">-</span> <span class="dv">1</span>, label<span class="op">=</span>nombre)</span>
+<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a>ax.axhline(<span class="dv">0</span>, color<span class="op">=</span><span class="st">"black"</span>, lw<span class="op">=</span><span class="dv">1</span>)</span>
+<span id="cb11-11"><a href="#cb11-11" aria-hidden="true" tabindex="-1"></a>ax.<span class="bu">set</span>(xlabel<span class="op">=</span><span class="st">"$t$"</span>, ylabel<span class="op">=</span><span class="st">"$(E(t)-E_0)/E_0$"</span>)</span>
+<span id="cb11-12"><a href="#cb11-12" aria-hidden="true" tabindex="-1"></a>ax.legend()</span>
+<span id="cb11-13"><a href="#cb11-13" aria-hidden="true" tabindex="-1"></a>ax.grid(alpha<span class="op">=</span><span class="fl">0.25</span>)</span>
+<span id="cb11-14"><a href="#cb11-14" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div id="fig-energia-euler" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-energia-euler-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="02-1-integradores_files/figure-html/fig-energia-euler-output-1.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-energia-euler-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;5: Error relativo de energía: crecimiento con Euler explícito y disipación con Euler implícito.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<blockquote class="blockquote">
+<p><strong>Actividad breve.</strong> ¿Cómo depende de <span class="math inline">\(\Delta t\)</span> el tiempo <span class="math inline">\(t_*\)</span> en que la energía se aparta un 1 % de su valor inicial? Hagan una predicción con los factores de la sección 1.2 y propongan un experimento que la mida.</p>
+</blockquote>
+</section>
+</section>
+<section id="rungekutta-representar-mejor-lo-que-ocurre-dentro-del-paso" class="level2">
+<h2 class="anchored" data-anchor-id="rungekutta-representar-mejor-lo-que-ocurre-dentro-del-paso">3. Runge–Kutta: representar mejor lo que ocurre dentro del paso</h2>
+<p>Euler usa una sola pendiente, la del comienzo del paso, y por eso reproduce el desarrollo de Taylor de la solución sólo hasta el término lineal. Los métodos de Runge–Kutta evalúan <span class="math inline">\(f\)</span> en algunos puntos <strong>dentro</strong> del paso y combinan esas pendientes para que el resultado coincida con Taylor hasta un orden más alto, sin calcular derivadas de <span class="math inline">\(f\)</span>.</p>
+<section id="deducción-de-rk2" class="level3">
+<h3 class="anchored" data-anchor-id="deducción-de-rk2">3.1. Deducción de RK2</h3>
+<p>Escribamos el problema como <span class="math inline">\(\dot y=f(t,y)\)</span>. Buscamos un método con dos evaluaciones de la forma</p>
+<p><span class="math display">\[
+\begin{aligned}
+k_1 &amp;= f(t_n,y_n),\\
+k_2 &amp;= f(t_n+\alpha\Delta t,\;y_n+\beta\Delta t\,k_1),\\
+y_{n+1} &amp;= y_n+\Delta t\,(b_1k_1+b_2k_2),
+\end{aligned}
+\]</span></p>
+<p>y queremos elegir <span class="math inline">\(\alpha\)</span>, <span class="math inline">\(\beta\)</span>, <span class="math inline">\(b_1\)</span> y <span class="math inline">\(b_2\)</span> para que el error local sea <span class="math inline">\(O(\Delta t^3)\)</span>.</p>
+<p><strong>La solución exacta.</strong> Derivando <span class="math inline">\(\dot y=f(t,y(t))\)</span> con la regla de la cadena, <span class="math inline">\(\ddot y=f_t+f_y\,f\)</span>, donde <span class="math inline">\(f_t=\partial f/\partial t\)</span> y <span class="math inline">\(f_y=\partial f/\partial y\)</span> (en un sistema, <span class="math inline">\(f_y\)</span> es la matriz jacobiana). Entonces</p>
+<p><span class="math display">\[
+y(t_n+\Delta t)=y_n+\Delta t\,f+\frac{\Delta t^2}{2}\,(f_t+f_y f)+O(\Delta t^3),
+\]</span></p>
+<p>con <span class="math inline">\(f\)</span> y sus derivadas evaluadas en <span class="math inline">\((t_n,y_n)\)</span>.</p>
+<p><strong>El método.</strong> Desarrollando <span class="math inline">\(k_2\)</span> a primer orden alrededor de <span class="math inline">\((t_n,y_n)\)</span>,</p>
+<p><span class="math display">\[
+k_2=f+\alpha\Delta t\,f_t+\beta\Delta t\,f_y f+O(\Delta t^2),
+\]</span></p>
+<p>y reemplazando,</p>
+<p><span class="math display">\[
+y_{n+1}=y_n+(b_1+b_2)\,\Delta t\,f
++b_2\,\Delta t^2\,(\alpha f_t+\beta f_y f)+O(\Delta t^3).
+\]</span></p>
+<p><strong>Igualando</strong> los coeficientes de <span class="math inline">\(\Delta t\)</span> y de <span class="math inline">\(\Delta t^2\)</span> para cualquier <span class="math inline">\(f\)</span>:</p>
+<p><span class="math display">\[
+b_1+b_2=1,\qquad b_2\,\alpha=\frac12,\qquad b_2\,\beta=\frac12.
+\]</span></p>
+<p>Son tres ecuaciones para cuatro incógnitas: hay una <strong>familia</strong> de métodos de orden dos, todos con <span class="math inline">\(\alpha=\beta\)</span>. Dos elecciones habituales:</p>
+<ul>
+<li><strong>Punto medio</strong> (<span class="math inline">\(b_1=0\)</span>, <span class="math inline">\(b_2=1\)</span>, <span class="math inline">\(\alpha=\beta=\tfrac12\)</span>): se usa Euler para estimar el estado a mitad del paso, y la pendiente en ese punto para dar el paso completo, <span class="math display">\[
+y_{n+1}=y_n+\Delta t\,f\!\left(t_n+\tfrac{\Delta t}{2},\;
+y_n+\tfrac{\Delta t}{2}k_1\right).
+\]</span></li>
+<li><strong>Heun</strong> (<span class="math inline">\(b_1=b_2=\tfrac12\)</span>, <span class="math inline">\(\alpha=\beta=1\)</span>): se promedia la pendiente inicial con la pendiente en el punto que predice Euler, <span class="math display">\[
+y_{n+1}=y_n+\frac{\Delta t}{2}\left[k_1+f(t_n+\Delta t,\;y_n+\Delta t\,k_1)\right].
+\]</span></li>
+</ul>
+<p>El error local es <span class="math inline">\(O(\Delta t^3)\)</span> y, por el argumento de la sección 2.1, el error global es <span class="math inline">\(O(\Delta t^2)\)</span>. El costo es el doble que Euler: dos evaluaciones de <span class="math inline">\(f\)</span> por paso.</p>
+<div id="rk2" class="cell" data-execution_count="10">
+<div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> derivada_oscilador(t, y, omega<span class="op">=</span><span class="fl">1.0</span>):</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>    x, v <span class="op">=</span> y</span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> np.array([v, <span class="op">-</span>omega<span class="op">**</span><span class="dv">2</span> <span class="op">*</span> x])</span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> paso_rk2(t, y, dt, derivada<span class="op">=</span>derivada_oscilador, <span class="op">**</span>parametros):</span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Runge–Kutta de orden dos, variante del punto medio."""</span></span>
+<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a>    k1 <span class="op">=</span> derivada(t, y, <span class="op">**</span>parametros)</span>
+<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a>    k2 <span class="op">=</span> derivada(t <span class="op">+</span> dt <span class="op">/</span> <span class="dv">2</span>, y <span class="op">+</span> dt <span class="op">*</span> k1 <span class="op">/</span> <span class="dv">2</span>, <span class="op">**</span>parametros)</span>
+<span id="cb12-10"><a href="#cb12-10" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> y <span class="op">+</span> dt <span class="op">*</span> k2</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+</section>
+<section id="rk4" class="level3">
+<h3 class="anchored" data-anchor-id="rk4">3.2. RK4</h3>
+<p>La misma idea, llevada hasta coincidir con Taylor en el término <span class="math inline">\(\Delta t^4\)</span>, exige cuatro evaluaciones. La cuenta es igual a la anterior, pero mucho más larga, y vuelve a dar una familia de soluciones. La más usada es el método de Runge–Kutta clásico de orden cuatro:</p>
+<p><span class="math display">\[
+\begin{aligned}
+k_1 &amp;= f(t_n,y_n),\\
+k_2 &amp;= f(t_n+\tfrac12\Delta t,y_n+\tfrac12\Delta t k_1),\\
+k_3 &amp;= f(t_n+\tfrac12\Delta t,y_n+\tfrac12\Delta t k_2),\\
+k_4 &amp;= f(t_n+\Delta t,y_n+\Delta t k_3),\\
+y_{n+1} &amp;= y_n+\frac{\Delta t}{6}(k_1+2k_2+2k_3+k_4).
+\end{aligned}
+\]</span></p>
+<p>Las etapas <span class="math inline">\(k_2\)</span> y <span class="math inline">\(k_3\)</span> son dos estimaciones de la pendiente a mitad del paso, y <span class="math inline">\(k_4\)</span> una estimación al final. Si <span class="math inline">\(f\)</span> dependiera sólo de <span class="math inline">\(t\)</span>, el método se reduciría a la regla de Simpson para <span class="math inline">\(\int_{t_n}^{t_{n+1}}f\,dt\)</span>, con pesos <span class="math inline">\(\tfrac16\)</span>, <span class="math inline">\(\tfrac46\)</span> y <span class="math inline">\(\tfrac16\)</span>. El error local es <span class="math inline">\(O(\Delta t^5)\)</span> y el global, <span class="math inline">\(O(\Delta t^4)\)</span>, con cuatro evaluaciones de <span class="math inline">\(f\)</span> por paso.</p>
+<div id="rk4" class="cell" data-execution_count="11">
+<div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> paso_rk4(t, y, dt, derivada<span class="op">=</span>derivada_oscilador, <span class="op">**</span>parametros):</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>    k1 <span class="op">=</span> derivada(t, y, <span class="op">**</span>parametros)</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>    k2 <span class="op">=</span> derivada(t <span class="op">+</span> dt <span class="op">/</span> <span class="dv">2</span>, y <span class="op">+</span> dt <span class="op">*</span> k1 <span class="op">/</span> <span class="dv">2</span>, <span class="op">**</span>parametros)</span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>    k3 <span class="op">=</span> derivada(t <span class="op">+</span> dt <span class="op">/</span> <span class="dv">2</span>, y <span class="op">+</span> dt <span class="op">*</span> k2 <span class="op">/</span> <span class="dv">2</span>, <span class="op">**</span>parametros)</span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>    k4 <span class="op">=</span> derivada(t <span class="op">+</span> dt, y <span class="op">+</span> dt <span class="op">*</span> k3, <span class="op">**</span>parametros)</span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> y <span class="op">+</span> dt <span class="op">*</span> (k1 <span class="op">+</span> <span class="dv">2</span> <span class="op">*</span> k2 <span class="op">+</span> <span class="dv">2</span> <span class="op">*</span> k3 <span class="op">+</span> k4) <span class="op">/</span> <span class="dv">6</span></span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+</section>
+</section>
+<section id="verlet-aprovechar-la-forma-de-las-ecuaciones" class="level2">
+<h2 class="anchored" data-anchor-id="verlet-aprovechar-la-forma-de-las-ecuaciones">4. Verlet: aprovechar la forma de las ecuaciones</h2>
+<p>Runge–Kutta trata a <span class="math inline">\(\dot y=f(t,y)\)</span> como un sistema cualquiera. En mecánica, las ecuaciones tienen una forma particular:</p>
+<p><span class="math display">\[
+\dot x=v,\qquad \dot v=a(x),
+\]</span></p>
+<p>con una aceleración que depende sólo de la posición. Verlet aprovecha esa forma. Usamos la notación <span class="math inline">\(a_n=a(x_n)\)</span>.</p>
+<section id="deducción-störmerverlet" class="level3">
+<h3 class="anchored" data-anchor-id="deducción-störmerverlet">4.1. Deducción: Störmer–Verlet</h3>
+<p>Escribamos el desarrollo de Taylor de la posición hacia adelante y hacia atrás en el tiempo:</p>
+<p><span class="math display">\[
+\begin{aligned}
+x(t+\Delta t) &amp;= x+v\,\Delta t+\frac12a\,\Delta t^2+\frac16\dddot x\,\Delta t^3+\frac1{24}x^{(4)}\Delta t^4+O(\Delta t^5),\\
+x(t-\Delta t) &amp;= x-v\,\Delta t+\frac12a\,\Delta t^2-\frac16\dddot x\,\Delta t^3+\frac1{24}x^{(4)}\Delta t^4+O(\Delta t^5).
+\end{aligned}
+\]</span></p>
+<p>Al <strong>sumarlas</strong>, se cancelan todos los términos impares, incluida la velocidad:</p>
+<p><span class="math display">\[
+x(t+\Delta t)+x(t-\Delta t)=2x+a\,\Delta t^2+\frac1{12}x^{(4)}\Delta t^4+O(\Delta t^6).
+\]</span></p>
+<p>Descartando el término en <span class="math inline">\(\Delta t^4\)</span>,</p>
+<p><span class="math display">\[
+\boxed{x_{n+1}=2x_n-x_{n-1}+a_n\,\Delta t^2}
+\qquad\text{con error local } \tau_n=\frac1{12}x^{(4)}\Delta t^4=O(\Delta t^4).
+\]</span></p>
+<p>Ésta es la forma original del método, llamada de <strong>Störmer–Verlet</strong> o de posiciones. Tiene tres rasgos:</p>
+<ul>
+<li>usa <strong>una sola evaluación</strong> de la fuerza por paso;</li>
+<li>es <strong>simétrica en el tiempo</strong>: si se intercambian <span class="math inline">\(x_{n+1}\)</span> y <span class="math inline">\(x_{n-1}\)</span> (es decir, <span class="math inline">\(\Delta t\to-\Delta t\)</span>), la ecuación no cambia, igual que la dinámica exacta sin rozamiento;</li>
+<li>es un método de <strong>dos pasos</strong>: necesita <span class="math inline">\(x_{n-1}\)</span> además de <span class="math inline">\(x_n\)</span>. Para arrancar hay que obtener <span class="math inline">\(x_1\)</span> de otra manera, por ejemplo con <span class="math inline">\(x_1=x_0+v_0\Delta t+\tfrac12a_0\Delta t^2\)</span>.</li>
+</ul>
+<p>La velocidad no aparece. Si se necesita, por ejemplo para la energía, se la estima restando los dos desarrollos:</p>
+<p><span class="math display">\[
+v_n=\frac{x_{n+1}-x_{n-1}}{2\Delta t}+O(\Delta t^2).
+\]</span></p>
+<p><strong>Orden global.</strong> La cuenta anterior tiene un término descartado de orden <span class="math inline">\(\Delta t^4\)</span>, pero Störmer no avanza el estado con una sola suma como Euler: su lado izquierdo es una <strong>segunda diferencia</strong>. Por eso, aunque <span class="math inline">\(\tau_n\)</span> es el error local, la regla de la sección 2.1 (“error local <span class="math inline">\(O(\Delta t^{p+1})\)</span>, error global <span class="math inline">\(O(\Delta t^p)\)</span>”) <strong>no se aplica</strong>: esa regla supone que los errores de cada paso simplemente se suman. Al dividir la fórmula por <span class="math inline">\(\Delta t^2\)</span> se lee como una aproximación de la aceleración,</p>
+<p><span class="math display">\[
+\frac{x_{n+1}-2x_n+x_{n-1}}{\Delta t^2}=a_n+O(\Delta t^2).
+\]</span></p>
+<p>Es decir, Verlet reemplaza la aceleración exacta por una aproximación de orden dos. Integrar una aceleración con ese error durante un tiempo fijo deja un error de posición también de orden dos. Por eso Störmer–Verlet —y sus formas leapfrog y Velocity Verlet— tienen <strong>orden global dos</strong>. La tabla de la sección 5.1 lo confirma al refinar el paso.</p>
+</section>
+<section id="leapfrog-velocidades-a-mitad-del-paso" class="level3">
+<h3 class="anchored" data-anchor-id="leapfrog-velocidades-a-mitad-del-paso">4.2. Leapfrog: velocidades a mitad del paso</h3>
+<p>Si definimos las velocidades en los <strong>puntos medios</strong> del intervalo, <span class="math inline">\(v_{n+1/2}=(x_{n+1}-x_n)/\Delta t\)</span>, la fórmula de Störmer se separa en dos actualizaciones que se alternan, saltando una sobre la otra como en el juego del rango (en inglés, <em>leapfrog</em>):</p>
+<p><span class="math display">\[
+\begin{aligned}
+v_{n+1/2} &amp;= v_{n-1/2}+a_n\,\Delta t,\\
+x_{n+1} &amp;= x_n+v_{n+1/2}\,\Delta t.
+\end{aligned}
+\]</span></p>
+<p>Restando <span class="math inline">\(x_{n+1}-x_n\)</span> y <span class="math inline">\(x_n-x_{n-1}\)</span> se recupera exactamente la forma de Störmer. Es el mismo método: posiciones en los tiempos enteros y velocidades en los semienteros. Su inconveniente es que <span class="math inline">\(x\)</span> y <span class="math inline">\(v\)</span> nunca se conocen en el mismo instante.</p>
+</section>
+<section id="velocity-verlet-posiciones-y-velocidades-en-el-mismo-tiempo" class="level3">
+<h3 class="anchored" data-anchor-id="velocity-verlet-posiciones-y-velocidades-en-el-mismo-tiempo">4.3. Velocity Verlet: posiciones y velocidades en el mismo tiempo</h3>
+<p>Para tener <span class="math inline">\(x_n\)</span> y <span class="math inline">\(v_n\)</span> juntos, partimos el cambio de velocidad del leapfrog en dos mitades, una a cada lado de la actualización de la posición. Cada paso queda formado por un <strong>medio impulso</strong>, un <strong>desplazamiento</strong> y otro <strong>medio impulso</strong>:</p>
+<p><span class="math display">\[
+\begin{aligned}
+v_{n+1/2} &amp;= v_n+\frac12a_n\,\Delta t,\\
+x_{n+1} &amp;= x_n+v_{n+1/2}\,\Delta t,\\
+v_{n+1} &amp;= v_{n+1/2}+\frac12a_{n+1}\,\Delta t.
+\end{aligned}
+\]</span></p>
+<p>Eliminando la velocidad intermedia se obtiene la forma habitual de <strong>Velocity Verlet</strong>, que actualiza primero la posición y después combina la aceleración vieja con la nueva:</p>
+<p><span class="math display">\[
+x_{n+1}=x_n+v_n\Delta t+\frac12a_n\Delta t^2,
+\]</span></p>
+<p><span class="math display">\[
+v_{n+1}=v_n+\frac12(a_n+a_{n+1})\Delta t.
+\]</span></p>
+<p>En una implementación que conserva <span class="math inline">\(a_{n+1}\)</span> para el paso siguiente, sólo hace falta una evaluación <strong>nueva</strong> de la fuerza por paso. La función <code>paso_verlet</code> de abajo, en cambio, es una función de paso aislada: no guarda esa aceleración entre llamadas y por eso evalúa la fuerza en ambos extremos del paso. Al comparar el costo de ese código contaremos dos evaluaciones por paso.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Variante</th>
+<th>Qué se guarda</th>
+<th>Arranque</th>
+<th>Velocidad</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Störmer–Verlet</td>
+<td><span class="math inline">\(x_{n-1}\)</span>, <span class="math inline">\(x_n\)</span></td>
+<td>necesita <span class="math inline">\(x_1\)</span> aparte</td>
+<td>estimada, <span class="math inline">\(O(\Delta t^2)\)</span></td>
+</tr>
+<tr class="even">
+<td>Leapfrog</td>
+<td><span class="math inline">\(x_n\)</span>, <span class="math inline">\(v_{n-1/2}\)</span></td>
+<td>necesita <span class="math inline">\(v_{1/2}\)</span> aparte</td>
+<td>en tiempos semienteros</td>
+</tr>
+<tr class="odd">
+<td>Velocity Verlet</td>
+<td><span class="math inline">\(x_n\)</span>, <span class="math inline">\(v_n\)</span></td>
+<td>basta con <span class="math inline">\((x_0,v_0)\)</span></td>
+<td>en los mismos tiempos que <span class="math inline">\(x\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>Las tres producen la <strong>misma sucesión de posiciones</strong> si se inicializan de forma consistente. Para comprobarlo, de la forma de Velocity Verlet:</p>
+<p><span class="math display">\[
+x_{n+1}-x_n=(x_n-x_{n-1})+(v_n-v_{n-1})\Delta t+\frac12(a_n-a_{n-1})\Delta t^2
+=(x_n-x_{n-1})+a_n\Delta t^2,
+\]</span></p>
+<p>usando <span class="math inline">\(v_n-v_{n-1}=\tfrac12(a_{n-1}+a_n)\Delta t\)</span>. Es la forma de Störmer.</p>
+<div id="verlet" class="cell" data-execution_count="12">
+<div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> paso_verlet(t, y, dt, omega<span class="op">=</span><span class="fl">1.0</span>):</span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>    x, v <span class="op">=</span> y</span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>    a <span class="op">=</span> <span class="op">-</span>omega<span class="op">**</span><span class="dv">2</span> <span class="op">*</span> x</span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>    x_nuevo <span class="op">=</span> x <span class="op">+</span> dt <span class="op">*</span> v <span class="op">+</span> <span class="fl">0.5</span> <span class="op">*</span> dt<span class="op">**</span><span class="dv">2</span> <span class="op">*</span> a</span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>    a_nueva <span class="op">=</span> <span class="op">-</span>omega<span class="op">**</span><span class="dv">2</span> <span class="op">*</span> x_nuevo</span>
+<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a>    v_nuevo <span class="op">=</span> v <span class="op">+</span> <span class="fl">0.5</span> <span class="op">*</span> dt <span class="op">*</span> (a <span class="op">+</span> a_nueva)</span>
+<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> np.array([x_nuevo, v_nuevo])</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p>La equivalencia también se puede controlar numéricamente: integramos con la forma de Störmer, arrancando con el mismo <span class="math inline">\(x_1\)</span>, y comparamos las posiciones.</p>
+<div id="verlet-equivalencia" class="cell" data-execution_count="13">
+<div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> stormer_verlet(x0, v0, dt, n_pasos, omega<span class="op">=</span><span class="fl">1.0</span>):</span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>    x <span class="op">=</span> np.empty(n_pasos <span class="op">+</span> <span class="dv">1</span>)</span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>    x[<span class="dv">0</span>] <span class="op">=</span> x0</span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>    x[<span class="dv">1</span>] <span class="op">=</span> x0 <span class="op">+</span> v0 <span class="op">*</span> dt <span class="op">-</span> <span class="fl">0.5</span> <span class="op">*</span> omega<span class="op">**</span><span class="dv">2</span> <span class="op">*</span> x0 <span class="op">*</span> dt<span class="op">**</span><span class="dv">2</span></span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> n <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1</span>, n_pasos):</span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a>        x[n <span class="op">+</span> <span class="dv">1</span>] <span class="op">=</span> <span class="dv">2</span> <span class="op">*</span> x[n] <span class="op">-</span> x[n <span class="op">-</span> <span class="dv">1</span>] <span class="op">-</span> omega<span class="op">**</span><span class="dv">2</span> <span class="op">*</span> x[n] <span class="op">*</span> dt<span class="op">**</span><span class="dv">2</span></span>
+<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> x</span>
+<span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-9"><a href="#cb15-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-10"><a href="#cb15-10" aria-hidden="true" tabindex="-1"></a>_, y_velocity <span class="op">=</span> integrar(paso_verlet, y0, t_final, dt)</span>
+<span id="cb15-11"><a href="#cb15-11" aria-hidden="true" tabindex="-1"></a>x_stormer <span class="op">=</span> stormer_verlet(<span class="op">*</span>y0, dt, <span class="bu">len</span>(y_velocity) <span class="op">-</span> <span class="dv">1</span>)</span>
+<span id="cb15-12"><a href="#cb15-12" aria-hidden="true" tabindex="-1"></a>diferencia <span class="op">=</span> np.<span class="bu">max</span>(np.<span class="bu">abs</span>(x_stormer <span class="op">-</span> y_velocity[:, <span class="dv">0</span>]))</span>
+<span id="cb15-13"><a href="#cb15-13" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"máxima diferencia entre posiciones: </span><span class="sc">{</span>diferencia<span class="sc">:.1e}</span><span class="ss">"</span>)</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>máxima diferencia entre posiciones: 6.4e-15</code></pre>
+</div>
+</div>
+<p>La diferencia es del orden del redondeo: no son dos métodos distintos, sino dos maneras de organizar la misma cuenta.</p>
+<p>Verlet es de orden dos, menor que RK4. Sin embargo, respeta propiedades geométricas de la dinámica hamiltoniana que resultan importantes al integrar durante tiempos muy largos. No conserva exactamente la energía en cada paso: su error energético típicamente <strong>oscila sin una deriva sistemática</strong>.</p>
+</section>
+</section>
+<section id="el-experimento-decisivo" class="level2">
+<h2 class="anchored" data-anchor-id="el-experimento-decisivo">5. El experimento decisivo</h2>
+<p>Comparemos los métodos con más de un observable:</p>
+<ul>
+<li>error contra el tamaño del paso;</li>
+<li>número de evaluaciones de la fuerza por paso;</li>
+<li>retrato de fase <span class="math inline">\((x,v)\)</span>;</li>
+<li>energía contra el tiempo, durante muchos períodos.</li>
+</ul>
+<div id="metodos" class="cell" data-execution_count="14">
+<div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>metodos <span class="op">=</span> [</span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>    (euler_explicito, <span class="st">"Euler explícito"</span>, <span class="dv">1</span>),</span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>    (euler_implicito, <span class="st">"Euler implícito"</span>, <span class="dv">1</span>),</span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>    (paso_rk2, <span class="st">"RK2"</span>, <span class="dv">2</span>),</span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a>    (paso_rk4, <span class="st">"RK4"</span>, <span class="dv">4</span>),</span>
+<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a>    (paso_verlet, <span class="st">"Verlet"</span>, <span class="dv">2</span>),</span>
+<span id="cb17-7"><a href="#cb17-7" aria-hidden="true" tabindex="-1"></a>]</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p>La tercera columna es el número de evaluaciones de la fuerza por paso. En Euler implícito contamos una porque, para este problema lineal, el paso se despeja a mano; en general exige resolver una ecuación en cada paso.</p>
+<section id="tabla-de-convergencia" class="level3">
+<h3 class="anchored" data-anchor-id="tabla-de-convergencia">5.1. Tabla de convergencia</h3>
+<p>Integramos exactamente un período, <span class="math inline">\(T=2\pi\)</span>, de modo que la solución exacta vuelve al estado inicial y el error es <span class="math inline">\(e=\max(|x_N-1|,|v_N|)\)</span>. Duplicamos <span class="math inline">\(N\)</span> en cada fila, así que <span class="math inline">\(\Delta t\)</span> se divide por dos y podemos usar la fórmula de la sección 2.1.</p>
+<p><strong>Antes de ejecutar:</strong> según el orden de cada método, ¿por cuánto debería dividirse el error de una fila a la siguiente? Con <span class="math inline">\(N=20\)</span>, ¿qué método esperan que tenga el menor error?</p>
+<div id="tabla-convergencia" class="cell" data-execution_count="15">
+<div class="sourceCode cell-code" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>periodo <span class="op">=</span> <span class="dv">2</span> <span class="op">*</span> np.pi</span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>numeros_de_pasos <span class="op">=</span> [<span class="dv">20</span>, <span class="dv">40</span>, <span class="dv">80</span>, <span class="dv">160</span>, <span class="dv">320</span>]</span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> paso, nombre, evaluaciones <span class="kw">in</span> metodos:</span>
+<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="ch">\n</span><span class="sc">{</span>nombre<span class="sc">}</span><span class="ss"> (evaluaciones de la fuerza por paso: </span><span class="sc">{</span>evaluaciones<span class="sc">}</span><span class="ss">)"</span>)</span>
+<span id="cb18-6"><a href="#cb18-6" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span><span class="st">'N'</span><span class="sc">:&gt;5}</span><span class="ss"> </span><span class="sc">{</span><span class="st">'dt'</span><span class="sc">:&gt;8}</span><span class="ss"> </span><span class="sc">{</span><span class="st">'error'</span><span class="sc">:&gt;11}</span><span class="ss"> </span><span class="sc">{</span><span class="st">'p observado'</span><span class="sc">:&gt;12}</span><span class="ss">"</span>)</span>
+<span id="cb18-7"><a href="#cb18-7" aria-hidden="true" tabindex="-1"></a>    error_anterior <span class="op">=</span> <span class="va">None</span></span>
+<span id="cb18-8"><a href="#cb18-8" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> n_pasos <span class="kw">in</span> numeros_de_pasos:</span>
+<span id="cb18-9"><a href="#cb18-9" aria-hidden="true" tabindex="-1"></a>        _, y <span class="op">=</span> integrar(paso, y0, periodo, periodo <span class="op">/</span> n_pasos)</span>
+<span id="cb18-10"><a href="#cb18-10" aria-hidden="true" tabindex="-1"></a>        error <span class="op">=</span> np.<span class="bu">max</span>(np.<span class="bu">abs</span>(y[<span class="op">-</span><span class="dv">1</span>] <span class="op">-</span> y0))</span>
+<span id="cb18-11"><a href="#cb18-11" aria-hidden="true" tabindex="-1"></a>        orden <span class="op">=</span> (</span>
+<span id="cb18-12"><a href="#cb18-12" aria-hidden="true" tabindex="-1"></a>            <span class="ss">f"</span><span class="sc">{</span>np<span class="sc">.</span>log2(error_anterior <span class="op">/</span> error)<span class="sc">:.3f}</span><span class="ss">"</span></span>
+<span id="cb18-13"><a href="#cb18-13" aria-hidden="true" tabindex="-1"></a>            <span class="cf">if</span> error_anterior <span class="kw">is</span> <span class="kw">not</span> <span class="va">None</span> <span class="cf">else</span> <span class="st">"—"</span></span>
+<span id="cb18-14"><a href="#cb18-14" aria-hidden="true" tabindex="-1"></a>        )</span>
+<span id="cb18-15"><a href="#cb18-15" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>n_pasos<span class="sc">:5d}</span><span class="ss"> </span><span class="sc">{</span>periodo <span class="op">/</span> n_pasos<span class="sc">:8.4f}</span><span class="ss"> </span><span class="sc">{</span>error<span class="sc">:11.3e}</span><span class="ss"> </span><span class="sc">{</span>orden<span class="sc">:&gt;12}</span><span class="ss">"</span>)</span>
+<span id="cb18-16"><a href="#cb18-16" aria-hidden="true" tabindex="-1"></a>        error_anterior <span class="op">=</span> error</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+Euler explícito (evaluaciones de la fuerza por paso: 1)
+    N       dt       error  p observado
+   20   0.3142   1.514e+00            —
+   40   0.1571   6.261e-01        1.274
+   80   0.0785   2.788e-01        1.167
+  160   0.0393   1.312e-01        1.087
+  320   0.0196   6.361e-02        1.044
+
+Euler implícito (evaluaciones de la fuerza por paso: 1)
+    N       dt       error  p observado
+   20   0.3142   6.173e-01            —
+   40   0.1571   3.866e-01        0.675
+   80   0.0785   2.181e-01        0.826
+  160   0.0393   1.160e-01        0.911
+  320   0.0196   5.981e-02        0.955
+
+RK2 (evaluaciones de la fuerza por paso: 2)
+    N       dt       error  p observado
+   20   0.3142   1.025e-01            —
+   40   0.1571   2.572e-02        1.994
+   80   0.0785   6.450e-03        1.996
+  160   0.0393   1.614e-03        1.998
+  320   0.0196   4.037e-04        2.000
+
+RK4 (evaluaciones de la fuerza por paso: 4)
+    N       dt       error  p observado
+   20   0.3142   4.921e-04            —
+   40   0.1571   3.160e-05        3.961
+   80   0.0785   1.988e-06        3.990
+  160   0.0393   1.245e-07        3.998
+  320   0.0196   7.781e-09        3.999
+
+Verlet (evaluaciones de la fuerza por paso: 2)
+    N       dt       error  p observado
+   20   0.3142   2.580e-02            —
+   40   0.1571   6.458e-03        1.998
+   80   0.0785   1.615e-03        2.000
+  160   0.0393   4.037e-04        2.000
+  320   0.0196   1.009e-04        2.000</code></pre>
+</div>
+</div>
+<p>Dos lecturas de la tabla:</p>
+<ul>
+<li><strong>El orden:</strong> el <span class="math inline">\(p\)</span> observado se estabiliza cerca de 1, 1, 2, 4 y 2. En las primeras filas de los dos Euler todavía no estamos en el régimen asintótico.</li>
+<li><strong>El costo:</strong> para comparar métodos con justicia hay que hacerlo a igual número de evaluaciones de la fuerza. RK4 con <span class="math inline">\(N=20\)</span> hace 80 evaluaciones, igual que Verlet con <span class="math inline">\(N=40\)</span> o Euler con <span class="math inline">\(N=80\)</span>. Comparen los tres errores.</li>
+</ul>
+</section>
+<section id="retrato-de-fase" class="level3">
+<h3 class="anchored" data-anchor-id="retrato-de-fase">5.2. Retrato de fase</h3>
+<div id="cell-fig-fase" class="cell" data-execution_count="16">
+<div class="sourceCode cell-code" id="cb20"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">5</span>, <span class="dv">5</span>))</span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> paso, nombre, _ <span class="kw">in</span> metodos:</span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> paso <span class="kw">is</span> paso_rk2:</span>
+<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a>        <span class="cf">continue</span></span>
+<span id="cb20-5"><a href="#cb20-5" aria-hidden="true" tabindex="-1"></a>    _, y <span class="op">=</span> integrar(paso, y0, t_final, dt)</span>
+<span id="cb20-6"><a href="#cb20-6" aria-hidden="true" tabindex="-1"></a>    ax.plot(y[:, <span class="dv">0</span>], y[:, <span class="dv">1</span>], label<span class="op">=</span>nombre)</span>
+<span id="cb20-7"><a href="#cb20-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-8"><a href="#cb20-8" aria-hidden="true" tabindex="-1"></a>theta <span class="op">=</span> np.linspace(<span class="dv">0</span>, <span class="dv">2</span> <span class="op">*</span> np.pi, <span class="dv">400</span>)</span>
+<span id="cb20-9"><a href="#cb20-9" aria-hidden="true" tabindex="-1"></a>ax.plot(np.cos(theta), <span class="op">-</span>np.sin(theta), <span class="st">"k--"</span>, lw<span class="op">=</span><span class="dv">1</span>, label<span class="op">=</span><span class="st">"exacta"</span>)</span>
+<span id="cb20-10"><a href="#cb20-10" aria-hidden="true" tabindex="-1"></a>ax.<span class="bu">set</span>(xlabel<span class="op">=</span><span class="st">"$x$"</span>, ylabel<span class="op">=</span><span class="st">"$v$"</span>, aspect<span class="op">=</span><span class="st">"equal"</span>, xlim<span class="op">=</span>(<span class="op">-</span><span class="dv">2</span>, <span class="dv">2</span>), ylim<span class="op">=</span>(<span class="op">-</span><span class="dv">2</span>, <span class="dv">2</span>))</span>
+<span id="cb20-11"><a href="#cb20-11" aria-hidden="true" tabindex="-1"></a>ax.legend()</span>
+<span id="cb20-12"><a href="#cb20-12" aria-hidden="true" tabindex="-1"></a>ax.grid(alpha<span class="op">=</span><span class="fl">0.25</span>)</span>
+<span id="cb20-13"><a href="#cb20-13" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div id="fig-fase" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-fase-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="02-1-integradores_files/figure-html/fig-fase-output-1.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-fase-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;6: Retrato de fase durante doce períodos con dt = 0.15: estabilidad no equivale a conservación de la dinámica.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>Con este paso y doce períodos, RK4 y Verlet se superponen con la órbita exacta. ¿Alcanza esta figura para decidir entre ellos?</p>
+</section>
+<section id="energía-durante-mil-períodos" class="level3">
+<h3 class="anchored" data-anchor-id="energía-durante-mil-períodos">5.3. Energía durante mil períodos</h3>
+<p>Repetimos la integración con RK4 y Verlet durante mil períodos, con un paso más grande, <span class="math inline">\(\Delta t=0.3\)</span>, para que las diferencias aparezcan antes.</p>
+<p><strong>Antes de ejecutar:</strong> ¿qué método esperan que termine con menor error de energía? ¿Esperan que alguno de los dos errores crezca con el tiempo?</p>
+<div id="cell-fig-energia-largo" class="cell" data-execution_count="17">
+<div class="sourceCode cell-code" id="cb21"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>dt_largo <span class="op">=</span> <span class="fl">0.3</span></span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>t_largo <span class="op">=</span> <span class="dv">1000</span> <span class="op">*</span> <span class="dv">2</span> <span class="op">*</span> np.pi</span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>periodos_zoom <span class="op">=</span> <span class="dv">3</span></span>
+<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a>fig, (zoom, ax) <span class="op">=</span> plt.subplots(</span>
+<span id="cb21-6"><a href="#cb21-6" aria-hidden="true" tabindex="-1"></a>    <span class="dv">1</span>, <span class="dv">2</span>, figsize<span class="op">=</span>(<span class="dv">10</span>, <span class="dv">4</span>), layout<span class="op">=</span><span class="st">"constrained"</span>, gridspec_kw<span class="op">=</span>{<span class="st">"width_ratios"</span>: [<span class="dv">1</span>, <span class="dv">2</span>]}</span>
+<span id="cb21-7"><a href="#cb21-7" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb21-8"><a href="#cb21-8" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> paso, nombre <span class="kw">in</span> [(paso_verlet, <span class="st">"Verlet"</span>), (paso_rk4, <span class="st">"RK4"</span>)]:</span>
+<span id="cb21-9"><a href="#cb21-9" aria-hidden="true" tabindex="-1"></a>    t, y <span class="op">=</span> integrar(paso, y0, t_largo, dt_largo)</span>
+<span id="cb21-10"><a href="#cb21-10" aria-hidden="true" tabindex="-1"></a>    energia <span class="op">=</span> <span class="fl">0.5</span> <span class="op">*</span> (y[:, <span class="dv">0</span>] <span class="op">**</span> <span class="dv">2</span> <span class="op">+</span> y[:, <span class="dv">1</span>] <span class="op">**</span> <span class="dv">2</span>)</span>
+<span id="cb21-11"><a href="#cb21-11" aria-hidden="true" tabindex="-1"></a>    error <span class="op">=</span> energia <span class="op">/</span> energia[<span class="dv">0</span>] <span class="op">-</span> <span class="dv">1</span></span>
+<span id="cb21-12"><a href="#cb21-12" aria-hidden="true" tabindex="-1"></a>    periodos <span class="op">=</span> t <span class="op">/</span> (<span class="dv">2</span> <span class="op">*</span> np.pi)</span>
+<span id="cb21-13"><a href="#cb21-13" aria-hidden="true" tabindex="-1"></a>    primeros <span class="op">=</span> periodos <span class="op">&lt;=</span> periodos_zoom</span>
+<span id="cb21-14"><a href="#cb21-14" aria-hidden="true" tabindex="-1"></a>    zoom.plot(periodos[primeros], error[primeros], <span class="st">".-"</span>, ms<span class="op">=</span><span class="dv">3</span>, lw<span class="op">=</span><span class="fl">0.8</span>, zorder<span class="op">=</span><span class="dv">3</span>, label<span class="op">=</span>nombre)</span>
+<span id="cb21-15"><a href="#cb21-15" aria-hidden="true" tabindex="-1"></a>    ax.plot(periodos, error, lw<span class="op">=</span><span class="fl">0.8</span>, zorder<span class="op">=</span><span class="dv">3</span>, label<span class="op">=</span>nombre)</span>
+<span id="cb21-16"><a href="#cb21-16" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>nombre<span class="sc">}</span><span class="ss">: error relativo de energía final </span><span class="sc">{</span>error[<span class="op">-</span><span class="dv">1</span>]<span class="sc">:+.3e}</span><span class="ss">"</span>)</span>
+<span id="cb21-17"><a href="#cb21-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-18"><a href="#cb21-18" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> eje <span class="kw">in</span> (zoom, ax):</span>
+<span id="cb21-19"><a href="#cb21-19" aria-hidden="true" tabindex="-1"></a>    eje.axhline(<span class="dv">0</span>, color<span class="op">=</span><span class="st">"black"</span>, lw<span class="op">=</span><span class="dv">1</span>, zorder<span class="op">=</span><span class="dv">1</span>)</span>
+<span id="cb21-20"><a href="#cb21-20" aria-hidden="true" tabindex="-1"></a>    eje.<span class="bu">set</span>(xlabel<span class="op">=</span><span class="st">"tiempo [períodos]"</span>, ylabel<span class="op">=</span><span class="st">"$(E(t)-E_0)/E_0$"</span>)</span>
+<span id="cb21-21"><a href="#cb21-21" aria-hidden="true" tabindex="-1"></a>    eje.grid(alpha<span class="op">=</span><span class="fl">0.25</span>)</span>
+<span id="cb21-22"><a href="#cb21-22" aria-hidden="true" tabindex="-1"></a>zoom.<span class="bu">set</span>(title<span class="op">=</span><span class="ss">f"Primeros </span><span class="sc">{</span>periodos_zoom<span class="sc">}</span><span class="ss"> períodos"</span>)</span>
+<span id="cb21-23"><a href="#cb21-23" aria-hidden="true" tabindex="-1"></a>ax.<span class="bu">set</span>(title<span class="op">=</span><span class="st">"Mil períodos"</span>)</span>
+<span id="cb21-24"><a href="#cb21-24" aria-hidden="true" tabindex="-1"></a>ax.legend()</span>
+<span id="cb21-25"><a href="#cb21-25" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Verlet: error relativo de energía final -2.105e-02
+RK4: error relativo de energía final -1.892e-01</code></pre>
+</div>
+<div class="cell-output cell-output-display">
+<div id="fig-energia-largo" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-energia-largo-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="02-1-integradores_files/figure-html/fig-energia-largo-output-2.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-energia-largo-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;7: Error relativo de energía con dt = 0.3. Izquierda: los tres primeros períodos. Derecha: mil períodos, donde las oscilaciones de Verlet se ven como una banda.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>En el panel de la izquierda se ve qué es la banda: el error de Verlet va y vuelve entre <span class="math inline">\(0\)</span> y <span class="math inline">\(-\Delta t^2/4\)</span> <strong>dos veces por período</strong>, mientras que el de RK4 es casi nulo. Para el oscilador, Verlet conserva exactamente una energía levemente modificada, <span class="math inline">\(\tilde E=\tfrac12\left[v^2+(1-\Delta t^2/4)\,x^2\right]\)</span>; por eso <span class="math inline">\(E\)</span> sólo puede oscilar alrededor de ella, sin alejarse.</p>
+<p>En el panel de la derecha, RK4 pierde energía de manera lenta pero sistemática: su error crece con el tiempo y supera al de Verlet después de un centenar de períodos. El error de Verlet, en cambio, no crece. Cuál de los dos conviene depende de la pregunta y del tiempo de integración.</p>
+</section>
+<section id="discusión-en-grupos" class="level3">
+<h3 class="anchored" data-anchor-id="discusión-en-grupos">Discusión en grupos</h3>
+<p>Elijan y justifiquen un método para cada situación:</p>
+<ol type="1">
+<li>obtener alta precisión durante diez períodos;</li>
+<li>estudiar cualitativamente diez mil períodos;</li>
+<li>resolver un oscilador con una fuerza externa dependiente del tiempo;</li>
+<li>resolver un sistema fuertemente amortiguado;</li>
+<li>comparar resultados cuando no conocemos la solución exacta.</li>
+</ol>
+<p>La respuesta no debería ser sólo el nombre del método: debe indicar qué evidencia se mediría para decidir si el resultado es confiable.</p>
+</section>
+</section>
+<section id="qué-podemos-concluir-y-qué-no" class="level2">
+<h2 class="anchored" data-anchor-id="qué-podemos-concluir-y-qué-no">6. Qué podemos concluir y qué no</h2>
+<p>Podemos concluir que:</p>
+<ul>
+<li>el orden mide cómo disminuye el error al refinar <span class="math inline">\(\Delta t\)</span>;</li>
+<li>la estabilidad no garantiza fidelidad física;</li>
+<li>una cantidad conservada ofrece evidencia adicional cuando no tenemos una solución exacta;</li>
+<li>RK4 prioriza precisión general y Verlet la estructura de ciertos sistemas mecánicos;</li>
+<li>ningún gráfico aislado valida una simulación.</li>
+</ul>
+<p>No podemos concluir que:</p>
+<ul>
+<li>el método de mayor orden sea siempre la mejor elección;</li>
+<li>una energía casi constante demuestre que todo el cálculo es correcto;</li>
+<li>observar la pendiente esperada con sólo dos pasos demuestre convergencia;</li>
+<li>un test que pasa valide casos físicos que el test no representa.</li>
+</ul>
+<section id="puente-con-el-tp-02" class="level3">
+<h3 class="anchored" data-anchor-id="puente-con-el-tp-02">Puente con el TP 02</h3>
+<p>En el <a href="../../contenidos/TPs/02-oscilador-recargado/index.html">TP 02</a> van a trabajar como desarrolladores y auditores:</p>
+<ol type="1">
+<li>implementar y probar Velocity Verlet;</li>
+<li>examinar informes numéricos plausibles pero potencialmente incorrectos;</li>
+<li>convertir los controles de esa auditoría en tests;</li>
+<li>comparar RK4 y Verlet en el péndulo no lineal, a tiempos largos;</li>
+<li>usar el historial de Git para dejar evidencia de cada diagnóstico y corrección.</li>
+</ol>
+<p>La pregunta de salida es la misma que al comienzo, pero ahora exige criterios operativos:</p>
+<blockquote class="blockquote">
+<p><strong>¿Qué observaciones concretas nos harían confiar —o desconfiar— de esta simulación?</strong></p>
+</blockquote>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+window.document.addEventListener("DOMContentLoaded", function (event) {
+  const toggleBodyColorMode = (bsSheetEl) => {
+    const mode = bsSheetEl.getAttribute("data-mode");
+    const bodyEl = window.document.querySelector("body");
+    if (mode === "dark") {
+      bodyEl.classList.add("quarto-dark");
+      bodyEl.classList.remove("quarto-light");
+    } else {
+      bodyEl.classList.add("quarto-light");
+      bodyEl.classList.remove("quarto-dark");
+    }
+  }
+  const toggleBodyColorPrimary = () => {
+    const bsSheetEl = window.document.querySelector("link#quarto-bootstrap");
+    if (bsSheetEl) {
+      toggleBodyColorMode(bsSheetEl);
+    }
+  }
+  toggleBodyColorPrimary();  
+  const icon = "";
+  const anchorJS = new window.AnchorJS();
+  anchorJS.options = {
+    placement: 'right',
+    icon: icon
+  };
+  anchorJS.add('.anchored');
+  const isCodeAnnotation = (el) => {
+    for (const clz of el.classList) {
+      if (clz.startsWith('code-annotation-')) {                     
+        return true;
+      }
+    }
+    return false;
+  }
+  const onCopySuccess = function(e) {
+    // button target
+    const button = e.trigger;
+    // don't keep focus
+    button.blur();
+    // flash "checked"
+    button.classList.add('code-copy-button-checked');
+    var currentTitle = button.getAttribute("title");
+    button.setAttribute("title", "Copiado");
+    let tooltip;
+    if (window.bootstrap) {
+      button.setAttribute("data-bs-toggle", "tooltip");
+      button.setAttribute("data-bs-placement", "left");
+      button.setAttribute("data-bs-title", "Copiado");
+      tooltip = new bootstrap.Tooltip(button, 
+        { trigger: "manual", 
+          customClass: "code-copy-button-tooltip",
+          offset: [0, -8]});
+      tooltip.show();    
+    }
+    setTimeout(function() {
+      if (tooltip) {
+        tooltip.hide();
+        button.removeAttribute("data-bs-title");
+        button.removeAttribute("data-bs-toggle");
+        button.removeAttribute("data-bs-placement");
+      }
+      button.setAttribute("title", currentTitle);
+      button.classList.remove('code-copy-button-checked');
+    }, 1000);
+    // clear code selection
+    e.clearSelection();
+  }
+  const getTextToCopy = function(trigger) {
+      const codeEl = trigger.previousElementSibling.cloneNode(true);
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+  }
+  const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+    text: getTextToCopy
+  });
+  clipboard.on('success', onCopySuccess);
+  if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+    // For code content inside modals, clipBoardJS needs to be initialized with a container option
+    // TODO: Check when it could be a function (https://github.com/zenorocha/clipboard.js/issues/860)
+    const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+      text: getTextToCopy,
+      container: window.document.getElementById('quarto-embedded-source-code-modal')
+    });
+    clipboardModal.on('success', onCopySuccess);
+  }
+    var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+    var mailtoRegex = new RegExp(/^mailto:/);
+      var filterRegex = new RegExp("https:\/\/cursos\.colavecchia\.net\/fisica-computacional\/");
+    var isInternal = (href) => {
+        return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+    }
+    // Inspect non-navigation links and adorn them if external
+ 	var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+    for (var i=0; i<links.length; i++) {
+      const link = links[i];
+      if (!isInternal(link.href)) {
+        // undo the damage that might have been done by quarto-nav.js in the case of
+        // links that we want to consider external
+        if (link.dataset.originalHref !== undefined) {
+          link.href = link.dataset.originalHref;
+        }
+      }
+    }
+  function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+    const config = {
+      allowHTML: true,
+      maxWidth: 500,
+      delay: 100,
+      arrow: false,
+      appendTo: function(el) {
+          return el.parentElement;
+      },
+      interactive: true,
+      interactiveBorder: 10,
+      theme: 'quarto',
+      placement: 'bottom-start',
+    };
+    if (contentFn) {
+      config.content = contentFn;
+    }
+    if (onTriggerFn) {
+      config.onTrigger = onTriggerFn;
+    }
+    if (onUntriggerFn) {
+      config.onUntrigger = onUntriggerFn;
+    }
+    window.tippy(el, config); 
+  }
+  const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+  for (var i=0; i<noterefs.length; i++) {
+    const ref = noterefs[i];
+    tippyHover(ref, function() {
+      // use id or data attribute instead here
+      let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+      try { href = new URL(href).hash; } catch {}
+      const id = href.replace(/^#\/?/, "");
+      const note = window.document.getElementById(id);
+      if (note) {
+        return note.innerHTML;
+      } else {
+        return "";
+      }
+    });
+  }
+  const xrefs = window.document.querySelectorAll('a.quarto-xref');
+  const processXRef = (id, note) => {
+    // Strip column container classes
+    const stripColumnClz = (el) => {
+      el.classList.remove("page-full", "page-columns");
+      if (el.children) {
+        for (const child of el.children) {
+          stripColumnClz(child);
+        }
+      }
+    }
+    stripColumnClz(note)
+    if (id === null || id.startsWith('sec-')) {
+      // Special case sections, only their first couple elements
+      const container = document.createElement("div");
+      if (note.children && note.children.length > 2) {
+        container.appendChild(note.children[0].cloneNode(true));
+        for (let i = 1; i < note.children.length; i++) {
+          const child = note.children[i];
+          if (child.tagName === "P" && child.innerText === "") {
+            continue;
+          } else {
+            container.appendChild(child.cloneNode(true));
+            break;
+          }
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(container);
+        }
+        return container.innerHTML
+      } else {
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        return note.innerHTML;
+      }
+    } else {
+      // Remove any anchor links if they are present
+      const anchorLink = note.querySelector('a.anchorjs-link');
+      if (anchorLink) {
+        anchorLink.remove();
+      }
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(note);
+      }
+      // TODO in 1.5, we should make sure this works without a callout special case
+      if (note.classList.contains("callout")) {
+        return note.outerHTML;
+      } else {
+        return note.innerHTML;
+      }
+    }
+  }
+  for (var i=0; i<xrefs.length; i++) {
+    const xref = xrefs[i];
+    tippyHover(xref, undefined, function(instance) {
+      instance.disable();
+      let url = xref.getAttribute('href');
+      let hash = undefined; 
+      if (url.startsWith('#')) {
+        hash = url;
+      } else {
+        try { hash = new URL(url).hash; } catch {}
+      }
+      if (hash) {
+        const id = hash.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note !== null) {
+          try {
+            const html = processXRef(id, note.cloneNode(true));
+            instance.setContent(html);
+          } finally {
+            instance.enable();
+            instance.show();
+          }
+        } else {
+          // See if we can fetch this
+          fetch(url.split('#')[0])
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.getElementById(id);
+            if (note !== null) {
+              const html = processXRef(id, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      } else {
+        // See if we can fetch a full url (with no hash to target)
+        // This is a special case and we should probably do some content thinning / targeting
+        fetch(url)
+        .then(res => res.text())
+        .then(html => {
+          const parser = new DOMParser();
+          const htmlDoc = parser.parseFromString(html, "text/html");
+          const note = htmlDoc.querySelector('main.content');
+          if (note !== null) {
+            // This should only happen for chapter cross references
+            // (since there is no id in the URL)
+            // remove the first header
+            if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+              note.children[0].remove();
+            }
+            const html = processXRef(null, note);
+            instance.setContent(html);
+          } 
+        }).finally(() => {
+          instance.enable();
+          instance.show();
+        });
+      }
+    }, function(instance) {
+    });
+  }
+      let selectedAnnoteEl;
+      const selectorForAnnotation = ( cell, annotation) => {
+        let cellAttr = 'data-code-cell="' + cell + '"';
+        let lineAttr = 'data-code-annotation="' +  annotation + '"';
+        const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+        return selector;
+      }
+      const selectCodeLines = (annoteEl) => {
+        const doc = window.document;
+        const targetCell = annoteEl.getAttribute("data-target-cell");
+        const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+        const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+        const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+        const lineIds = lines.map((line) => {
+          return targetCell + "-" + line;
+        })
+        let top = null;
+        let height = null;
+        let parent = null;
+        if (lineIds.length > 0) {
+            //compute the position of the single el (top and bottom and make a div)
+            const el = window.document.getElementById(lineIds[0]);
+            top = el.offsetTop;
+            height = el.offsetHeight;
+            parent = el.parentElement.parentElement;
+          if (lineIds.length > 1) {
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+            height = bottom - top;
+          }
+          if (top !== null && height !== null && parent !== null) {
+            // cook up a div (if necessary) and position it 
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            div.style.top = top - 2 + "px";
+            div.style.height = height + 4 + "px";
+            div.style.left = 0;
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            gutterDiv.style.top = top - 2 + "px";
+            gutterDiv.style.height = height + 4 + "px";
+          }
+          selectedAnnoteEl = annoteEl;
+        }
+      };
+      const unselectCodeLines = () => {
+        const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+        elementsIds.forEach((elId) => {
+          const div = window.document.getElementById(elId);
+          if (div) {
+            div.remove();
+          }
+        });
+        selectedAnnoteEl = undefined;
+      };
+        // Handle positioning of the toggle
+    window.addEventListener(
+      "resize",
+      throttle(() => {
+        elRect = undefined;
+        if (selectedAnnoteEl) {
+          selectCodeLines(selectedAnnoteEl);
+        }
+      }, 10)
+    );
+    function throttle(fn, ms) {
+    let throttle = false;
+    let timer;
+      return (...args) => {
+        if(!throttle) { // first call gets through
+            fn.apply(this, args);
+            throttle = true;
+        } else { // all the others get throttled
+            if(timer) clearTimeout(timer); // cancel #2
+            timer = setTimeout(() => {
+              fn.apply(this, args);
+              timer = throttle = false;
+            }, ms);
+        }
+      };
+    }
+      // Attach click handler to the DT
+      const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+      for (const annoteDlNode of annoteDls) {
+        annoteDlNode.addEventListener('click', (event) => {
+          const clickedEl = event.target;
+          if (clickedEl !== selectedAnnoteEl) {
+            unselectCodeLines();
+            const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+            if (activeEl) {
+              activeEl.classList.remove('code-annotation-active');
+            }
+            selectCodeLines(clickedEl);
+            clickedEl.classList.add('code-annotation-active');
+          } else {
+            // Unselect the line
+            unselectCodeLines();
+            clickedEl.classList.remove('code-annotation-active');
+          }
+        });
+      }
+  const findCites = (el) => {
+    const parentEl = el.parentElement;
+    if (parentEl) {
+      const cites = parentEl.dataset.cites;
+      if (cites) {
+        return {
+          el,
+          cites: cites.split(' ')
+        };
+      } else {
+        return findCites(el.parentElement)
+      }
+    } else {
+      return undefined;
+    }
+  };
+  var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+  for (var i=0; i<bibliorefs.length; i++) {
+    const ref = bibliorefs[i];
+    const citeInfo = findCites(ref);
+    if (citeInfo) {
+      tippyHover(citeInfo.el, function() {
+        var popup = window.document.createElement('div');
+        citeInfo.cites.forEach(function(cite) {
+          var citeDiv = window.document.createElement('div');
+          citeDiv.classList.add('hanging-indent');
+          citeDiv.classList.add('csl-entry');
+          var biblioDiv = window.document.getElementById('ref-' + cite);
+          if (biblioDiv) {
+            citeDiv.innerHTML = biblioDiv.innerHTML;
+          }
+          popup.appendChild(citeDiv);
+        });
+        return popup.innerHTML;
+      });
+    }
+  }
+});
+</script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../../contenidos/clases/01-1-implicitos.html" class="pagination-link" aria-label="Euler implícito: calcular el estado siguiente">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Euler implícito: calcular el estado siguiente</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../../contenidos/clases/03-1-colisiones.html" class="pagination-link" aria-label="Colisiones y dispersión de Rutherford">
+        <span class="nav-page-text">Colisiones y dispersión de Rutherford</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>Física Computacional · Instituto Balseiro · 2026</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/fcolavecchia/fisica-computacional-ib/blob/2026/contenidos/clases/02-1-integradores.qmd" class="toc-action"><i class="bi bi-github"></i>Ver el código</a></li><li><a href="https://github.com/fcolavecchia/fisica-computacional-ib/issues/new" class="toc-action"><i class="bi empty"></i>Informar de un problema</a></li></ul></div></div>
+    <div class="nav-footer-right">
+      <ul class="footer-items list-unstyled">
+    <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/fcolavecchia/fisica-computacional-ib">
+      <i class="bi bi-github" role="img">
+</i> 
+    </a>
+  </li>  
+</ul>
+    </div>
+  </div>
+</footer>
+<script>
+document.querySelectorAll('a[href$=".ipynb"]:not([href^="http"])')
+  .forEach(a => a.setAttribute("download", ""));
+</script>
+
+
+
+
+</body></html>

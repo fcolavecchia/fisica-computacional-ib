@@ -1,0 +1,1616 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es" xml:lang="es"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.5.57">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Punto flotante: los números que la computadora puede escribir – Física Computacional</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { display: inline-block; text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<link href="../../contenidos/TPs/index.html" rel="next">
+<link href="../../contenidos/clases/11-1-schrodinger-temporal.html" rel="prev">
+<script src="../../site_libs/quarto-html/quarto.js"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap.min.css" rel="stylesheet" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Sin resultados",
+    "search-matching-documents-text": "documentos encontrados",
+    "search-copy-link-title": "Copiar el enlace en la búsqueda",
+    "search-hide-matches-text": "Ocultar resultados adicionales",
+    "search-more-match-text": "resultado adicional en este documento",
+    "search-more-matches-text": "resultados adicionales en este documento",
+    "search-clear-button-title": "Borrar",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancelar",
+    "search-submit-button-title": "Enviar",
+    "search-label": "Buscar"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN") {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-sidebar docked nav-fixed">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">Física Computacional</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Buscar"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Navegación de palanca" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../index.html"> 
+<span class="menu-text">Inicio</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/fcolavecchia/fisica-computacional-ib"> <i class="bi bi-github" role="img" aria-label="Repositorio en GitHub">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../contenidos/clases/00-1-apertura-navier-stokes.html">Clases</a></li><li class="breadcrumb-item"><a href="../../contenidos/clases/anexo-punto-flotante.html">Punto flotante: los números que la computadora puede escribir</a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../contenidos/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">La materia</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false" aria-label="Alternar sección">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../contenidos/la-materia/01-organizacion.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Organización</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../contenidos/la-materia/02-trabajo-con-ia.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Trabajo con IA</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../contenidos/la-materia/03-entrega-tps.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Paquete de afirmación</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../contenidos/la-materia/04-evaluacion.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Evaluación</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../contenidos/la-materia/05-grupos-y-revision.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Grupos y presentaciones</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../contenidos/la-materia/06-instalacion.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Instalación</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../contenidos/la-materia/07-modelos.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Modelos de IA en VS Code</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../contenidos/la-materia/08-merge-how-to.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Cómo trabajar en grupo y resolver un merge</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Clases</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Alternar sección">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../contenidos/clases/00-1-apertura-navier-stokes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">De Newton a Navier–Stokes a IA</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../contenidos/clases/00-2-euler.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">De Newton al método de Euler</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../contenidos/clases/01-1-implicitos.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Euler implícito: calcular el estado siguiente</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../contenidos/clases/02-1-integradores.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Orden, estabilidad y estructura</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../contenidos/clases/03-1-colisiones.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Colisiones y dispersión de Rutherford</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../contenidos/clases/04-1-n-cuerpos.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Tres cuerpos, caos y N cuerpos gravitatorios</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../contenidos/clases/05-1-dinamica-molecular.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Dinámica molecular</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../contenidos/clases/06-1-monte-carlo.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Monte Carlo y Metropolis</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../contenidos/clases/07-1-markov-agentes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Cadenas de Markov y modelos de agentes</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../contenidos/clases/08-1-difusion.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Ecuación de difusión y FTCS</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../contenidos/clases/09-1-reaccion-difusion.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Reacción-difusión en dos dimensiones</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../contenidos/clases/10-1-schrodinger-estacionaria.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Schrödinger independiente del tiempo</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../contenidos/clases/11-1-schrodinger-temporal.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Schrödinger dependiente del tiempo y colisiones cuánticas</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../contenidos/clases/anexo-punto-flotante.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Punto flotante: los números que la computadora puede escribir</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../contenidos/TPs/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Trabajos prácticos</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false" aria-label="Alternar sección">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../contenidos/TPs/00-euler/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Euler y tiro oblicuo</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../contenidos/TPs/01-oscilador/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Oscilador con los dos Euler</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../contenidos/TPs/02-oscilador-recargado/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Oscilador recargado</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../contenidos/TPs/03-dispersion/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Dispersión</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../contenidos/TPs/04-colapso/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Colapso frío y gravedad aproximada</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../contenidos/TPs/05-dinamica-molecular/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Dinámica molecular y Metropolis</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../contenidos/TPs/06-incendios/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Incendios en una grilla</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../contenidos/TPs/07-doble-pozo/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Doble pozo</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">En esta página</h2>
+   
+  <ul>
+  <li><a href="#un-aperitivo" id="toc-un-aperitivo" class="nav-link active" data-scroll-target="#un-aperitivo">1. Un aperitivo</a></li>
+  <li><a href="#cómo-se-guarda-un-número" id="toc-cómo-se-guarda-un-número" class="nav-link" data-scroll-target="#cómo-se-guarda-un-número">2. Cómo se guarda un número</a>
+  <ul class="collapse">
+  <li><a href="#el-formato-de-doble-precisión" id="toc-el-formato-de-doble-precisión" class="nav-link" data-scroll-target="#el-formato-de-doble-precisión">2.1. El formato de doble precisión</a></li>
+  <li><a href="#una-grilla-no-uniforme" id="toc-una-grilla-no-uniforme" class="nav-link" data-scroll-target="#una-grilla-no-uniforme">2.2. Una grilla no uniforme</a></li>
+  <li><a href="#épsilon-de-máquina-y-error-de-redondeo" id="toc-épsilon-de-máquina-y-error-de-redondeo" class="nav-link" data-scroll-target="#épsilon-de-máquina-y-error-de-redondeo">2.3. Épsilon de máquina y error de redondeo</a></li>
+  </ul></li>
+  <li><a href="#los-bordes-de-la-grilla-inf-nan-y-compañía" id="toc-los-bordes-de-la-grilla-inf-nan-y-compañía" class="nav-link" data-scroll-target="#los-bordes-de-la-grilla-inf-nan-y-compañía">3. Los bordes de la grilla: <code>inf</code>, <code>nan</code> y compañía</a>
+  <ul class="collapse">
+  <li><a href="#qué-fija-el-estándar" id="toc-qué-fija-el-estándar" class="nav-link" data-scroll-target="#qué-fija-el-estándar">3.1. Qué fija el estándar</a></li>
+  <li><a href="#qué-decide-cada-lenguaje" id="toc-qué-decide-cada-lenguaje" class="nav-link" data-scroll-target="#qué-decide-cada-lenguaje">3.2. Qué decide cada lenguaje</a></li>
+  </ul></li>
+  <li><a href="#sumar-muchos-números" id="toc-sumar-muchos-números" class="nav-link" data-scroll-target="#sumar-muchos-números">4. Sumar muchos números</a>
+  <ul class="collapse">
+  <li><a href="#sumar-algo-chico-no-cambia-nada" id="toc-sumar-algo-chico-no-cambia-nada" class="nav-link" data-scroll-target="#sumar-algo-chico-no-cambia-nada">4.1. Sumar algo chico no cambia nada</a></li>
+  <li><a href="#la-suma-de-1-a-n" id="toc-la-suma-de-1-a-n" class="nav-link" data-scroll-target="#la-suma-de-1-a-n">4.2. La suma de 1 a <span class="math inline">\(N\)</span></a></li>
+  <li><a href="#diverge-la-serie-armónica-en-la-computadora" id="toc-diverge-la-serie-armónica-en-la-computadora" class="nav-link" data-scroll-target="#diverge-la-serie-armónica-en-la-computadora">4.3. ¿Diverge la serie armónica en la computadora?</a></li>
+  <li><a href="#el-orden-importa" id="toc-el-orden-importa" class="nav-link" data-scroll-target="#el-orden-importa">4.4. El orden importa</a></li>
+  <li><a href="#un-caso-que-ya-escribimos-el-tiempo" id="toc-un-caso-que-ya-escribimos-el-tiempo" class="nav-link" data-scroll-target="#un-caso-que-ya-escribimos-el-tiempo">4.5. Un caso que ya escribimos: el tiempo</a></li>
+  </ul></li>
+  <li><a href="#restar-números-parecidos" id="toc-restar-números-parecidos" class="nav-link" data-scroll-target="#restar-números-parecidos">5. Restar números parecidos</a>
+  <ul class="collapse">
+  <li><a href="#derivadas-numéricas-truncamiento-contra-redondeo" id="toc-derivadas-numéricas-truncamiento-contra-redondeo" class="nav-link" data-scroll-target="#derivadas-numéricas-truncamiento-contra-redondeo">5.1. Derivadas numéricas: truncamiento contra redondeo</a></li>
+  </ul></li>
+  <li><a href="#lo-que-nos-llevamos" id="toc-lo-que-nos-llevamos" class="nav-link" data-scroll-target="#lo-que-nos-llevamos">6. Lo que nos llevamos</a></li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.com/fcolavecchia/fisica-computacional-ib/blob/2026/contenidos/clases/anexo-punto-flotante.qmd" class="toc-action"><i class="bi bi-github"></i>Ver el código</a></li><li><a href="https://github.com/fcolavecchia/fisica-computacional-ib/issues/new" class="toc-action"><i class="bi empty"></i>Informar de un problema</a></li></ul></div><div class="quarto-other-links"><h2>Otros Enlaces</h2><ul><li><a href="../notebooks/comodin-punto-flotante.ipynb"><i class="bi bi-download"></i>Descargar notebook</a></li><li><a href="https://colab.research.google.com/github/fcolavecchia/fisica-computacional-ib/blob/2026/contenidos/notebooks/comodin-punto-flotante.ipynb"><i class="bi bi-google"></i>Abrir en Colab</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../contenidos/clases/00-1-apertura-navier-stokes.html">Clases</a></li><li class="breadcrumb-item"><a href="../../contenidos/clases/anexo-punto-flotante.html">Punto flotante: los números que la computadora puede escribir</a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title">Punto flotante: los números que la computadora puede escribir</h1>
+<p class="subtitle lead">Física Computacional 2026</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<blockquote class="blockquote">
+<p><strong>Pregunta de la clase.</strong> Una computadora guarda cada número real en 64 bits. ¿Qué números puede escribir exactamente, qué hace con los demás y cuándo esas pequeñas diferencias cambian el resultado de una cuenta?</p>
+</blockquote>
+<p>Al terminar podremos leer cómo se guarda un número en punto flotante, estimar el error de redondeo de una operación, reconocer los valores especiales (<code>inf</code>, <code>nan</code>, <code>-0.0</code>) y predecir cuándo una suma pierde información. También separaremos lo que fija el estándar <strong>IEEE 754</strong> de lo que decide cada lenguaje o biblioteca.</p>
+<section id="un-aperitivo" class="level2">
+<h2 class="anchored" data-anchor-id="un-aperitivo">1. Un aperitivo</h2>
+<div id="aperitivo" class="cell" data-execution_count="1">
+<div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="fl">0.1</span> <span class="op">+</span> <span class="fl">0.2</span> <span class="op">==</span> <span class="fl">0.3</span>)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="fl">0.1</span> <span class="op">+</span> <span class="fl">0.2</span>)</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">format</span>(<span class="fl">0.25</span>, <span class="st">".30f"</span>))</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">format</span>(<span class="fl">0.1</span>, <span class="st">".30f"</span>))</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>False
+0.30000000000000004
+0.250000000000000000000000000000
+0.100000000000000005551115123126</code></pre>
+</div>
+</div>
+<p><strong>Antes de seguir:</strong> ¿por qué <span class="math inline">\(0.25\)</span> se imprime con todos ceros y <span class="math inline">\(0.1\)</span> no? ¿Es un error de Python?</p>
+<p>No es un error: la computadora guarda <span class="math inline">\(0.1\)</span> como el número más cercano que puede escribir en <strong>base dos</strong>. En binario, <span class="math inline">\(0.25=2^{-2}\)</span> tiene una representación finita, pero <span class="math inline">\(0.1\)</span> tiene un desarrollo periódico,</p>
+<p><span class="math display">\[
+0.1 = 0.0\overline{0011}_2 ,
+\]</span></p>
+<p>de la misma manera que <span class="math inline">\(1/3=0.\overline{3}\)</span> en base diez. Con una cantidad finita de bits hay que cortar y redondear.</p>
+</section>
+<section id="cómo-se-guarda-un-número" class="level2">
+<h2 class="anchored" data-anchor-id="cómo-se-guarda-un-número">2. Cómo se guarda un número</h2>
+<section id="el-formato-de-doble-precisión" class="level3">
+<h3 class="anchored" data-anchor-id="el-formato-de-doble-precisión">2.1. El formato de doble precisión</h3>
+<p>El estándar <strong>IEEE 754</strong> (del <em>Institute of Electrical and Electronics Engineers</em>) define los formatos de punto flotante que usan prácticamente todos los procesadores actuales. El tipo <code>float</code> de Python y <code>np.float64</code> son números de <strong>doble precisión</strong> de 64 bits:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Campo</th>
+<th style="text-align: right;">Bits</th>
+<th>Contenido</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>signo</td>
+<td style="text-align: right;">1</td>
+<td><span class="math inline">\(s=0\)</span> positivo, <span class="math inline">\(s=1\)</span> negativo</td>
+</tr>
+<tr class="even">
+<td>exponente</td>
+<td style="text-align: right;">11</td>
+<td>entero <span class="math inline">\(E\)</span> entre <span class="math inline">\(0\)</span> y <span class="math inline">\(2047\)</span></td>
+</tr>
+<tr class="odd">
+<td>fracción</td>
+<td style="text-align: right;">52</td>
+<td>dígitos binarios <span class="math inline">\(f_1f_2\ldots f_{52}\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>Para <span class="math inline">\(1\leq E\leq2046\)</span> el número representado es</p>
+<p><span class="math display">\[
+\boxed{x=(-1)^s\,(1.f_1f_2\ldots f_{52})_2\times2^{E-1023}.}
+\]</span></p>
+<p>El <span class="math inline">\(1\)</span> antes del punto no se guarda: siempre está ahí, salvo en los casos especiales de la sección 3. Veamos los bits de algunos números.</p>
+<div id="bits" class="cell" data-execution_count="2">
+<div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> struct</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> bits(x):</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Devuelve signo, exponente y fracción de un float de 64 bits."""</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>    entero <span class="op">=</span> struct.unpack(<span class="st">"&gt;Q"</span>, struct.pack(<span class="st">"&gt;d"</span>, x))[<span class="dv">0</span>]</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>    cadena <span class="op">=</span> <span class="ss">f"</span><span class="sc">{</span>entero<span class="sc">:064b}</span><span class="ss">"</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> cadena[<span class="dv">0</span>], cadena[<span class="dv">1</span>:<span class="dv">12</span>], cadena[<span class="dv">12</span>:]</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> x <span class="kw">in</span> (<span class="fl">1.0</span>, <span class="op">-</span><span class="fl">2.0</span>, <span class="fl">0.25</span>, <span class="fl">0.1</span>):</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>    s, e, f <span class="op">=</span> bits(x)</span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>x<span class="sc">:&gt;5}</span><span class="ss">  s=</span><span class="sc">{</span>s<span class="sc">}</span><span class="ss">  E=</span><span class="sc">{</span>e<span class="sc">}</span><span class="ss"> (</span><span class="sc">{</span><span class="bu">int</span>(e, <span class="dv">2</span>)<span class="sc">:4d}</span><span class="ss">)  f=</span><span class="sc">{</span>f<span class="sc">}</span><span class="ss">"</span>)</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>  1.0  s=0  E=01111111111 (1023)  f=0000000000000000000000000000000000000000000000000000
+ -2.0  s=1  E=10000000000 (1024)  f=0000000000000000000000000000000000000000000000000000
+ 0.25  s=0  E=01111111101 (1021)  f=0000000000000000000000000000000000000000000000000000
+  0.1  s=0  E=01111111011 (1019)  f=1001100110011001100110011001100110011001100110011010</code></pre>
+</div>
+</div>
+<p>En <span class="math inline">\(0.1\)</span> se ve el período <code>1001</code> repetido hasta que se acaban los bits; el último grupo, <code>1010</code>, es el resultado de <strong>redondear</strong>.</p>
+</section>
+<section id="una-grilla-no-uniforme" class="level3">
+<h3 class="anchored" data-anchor-id="una-grilla-no-uniforme">2.2. Una grilla no uniforme</h3>
+<p>Entre dos potencias de dos consecutivas, <span class="math inline">\(2^e\)</span> y <span class="math inline">\(2^{e+1}\)</span>, hay exactamente <span class="math inline">\(2^{52}\)</span> números representables, separados por la misma distancia <span class="math inline">\(2^{e-52}\)</span>. Al pasar a la potencia siguiente la separación se duplica. Los números de punto flotante forman una grilla cuyo <strong>espaciado absoluto crece</strong> con <span class="math inline">\(|x|\)</span>, pero cuyo <strong>espaciado relativo</strong> se mantiene casi constante.</p>
+<div id="espaciado" class="cell" data-execution_count="3">
+<div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>info <span class="op">=</span> np.finfo(np.float64)</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"épsilon de máquina     eps  = </span><span class="sc">{</span>info<span class="sc">.</span>eps<span class="sc">:.3e}</span><span class="ss">  (= 2**-52)"</span>)</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"mayor número finito    max  = </span><span class="sc">{</span>info<span class="sc">.</span><span class="bu">max</span><span class="sc">:.3e}</span><span class="ss">"</span>)</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"menor normal positivo  tiny = </span><span class="sc">{</span>info<span class="sc">.</span>tiny<span class="sc">:.3e}</span><span class="ss">"</span>)</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"menor subnormal             = </span><span class="sc">{</span>info<span class="sc">.</span>smallest_subnormal<span class="sc">:.3e}</span><span class="ss">"</span>)</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>()</span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"       x      distancia al siguiente   relativa"</span>)</span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> x <span class="kw">in</span> (<span class="fl">1e-10</span>, <span class="fl">1.0</span>, <span class="fl">1e3</span>, <span class="fl">1e16</span>):</span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>x<span class="sc">:8.0e}</span><span class="ss">  </span><span class="sc">{</span>np<span class="sc">.</span>spacing(x)<span class="sc">:22.3e}</span><span class="ss">  </span><span class="sc">{</span>np<span class="sc">.</span>spacing(x) <span class="op">/</span> x<span class="sc">:9.3e}</span><span class="ss">"</span>)</span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a><span class="co"># Espaciado relativo para graficar, en simple y doble precisión.</span></span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>x_64 <span class="op">=</span> np.logspace(<span class="op">-</span><span class="dv">2</span>, <span class="dv">2</span>, <span class="dv">4000</span>)</span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a>x_32 <span class="op">=</span> x_64.astype(np.float32)</span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a>relativo_64 <span class="op">=</span> np.spacing(x_64) <span class="op">/</span> x_64</span>
+<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a>relativo_32 <span class="op">=</span> np.spacing(x_32) <span class="op">/</span> x_32</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>épsilon de máquina     eps  = 2.220e-16  (= 2**-52)
+mayor número finito    max  = 1.798e+308
+menor normal positivo  tiny = 2.225e-308
+menor subnormal             = 4.941e-324
+
+       x      distancia al siguiente   relativa
+   1e-10               1.292e-26  1.292e-16
+   1e+00               2.220e-16  2.220e-16
+   1e+03               1.137e-13  1.137e-16
+   1e+16               2.000e+00  2.000e-16</code></pre>
+</div>
+</div>
+<div id="cell-fig-espaciado" class="cell" data-execution_count="4">
+<details class="code-fold">
+<summary>Código</summary>
+<div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>plt.loglog(x_64, relativo_64, label<span class="op">=</span><span class="st">"float64"</span>)</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>plt.loglog(x_64, relativo_32, label<span class="op">=</span><span class="st">"float32"</span>)</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">"$x$"</span>)</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>plt.ylabel(<span class="st">"espaciado relativo"</span>)</span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>plt.legend()</span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+<div class="cell-output cell-output-display">
+<div id="fig-espaciado" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-espaciado-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="anexo-punto-flotante_files/figure-html/fig-espaciado-output-1.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-espaciado-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;1: Distancia relativa entre un número y el siguiente representable. Dentro de cada potencia de dos la distancia absoluta es fija, por eso la relativa decrece; al cruzar una potencia de dos se duplica.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="épsilon-de-máquina-y-error-de-redondeo" class="level3">
+<h3 class="anchored" data-anchor-id="épsilon-de-máquina-y-error-de-redondeo">2.3. Épsilon de máquina y error de redondeo</h3>
+<p>El <strong>épsilon de máquina</strong>, <span class="math inline">\(\varepsilon=2^{-52}\approx2.2\times10^{-16}\)</span>, es la distancia entre <span class="math inline">\(1\)</span> y el siguiente número representable. Cuando una operación da un resultado que no está en la grilla, IEEE 754 exige <strong>redondear al más cercano</strong>. Por eso el error relativo de redondear un número es a lo sumo la mitad del espaciado relativo,</p>
+<p><span class="math display">\[
+\boxed{\mathrm{fl}(x)=x(1+\delta),\qquad |\delta|\leq u=\frac{\varepsilon}{2}=2^{-53}\approx1.1\times10^{-16}.}
+\]</span></p>
+<p><span class="math inline">\(u\)</span> se llama <strong>unidad de redondeo</strong>. En términos prácticos: un <code>float64</code> conserva unos <strong>15 a 16 dígitos decimales significativos</strong>; un <code>float32</code>, unos 7.</p>
+<blockquote class="blockquote">
+<p><strong>Convención.</strong> Algunos textos llaman “épsilon de máquina” a <span class="math inline">\(u\)</span> y no a <span class="math inline">\(\varepsilon\)</span>. <code>np.finfo(...).eps</code> y <code>sys.float_info.epsilon</code> devuelven <span class="math inline">\(\varepsilon=2^{-52}\)</span>.</p>
+</blockquote>
+<p>IEEE 754 garantiza que <strong>suma, resta, multiplicación, división y raíz cuadrada</strong> den el resultado exacto redondeado al número representable más cercano. <strong>No lo garantiza</strong> para <code>exp</code>, <code>sin</code>, <code>log</code> y demás funciones: su precisión depende de la biblioteca matemática. Dos máquinas pueden dar resultados que difieren en el último bit.</p>
+<div id="epsilon" class="cell" data-execution_count="5">
+<div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>eps <span class="op">=</span> np.finfo(np.float64).eps</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="fl">1.0</span> <span class="op">+</span> eps <span class="op">==</span> <span class="fl">1.0</span>)</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="fl">1.0</span> <span class="op">+</span> eps <span class="op">/</span> <span class="dv">2</span> <span class="op">==</span> <span class="fl">1.0</span>)</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>False
+True</code></pre>
+</div>
+</div>
+<p><strong>Para discutir:</strong> si <span class="math inline">\(1+\varepsilon/2\)</span> es exactamente el punto medio entre <span class="math inline">\(1\)</span> y <span class="math inline">\(1+\varepsilon\)</span>, ¿por qué el resultado es <span class="math inline">\(1\)</span>? El estándar resuelve los empates eligiendo el vecino cuyo último bit es cero (<em>redondeo al par</em>).</p>
+</section>
+</section>
+<section id="los-bordes-de-la-grilla-inf-nan-y-compañía" class="level2">
+<h2 class="anchored" data-anchor-id="los-bordes-de-la-grilla-inf-nan-y-compañía">3. Los bordes de la grilla: <code>inf</code>, <code>nan</code> y compañía</h2>
+<p>Los valores extremos del exponente, <span class="math inline">\(E=0\)</span> y <span class="math inline">\(E=2047\)</span>, no siguen la fórmula de arriba. IEEE 754 los reserva para casos especiales:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 8%">
+<col style="width: 10%">
+<col style="width: 81%">
+</colgroup>
+<thead>
+<tr class="header">
+<th><span class="math inline">\(E\)</span></th>
+<th>fracción</th>
+<th>Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline">\(0\)</span></td>
+<td>cero</td>
+<td><span class="math inline">\(+0\)</span> o <span class="math inline">\(-0\)</span>, según el signo</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(0\)</span></td>
+<td>no nula</td>
+<td><strong>subnormal</strong>: <span class="math inline">\((0.f)_2\times2^{-1022}\)</span>, por debajo de <code>tiny</code></td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(2047\)</span></td>
+<td>cero</td>
+<td><span class="math inline">\(+\infty\)</span> o <span class="math inline">\(-\infty\)</span></td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(2047\)</span></td>
+<td>no nula</td>
+<td><code>nan</code> (<em>not a number</em>)</td>
+</tr>
+</tbody>
+</table>
+<section id="qué-fija-el-estándar" class="level3">
+<h3 class="anchored" data-anchor-id="qué-fija-el-estándar">3.1. Qué fija el estándar</h3>
+<p>El estándar define una <strong>aritmética cerrada</strong>: toda operación devuelve algún número de punto flotante, aunque el resultado matemático no exista o no quepa. Además levanta una <strong>señal</strong> (<em>flag</em>) que indica qué ocurrió.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 42%">
+<col style="width: 26%">
+<col style="width: 30%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Operación</th>
+<th>Resultado IEEE 754</th>
+<th>Señal</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline">\(1/\infty\)</span></td>
+<td><span class="math inline">\(0\)</span></td>
+<td>ninguna</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(-1/\infty\)</span></td>
+<td><span class="math inline">\(-0\)</span></td>
+<td>ninguna</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(1/0\)</span></td>
+<td><span class="math inline">\(+\infty\)</span></td>
+<td>división por cero</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(-1/0\)</span></td>
+<td><span class="math inline">\(-\infty\)</span></td>
+<td>división por cero</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(0/0\)</span>, <span class="math inline">\(\infty-\infty\)</span>, <span class="math inline">\(0\cdot\infty\)</span>, <span class="math inline">\(\sqrt{-1}\)</span></td>
+<td><code>nan</code></td>
+<td>operación inválida</td>
+</tr>
+<tr class="even">
+<td>resultado mayor que <code>max</code></td>
+<td><span class="math inline">\(\pm\infty\)</span></td>
+<td>desborde (<em>overflow</em>)</td>
+</tr>
+<tr class="odd">
+<td>resultado menor que <code>tiny</code></td>
+<td>subnormal o <span class="math inline">\(0\)</span></td>
+<td><em>underflow</em></td>
+</tr>
+</tbody>
+</table>
+<p>Otras reglas del estándar que sorprenden:</p>
+<ul>
+<li><code>nan</code> <strong>no es igual a nada</strong>, ni siquiera a sí mismo: <code>nan == nan</code> es <code>False</code>. Para detectarlo se usa <code>np.isnan</code>.</li>
+<li><span class="math inline">\(+0\)</span> y <span class="math inline">\(-0\)</span> son iguales al comparar (<code>0.0 == -0.0</code> es <code>True</code>), pero se distinguen al dividir: <span class="math inline">\(1/(-0)=-\infty\)</span>.</li>
+<li>Los <strong>subnormales</strong> permiten llegar a cero de a poco: <span class="math inline">\(10^{-320}\)</span> todavía es representable, con menos dígitos significativos; <span class="math inline">\(10^{-330}\)</span> ya es <span class="math inline">\(0\)</span>.</li>
+</ul>
+</section>
+<section id="qué-decide-cada-lenguaje" class="level3">
+<h3 class="anchored" data-anchor-id="qué-decide-cada-lenguaje">3.2. Qué decide cada lenguaje</h3>
+<p>IEEE 754 dice que, por omisión, la operación <strong>sigue</strong> con el resultado especial y levanta la señal. Cada lenguaje elige qué hacer con esa señal: no mirarla, avisar o detener el programa. Python y NumPy toman decisiones distintas para la misma operación.</p>
+<div id="lenguajes" class="cell" data-execution_count="6">
+<div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> math</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> warnings</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> probar(expresion):</span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Evalúa una expresión e informa su resultado, aviso o excepción."""</span></span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>    <span class="cf">with</span> warnings.catch_warnings(record<span class="op">=</span><span class="va">True</span>) <span class="im">as</span> avisos:</span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a>        warnings.simplefilter(<span class="st">"always"</span>)</span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a>        <span class="cf">try</span>:</span>
+<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a>            resultado <span class="op">=</span> <span class="bu">repr</span>(<span class="bu">eval</span>(expresion))</span>
+<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a>        <span class="cf">except</span> <span class="pp">Exception</span> <span class="im">as</span> error:</span>
+<span id="cb10-12"><a href="#cb10-12" aria-hidden="true" tabindex="-1"></a>            resultado <span class="op">=</span> <span class="ss">f"excepción </span><span class="sc">{</span><span class="bu">type</span>(error)<span class="sc">.</span><span class="va">__name__</span><span class="sc">}</span><span class="ss">"</span></span>
+<span id="cb10-13"><a href="#cb10-13" aria-hidden="true" tabindex="-1"></a>    aviso <span class="op">=</span> <span class="ss">f"  [aviso: </span><span class="sc">{</span>avisos[<span class="dv">0</span>]<span class="sc">.</span>message<span class="sc">}</span><span class="ss">]"</span> <span class="cf">if</span> avisos <span class="cf">else</span> <span class="st">""</span></span>
+<span id="cb10-14"><a href="#cb10-14" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>expresion<span class="sc">:28s}</span><span class="ss"> -&gt; </span><span class="sc">{</span>resultado<span class="sc">}{</span>aviso<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb10-15"><a href="#cb10-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-16"><a href="#cb10-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-17"><a href="#cb10-17" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> expresion <span class="kw">in</span> (</span>
+<span id="cb10-18"><a href="#cb10-18" aria-hidden="true" tabindex="-1"></a>    <span class="st">"1 / np.inf"</span>,</span>
+<span id="cb10-19"><a href="#cb10-19" aria-hidden="true" tabindex="-1"></a>    <span class="st">"np.inf - np.inf"</span>,</span>
+<span id="cb10-20"><a href="#cb10-20" aria-hidden="true" tabindex="-1"></a>    <span class="st">"1e308 * 10"</span>,</span>
+<span id="cb10-21"><a href="#cb10-21" aria-hidden="true" tabindex="-1"></a>    <span class="st">"2.0 ** 10000"</span>,</span>
+<span id="cb10-22"><a href="#cb10-22" aria-hidden="true" tabindex="-1"></a>    <span class="st">"math.exp(1000)"</span>,</span>
+<span id="cb10-23"><a href="#cb10-23" aria-hidden="true" tabindex="-1"></a>    <span class="st">"1 / 0.0"</span>,</span>
+<span id="cb10-24"><a href="#cb10-24" aria-hidden="true" tabindex="-1"></a>    <span class="st">"math.sqrt(-1)"</span>,</span>
+<span id="cb10-25"><a href="#cb10-25" aria-hidden="true" tabindex="-1"></a>    <span class="st">"np.exp(1000.0)"</span>,</span>
+<span id="cb10-26"><a href="#cb10-26" aria-hidden="true" tabindex="-1"></a>    <span class="st">"np.float64(1) / 0"</span>,</span>
+<span id="cb10-27"><a href="#cb10-27" aria-hidden="true" tabindex="-1"></a>    <span class="st">"np.array([1.0, -1.0]) / 0"</span>,</span>
+<span id="cb10-28"><a href="#cb10-28" aria-hidden="true" tabindex="-1"></a>    <span class="st">"np.sqrt(-1.0)"</span>,</span>
+<span id="cb10-29"><a href="#cb10-29" aria-hidden="true" tabindex="-1"></a>):</span>
+<span id="cb10-30"><a href="#cb10-30" aria-hidden="true" tabindex="-1"></a>    probar(expresion)</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>1 / np.inf                   -&gt; 0.0
+np.inf - np.inf              -&gt; nan
+1e308 * 10                   -&gt; inf
+2.0 ** 10000                 -&gt; excepción OverflowError
+math.exp(1000)               -&gt; excepción OverflowError
+1 / 0.0                      -&gt; excepción ZeroDivisionError
+math.sqrt(-1)                -&gt; excepción ValueError
+np.exp(1000.0)               -&gt; np.float64(inf)  [aviso: overflow encountered in exp]
+np.float64(1) / 0            -&gt; np.float64(inf)  [aviso: divide by zero encountered in scalar divide]
+np.array([1.0, -1.0]) / 0    -&gt; array([ inf, -inf])  [aviso: divide by zero encountered in divide]
+np.sqrt(-1.0)                -&gt; np.float64(nan)  [aviso: invalid value encountered in sqrt]</code></pre>
+</div>
+</div>
+<p>Algunas cosas para notar:</p>
+<ul>
+<li><code>np.inf</code> es un <code>float</code> común de Python. Por eso <code>1 / np.inf</code> y <code>np.inf - np.inf</code> se calculan con la aritmética de Python, sin avisos.</li>
+<li><strong>Python no es coherente consigo mismo</strong>: <code>1e308 * 10</code> devuelve <code>inf</code> en silencio, pero <code>2.0 ** 10000</code> y <code>math.exp(1000)</code> lanzan <code>OverflowError</code>, y <code>1 / 0.0</code> lanza <code>ZeroDivisionError</code>. Son decisiones del lenguaje, no del estándar.</li>
+<li><strong>NumPy sigue el estándar</strong> y convierte cada señal en un <code>RuntimeWarning</code>. El cálculo continúa con <code>inf</code> o <code>nan</code>.</li>
+</ul>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 70%">
+<col style="width: 29%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Comportamiento</th>
+<th>Lo decide</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Formato de 64 bits, redondeo al más cercano</td>
+<td>IEEE 754</td>
+</tr>
+<tr class="even">
+<td>Existencia de <code>inf</code>, <code>nan</code>, <span class="math inline">\(-0\)</span> y subnormales</td>
+<td>IEEE 754</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(1/\infty=0\)</span>, <span class="math inline">\(1/0=\infty\)</span> con señal</td>
+<td>IEEE 754</td>
+</tr>
+<tr class="even">
+<td>Excepción en <code>1 / 0.0</code> o en <code>math.exp(1000)</code></td>
+<td>Python</td>
+</tr>
+<tr class="odd">
+<td>Aviso en lugar de excepción</td>
+<td>NumPy (configurable)</td>
+</tr>
+<tr class="even">
+<td>Precisión de <code>exp</code>, <code>sin</code>, <code>log</code></td>
+<td>biblioteca matemática</td>
+</tr>
+<tr class="odd">
+<td>Orden en que se suman los elementos de un array</td>
+<td>implementación (sección 4)</td>
+</tr>
+</tbody>
+</table>
+<p>En NumPy la reacción ante cada señal se puede cambiar. Dentro de una simulación conviene, muchas veces, que un <code>nan</code> <strong>detenga el programa</strong> en el paso donde aparece, en lugar de propagarse en silencio hasta la figura final:</p>
+<div id="errstate" class="cell" data-execution_count="7">
+<div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> np.errstate(divide<span class="op">=</span><span class="st">"ignore"</span>):</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(np.array([<span class="fl">1.0</span>]) <span class="op">/</span> <span class="dv">0</span>)  <span class="co"># sin aviso</span></span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a><span class="cf">try</span>:</span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">with</span> np.errstate(invalid<span class="op">=</span><span class="st">"raise"</span>):</span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>        np.sqrt(np.array([<span class="op">-</span><span class="fl">1.0</span>]))</span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a><span class="cf">except</span> <span class="pp">FloatingPointError</span> <span class="im">as</span> error:</span>
+<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"detenido:"</span>, error)</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[inf]
+detenido: invalid value encountered in sqrt</code></pre>
+</div>
+</div>
+<p><code>np.seterr(...)</code> hace lo mismo de forma global, para todo el programa.</p>
+<blockquote class="blockquote">
+<p><strong>No es punto flotante, pero se parece.</strong> Los enteros de NumPy tienen una cantidad fija de bits y, al desbordar, <strong>dan la vuelta</strong>: <code>np.array([2**62]) * 4</code> da <code>[0]</code>. Los enteros de Python no tienen ese límite: <code>2**62 * 4</code> da el resultado exacto. Esto no lo regula IEEE 754.</p>
+</blockquote>
+</section>
+</section>
+<section id="sumar-muchos-números" class="level2">
+<h2 class="anchored" data-anchor-id="sumar-muchos-números">4. Sumar muchos números</h2>
+<section id="sumar-algo-chico-no-cambia-nada" class="level3">
+<h3 class="anchored" data-anchor-id="sumar-algo-chico-no-cambia-nada">4.1. Sumar algo chico no cambia nada</h3>
+<p>Si <span class="math inline">\(|b|\)</span> es menor que la mitad del espaciado alrededor de <span class="math inline">\(a\)</span>, el resultado exacto de <span class="math inline">\(a+b\)</span> se redondea otra vez a <span class="math inline">\(a\)</span>: el sumando chico se <strong>absorbe</strong>.</p>
+<div id="absorcion" class="cell" data-execution_count="8">
+<div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="fl">1e16</span> <span class="op">+</span> <span class="dv">1</span> <span class="op">==</span> <span class="fl">1e16</span>)</span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="fl">1e16</span> <span class="op">+</span> <span class="dv">2</span>)</span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>s <span class="op">=</span> <span class="fl">1.0</span></span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> _ <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1_000_000</span>):</span>
+<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a>    s <span class="op">+=</span> <span class="fl">1e-16</span></span>
+<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"1 + un millón de veces 1e-16, de a uno:"</span>, s)</span>
+<span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"1 + (un millón de veces 1e-16), agrupado:"</span>, <span class="fl">1.0</span> <span class="op">+</span> <span class="dv">1_000_000</span> <span class="op">*</span> <span class="fl">1e-16</span>)</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>True
+1.0000000000000002e+16
+1 + un millón de veces 1e-16, de a uno: 1.0
+1 + (un millón de veces 1e-16), agrupado: 1.0000000001</code></pre>
+</div>
+</div>
+<p>Cerca de <span class="math inline">\(10^{16}\)</span> los números representables están separados por <span class="math inline">\(2\)</span>; el <span class="math inline">\(1\)</span> cae justo en el medio y el redondeo al par vuelve a <span class="math inline">\(10^{16}\)</span>. En el segundo ejemplo cada <span class="math inline">\(10^{-16}\)</span> es menor que <span class="math inline">\(u\)</span>: sumados de a uno contra <span class="math inline">\(1\)</span>, <strong>ninguno</strong> deja rastro. Agrupados primero, su total ya no es despreciable.</p>
+</section>
+<section id="la-suma-de-1-a-n" class="level3">
+<h3 class="anchored" data-anchor-id="la-suma-de-1-a-n">4.2. La suma de 1 a <span class="math inline">\(N\)</span></h3>
+<p>Usemos simple precisión (<code>float32</code>, 24 bits significativos) para que los efectos aparezcan con números chicos. Todo lo que sigue vale también para <code>float64</code>, con <span class="math inline">\(2^{53}\)</span> en lugar de <span class="math inline">\(2^{24}\)</span>.</p>
+<p><strong>Antes de correr:</strong> la suma <span class="math inline">\(1+2+\cdots+N\)</span> es un entero, <span class="math inline">\(N(N+1)/2\)</span>. Un <code>float32</code> representa exactamente todos los enteros hasta <span class="math inline">\(2^{24}\approx
+1.7\times10^7\)</span>. ¿A partir de qué <span class="math inline">\(N\)</span> esperan que la suma acumulada deje de ser exacta?</p>
+<div id="suma-enteros" class="cell" data-execution_count="9">
+<div class="sourceCode cell-code" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>N <span class="op">=</span> <span class="dv">20_000</span></span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>enteros <span class="op">=</span> np.arange(<span class="dv">1</span>, N <span class="op">+</span> <span class="dv">1</span>)</span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>exacta <span class="op">=</span> np.cumsum(enteros)  <span class="co"># enteros de 64 bits: exacta</span></span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a><span class="co"># np.cumsum suma en orden: S_n = S_(n-1) + n.</span></span>
+<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a>acumulada_32 <span class="op">=</span> np.cumsum(enteros.astype(np.float32))</span>
+<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a>primera_falla <span class="op">=</span> np.argmax(acumulada_32 <span class="op">!=</span> exacta)</span>
+<span id="cb16-8"><a href="#cb16-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-9"><a href="#cb16-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"2**24 = </span><span class="sc">{</span><span class="dv">2</span><span class="op">**</span><span class="dv">24</span><span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb16-10"><a href="#cb16-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"primer N con error: </span><span class="sc">{</span>primera_falla <span class="op">+</span> <span class="dv">1</span><span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb16-11"><a href="#cb16-11" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"  exacta = </span><span class="sc">{</span>exacta[primera_falla]<span class="sc">}</span><span class="ss">, float32 = </span><span class="sc">{</span>acumulada_32[primera_falla]<span class="sc">:.0f}</span><span class="ss">"</span>)</span>
+<span id="cb16-12"><a href="#cb16-12" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"N = </span><span class="sc">{</span>N<span class="sc">}</span><span class="ss">: exacta = </span><span class="sc">{</span>exacta[<span class="op">-</span><span class="dv">1</span>]<span class="sc">}</span><span class="ss">, float32 = </span><span class="sc">{</span>acumulada_32[<span class="op">-</span><span class="dv">1</span>]<span class="sc">:.0f}</span><span class="ss">"</span>)</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>2**24 = 16777216
+primer N con error: 5793
+  exacta = 16782321, float32 = 16782320
+N = 20000: exacta = 200010000, float32 = 200002912</code></pre>
+</div>
+</div>
+<p>La primera falla aparece cuando la suma parcial supera <span class="math inline">\(2^{24}\)</span>: desde ahí sólo se pueden escribir enteros pares, después múltiplos de cuatro, y así siguiendo.</p>
+</section>
+<section id="diverge-la-serie-armónica-en-la-computadora" class="level3">
+<h3 class="anchored" data-anchor-id="diverge-la-serie-armónica-en-la-computadora">4.3. ¿Diverge la serie armónica en la computadora?</h3>
+<p>La serie armónica,</p>
+<p><span class="math display">\[
+H_N=\sum_{k=1}^{N}\frac1k\simeq\ln N+\gamma,\qquad \gamma\approx0.5772,
+\]</span></p>
+<p>diverge. Pero en punto flotante, a partir de cierto <span class="math inline">\(k\)</span>, el término <span class="math inline">\(1/k\)</span> es más chico que la mitad del espaciado alrededor de la suma acumulada y se absorbe.</p>
+<p><strong>Antes de correr:</strong> en <code>float32</code>, mientras la suma está entre <span class="math inline">\(8\)</span> y <span class="math inline">\(16\)</span>, el espaciado es <span class="math inline">\(2^{3-23}=2^{-20}\)</span>. ¿Para qué <span class="math inline">\(k\)</span> el término <span class="math inline">\(1/k\)</span> deja de modificar la suma?</p>
+<div id="armonica" class="cell" data-execution_count="10">
+<div class="sourceCode cell-code" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>N <span class="op">=</span> <span class="dv">10_000_000</span></span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>k <span class="op">=</span> np.arange(<span class="dv">1</span>, N <span class="op">+</span> <span class="dv">1</span>)</span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>terminos_64 <span class="op">=</span> <span class="fl">1.0</span> <span class="op">/</span> k</span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a>terminos_32 <span class="op">=</span> terminos_64.astype(np.float32)</span>
+<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-6"><a href="#cb18-6" aria-hidden="true" tabindex="-1"></a>parciales_32 <span class="op">=</span> np.cumsum(terminos_32)  <span class="co"># suma en orden, en float32</span></span>
+<span id="cb18-7"><a href="#cb18-7" aria-hidden="true" tabindex="-1"></a>parciales_64 <span class="op">=</span> np.cumsum(terminos_64)  <span class="co"># referencia para comparar</span></span>
+<span id="cb18-8"><a href="#cb18-8" aria-hidden="true" tabindex="-1"></a>estancada <span class="op">=</span> np.argmax(parciales_32[<span class="dv">1</span>:] <span class="op">==</span> parciales_32[:<span class="op">-</span><span class="dv">1</span>]) <span class="op">+</span> <span class="dv">1</span></span>
+<span id="cb18-9"><a href="#cb18-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-10"><a href="#cb18-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"la suma en float32 deja de crecer en k = </span><span class="sc">{</span>k[estancada]<span class="sc">}</span><span class="ss"> (2**21 = </span><span class="sc">{</span><span class="dv">2</span><span class="op">**</span><span class="dv">21</span><span class="sc">}</span><span class="ss">)"</span>)</span>
+<span id="cb18-11"><a href="#cb18-11" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"  valor float32: </span><span class="sc">{</span>parciales_32[estancada]<span class="sc">:.6f}</span><span class="ss">"</span>)</span>
+<span id="cb18-12"><a href="#cb18-12" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"  ln k + gamma : </span><span class="sc">{</span>np<span class="sc">.</span>log(k[estancada]) <span class="op">+</span> <span class="fl">0.5772156649</span><span class="sc">:.6f}</span><span class="ss">"</span>)</span>
+<span id="cb18-13"><a href="#cb18-13" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"H_N con N = </span><span class="sc">{</span>N<span class="sc">:.0e}</span><span class="ss">: float32 = </span><span class="sc">{</span>parciales_32[<span class="op">-</span><span class="dv">1</span>]<span class="sc">:.6f}</span><span class="ss">, "</span></span>
+<span id="cb18-14"><a href="#cb18-14" aria-hidden="true" tabindex="-1"></a>      <span class="ss">f"float64 = </span><span class="sc">{</span>parciales_64[<span class="op">-</span><span class="dv">1</span>]<span class="sc">:.6f}</span><span class="ss">"</span>)</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>la suma en float32 deja de crecer en k = 2097152 (2**21 = 2097152)
+  valor float32: 15.403683
+  ln k + gamma : 15.133306
+H_N con N = 1e+07: float32 = 15.403683, float64 = 16.695311</code></pre>
+</div>
+</div>
+<div id="cell-fig-armonica" class="cell" data-execution_count="11">
+<details class="code-fold">
+<summary>Código</summary>
+<div class="sourceCode cell-code" id="cb20"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>muestras <span class="op">=</span> np.unique(np.logspace(<span class="dv">0</span>, np.log10(N), <span class="dv">600</span>).astype(<span class="bu">int</span>)) <span class="op">-</span> <span class="dv">1</span></span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>plt.semilogx(k[muestras], parciales_64[muestras], label<span class="op">=</span><span class="st">"float64"</span>)</span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a>plt.semilogx(k[muestras], parciales_32[muestras], <span class="st">"--"</span>, label<span class="op">=</span><span class="st">"float32, en orden"</span>)</span>
+<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a>plt.axvline(<span class="dv">2</span><span class="op">**</span><span class="dv">21</span>, color<span class="op">=</span><span class="st">"gray"</span>, lw<span class="op">=</span><span class="fl">0.8</span>)</span>
+<span id="cb20-5"><a href="#cb20-5" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">"$k$"</span>)</span>
+<span id="cb20-6"><a href="#cb20-6" aria-hidden="true" tabindex="-1"></a>plt.ylabel(<span class="st">"$H_k$"</span>)</span>
+<span id="cb20-7"><a href="#cb20-7" aria-hidden="true" tabindex="-1"></a>plt.legend()</span>
+<span id="cb20-8"><a href="#cb20-8" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+<div class="cell-output cell-output-display">
+<div id="fig-armonica" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-armonica-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="anexo-punto-flotante_files/figure-html/fig-armonica-output-1.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-armonica-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;2: Suma parcial de la serie armónica en simple precisión y en doble precisión. La suma en float32 se detiene en k = 2^21.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>Se estanca en <span class="math inline">\(k=2^{21}\)</span>, como predice la cuenta. Además, el valor estancado <strong>no</strong> es <span class="math inline">\(H_{2^{21}}\)</span>: es mayor. <strong>Para discutir:</strong> ¿por qué los redondeos se equivocan sistemáticamente hacia arriba y no se compensan?</p>
+</section>
+<section id="el-orden-importa" class="level3">
+<h3 class="anchored" data-anchor-id="el-orden-importa">4.4. El orden importa</h3>
+<p>Sumar en otro orden da otro resultado. La regla general es <strong>sumar de menor a mayor</strong>, para que los términos chicos se acumulen entre sí antes de encontrarse con la suma grande. Comparemos varias estrategias con <code>math.fsum</code>, que devuelve la suma exacta redondeada:</p>
+<div id="orden" class="cell" data-execution_count="12">
+<div class="sourceCode cell-code" id="cb21"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> kahan(terminos):</span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Suma compensada de Kahan: arrastra el error de cada paso."""</span></span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>    suma <span class="op">=</span> terminos.dtype.<span class="bu">type</span>(<span class="dv">0</span>)</span>
+<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a>    compensacion <span class="op">=</span> terminos.dtype.<span class="bu">type</span>(<span class="dv">0</span>)</span>
+<span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> x <span class="kw">in</span> terminos:</span>
+<span id="cb21-6"><a href="#cb21-6" aria-hidden="true" tabindex="-1"></a>        y <span class="op">=</span> x <span class="op">-</span> compensacion</span>
+<span id="cb21-7"><a href="#cb21-7" aria-hidden="true" tabindex="-1"></a>        t <span class="op">=</span> suma <span class="op">+</span> y</span>
+<span id="cb21-8"><a href="#cb21-8" aria-hidden="true" tabindex="-1"></a>        compensacion <span class="op">=</span> (t <span class="op">-</span> suma) <span class="op">-</span> y</span>
+<span id="cb21-9"><a href="#cb21-9" aria-hidden="true" tabindex="-1"></a>        suma <span class="op">=</span> t</span>
+<span id="cb21-10"><a href="#cb21-10" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> suma</span>
+<span id="cb21-11"><a href="#cb21-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-12"><a href="#cb21-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-13"><a href="#cb21-13" aria-hidden="true" tabindex="-1"></a>referencia <span class="op">=</span> math.fsum(terminos_64)</span>
+<span id="cb21-14"><a href="#cb21-14" aria-hidden="true" tabindex="-1"></a>estrategias <span class="op">=</span> {</span>
+<span id="cb21-15"><a href="#cb21-15" aria-hidden="true" tabindex="-1"></a>    <span class="st">"en orden (1, 1/2, ...)"</span>: <span class="kw">lambda</span> a: np.cumsum(a)[<span class="op">-</span><span class="dv">1</span>],</span>
+<span id="cb21-16"><a href="#cb21-16" aria-hidden="true" tabindex="-1"></a>    <span class="st">"al revés (1/N, ..., 1)"</span>: <span class="kw">lambda</span> a: np.cumsum(a[::<span class="op">-</span><span class="dv">1</span>])[<span class="op">-</span><span class="dv">1</span>],</span>
+<span id="cb21-17"><a href="#cb21-17" aria-hidden="true" tabindex="-1"></a>    <span class="st">"np.sum"</span>: np.<span class="bu">sum</span>,</span>
+<span id="cb21-18"><a href="#cb21-18" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Kahan"</span>: kahan,</span>
+<span id="cb21-19"><a href="#cb21-19" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb21-20"><a href="#cb21-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-21"><a href="#cb21-21" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"referencia: </span><span class="sc">{</span>referencia<span class="sc">:.15f}</span><span class="ch">\n</span><span class="ss">"</span>)</span>
+<span id="cb21-22"><a href="#cb21-22" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span><span class="st">'estrategia'</span><span class="sc">:24s}</span><span class="ss"> </span><span class="sc">{</span><span class="st">'error float32'</span><span class="sc">:&gt;14s}</span><span class="ss"> </span><span class="sc">{</span><span class="st">'error float64'</span><span class="sc">:&gt;14s}</span><span class="ss">"</span>)</span>
+<span id="cb21-23"><a href="#cb21-23" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> nombre, sumar <span class="kw">in</span> estrategias.items():</span>
+<span id="cb21-24"><a href="#cb21-24" aria-hidden="true" tabindex="-1"></a>    error_32 <span class="op">=</span> <span class="bu">float</span>(sumar(terminos_32)) <span class="op">-</span> referencia</span>
+<span id="cb21-25"><a href="#cb21-25" aria-hidden="true" tabindex="-1"></a>    error_64 <span class="op">=</span> <span class="bu">float</span>(sumar(terminos_64)) <span class="op">-</span> referencia</span>
+<span id="cb21-26"><a href="#cb21-26" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>nombre<span class="sc">:24s}</span><span class="ss"> </span><span class="sc">{</span>error_32<span class="sc">:14.2e}</span><span class="ss"> </span><span class="sc">{</span>error_64<span class="sc">:14.2e}</span><span class="ss">"</span>)</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>referencia: 16.695311365859851
+
+estrategia                error float32  error float64
+en orden (1, 1/2, ...)        -1.29e+00      -2.58e-12
+al revés (1/N, ..., 1)        -9.28e-03       1.14e-13
+np.sum                         1.13e-06       3.55e-15
+Kahan                         -7.73e-07       0.00e+00</code></pre>
+</div>
+</div>
+<p>Al leer la tabla:</p>
+<ul>
+<li>La columna de <code>float32</code> incluye el error de redondear cada término <span class="math inline">\(1/k\)</span> a simple precisión, unos <span class="math inline">\(10^{-7}\)</span> relativo. Ninguna estrategia puede bajar de eso.</li>
+<li><code>np.sum</code> no suma en orden: en la implementación actual de NumPy usa <strong>suma por pares</strong> (<em>pairwise</em>), que agrupa los términos en bloques y reduce mucho el error acumulado. Es un detalle de implementación, no una garantía del estándar ni de la documentación de NumPy.</li>
+<li><strong>Kahan</strong> guarda en <code>compensacion</code> la parte que se perdió en cada paso y la reincorpora en el siguiente. Cuesta unas cuatro operaciones por término.</li>
+<li>Desde Python 3.12, la función <code>sum</code> de Python también usa una suma compensada para <code>float</code>. Por eso <code>sum([0.1] * 10)</code> da <code>1.0</code>, y un lazo <code>s += 0.1</code> diez veces da <code>0.9999999999999999</code>.</li>
+</ul>
+<p>Cuando una suma da distinto en dos máquinas, en dos versiones de una biblioteca o al paralelizar un cálculo, casi siempre es por esto: <strong>cambió el orden de las operaciones</strong>. Por eso los controles de un resultado numérico se escriben con <strong>tolerancias</strong>, no con <code>==</code>.</p>
+</section>
+<section id="un-caso-que-ya-escribimos-el-tiempo" class="level3">
+<h3 class="anchored" data-anchor-id="un-caso-que-ya-escribimos-el-tiempo">4.5. Un caso que ya escribimos: el tiempo</h3>
+<p>En los integradores avanzamos el tiempo paso a paso. Acumular <code>t += h</code> también es una suma de muchos términos.</p>
+<div id="tiempo" class="cell" data-execution_count="13">
+<div class="sourceCode cell-code" id="cb23"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>h <span class="op">=</span> <span class="fl">0.1</span></span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>t, pasos <span class="op">=</span> <span class="fl">0.0</span>, <span class="dv">0</span></span>
+<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a><span class="cf">while</span> t <span class="op">&lt;</span> <span class="fl">1.0</span>:</span>
+<span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a>    t <span class="op">+=</span> h</span>
+<span id="cb23-5"><a href="#cb23-5" aria-hidden="true" tabindex="-1"></a>    pasos <span class="op">+=</span> <span class="dv">1</span></span>
+<span id="cb23-6"><a href="#cb23-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"pasos dados: </span><span class="sc">{</span>pasos<span class="sc">}</span><span class="ss">, t final = </span><span class="sc">{</span>t<span class="sc">!r}</span><span class="ss">"</span>)</span>
+<span id="cb23-7"><a href="#cb23-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-8"><a href="#cb23-8" aria-hidden="true" tabindex="-1"></a>t <span class="op">=</span> <span class="fl">0.0</span></span>
+<span id="cb23-9"><a href="#cb23-9" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> _ <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1000</span>):</span>
+<span id="cb23-10"><a href="#cb23-10" aria-hidden="true" tabindex="-1"></a>    t <span class="op">+=</span> h</span>
+<span id="cb23-11"><a href="#cb23-11" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"acumulado en 1000 pasos: </span><span class="sc">{</span>t<span class="sc">!r}</span><span class="ss">   n*h: </span><span class="sc">{</span><span class="dv">1000</span> <span class="op">*</span> h<span class="sc">!r}</span><span class="ss">"</span>)</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>pasos dados: 11, t final = 1.0999999999999999
+acumulado en 1000 pasos: 99.9999999999986   n*h: 100.0</code></pre>
+</div>
+</div>
+<p>Con <code>while t &lt; t_final</code> se da un paso de más, porque después de diez pasos <span class="math inline">\(t=0.9999999999999999&lt;1\)</span>. Conviene <strong>contar pasos con un entero</strong> y calcular <span class="math inline">\(t_n=t_0+nh\)</span>, o generar la grilla con <code>np.linspace</code>.</p>
+</section>
+</section>
+<section id="restar-números-parecidos" class="level2">
+<h2 class="anchored" data-anchor-id="restar-números-parecidos">5. Restar números parecidos</h2>
+<p>Restar dos números cercanos es exacto, pero el resultado conserva el error <strong>relativo</strong> que ya traían los operandos. Si cada uno tenía un error de <span class="math inline">\(10^{-16}\)</span> y su diferencia es <span class="math inline">\(10^{-8}\)</span> veces más chica, el error relativo de la diferencia sube a <span class="math inline">\(10^{-8}\)</span>. Esto se llama <strong>cancelación catastrófica</strong>.</p>
+<div id="cancelacion" class="cell" data-execution_count="14">
+<div class="sourceCode cell-code" id="cb25"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"        x         1 - cos x       2 sin^2(x/2)      x^2/2"</span>)</span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> x <span class="kw">in</span> (<span class="fl">1e-4</span>, <span class="fl">1e-6</span>, <span class="fl">1e-8</span>):</span>
+<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>x<span class="sc">:8.0e}</span><span class="ss">  </span><span class="sc">{</span><span class="dv">1</span> <span class="op">-</span> np<span class="sc">.</span>cos(x)<span class="sc">:17.9e}</span><span class="ss">  </span><span class="sc">{</span><span class="dv">2</span> <span class="op">*</span> np<span class="sc">.</span>sin(x <span class="op">/</span> <span class="dv">2</span>)<span class="op">**</span><span class="dv">2</span><span class="sc">:17.9e}</span><span class="ss">  </span><span class="sc">{</span>x<span class="op">**</span><span class="dv">2</span> <span class="op">/</span> <span class="dv">2</span><span class="sc">:10.3e}</span><span class="ss">"</span>)</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>        x         1 - cos x       2 sin^2(x/2)      x^2/2
+   1e-04    4.999999970e-09    4.999999996e-09   5.000e-09
+   1e-06    5.000444503e-13    5.000000000e-13   5.000e-13
+   1e-08    0.000000000e+00    5.000000000e-17   5.000e-17</code></pre>
+</div>
+</div>
+<p>Las dos primeras columnas son la misma función matemática. La segunda fórmula evita restar <span class="math inline">\(1-\cos x\)</span> y conserva todos los dígitos.</p>
+<section id="derivadas-numéricas-truncamiento-contra-redondeo" class="level3">
+<h3 class="anchored" data-anchor-id="derivadas-numéricas-truncamiento-contra-redondeo">5.1. Derivadas numéricas: truncamiento contra redondeo</h3>
+<p>La derivada hacia adelante,</p>
+<p><span class="math display">\[
+f'(x)\approx\frac{f(x+h)-f(x)}{h},
+\]</span></p>
+<p>tiene un <strong>error de truncamiento</strong> del orden de <span class="math inline">\(h|f''|/2\)</span>, que baja al achicar <span class="math inline">\(h\)</span>. Pero en el numerador restamos dos números parecidos, cada uno con error del orden de <span class="math inline">\(u|f|\)</span>; al dividir por <span class="math inline">\(h\)</span>, el <strong>error de redondeo</strong> crece como <span class="math inline">\(u|f|/h\)</span>. El error total es aproximadamente</p>
+<p><span class="math display">\[
+e(h)\approx\frac{h}{2}|f''(x)|+\frac{2u\,|f(x)|}{h},
+\]</span></p>
+<p>que tiene un mínimo para <span class="math inline">\(h\sim\sqrt{u}\approx10^{-8}\)</span>. Con la derivada centrada, de truncamiento <span class="math inline">\(\mathcal O(h^2)\)</span>, el mínimo se corre a <span class="math inline">\(h\sim u^{1/3}\approx10^{-5}\)</span>.</p>
+<div id="derivada" class="cell" data-execution_count="15">
+<div class="sourceCode cell-code" id="cb27"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a>x0 <span class="op">=</span> <span class="fl">1.0</span></span>
+<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a>pasos_h <span class="op">=</span> np.logspace(<span class="op">-</span><span class="dv">16</span>, <span class="dv">0</span>, <span class="dv">33</span>)</span>
+<span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a>exacta <span class="op">=</span> np.cos(x0)</span>
+<span id="cb27-4"><a href="#cb27-4" aria-hidden="true" tabindex="-1"></a>error_adelante <span class="op">=</span> np.<span class="bu">abs</span>((np.sin(x0 <span class="op">+</span> pasos_h) <span class="op">-</span> np.sin(x0)) <span class="op">/</span> pasos_h <span class="op">-</span> exacta)</span>
+<span id="cb27-5"><a href="#cb27-5" aria-hidden="true" tabindex="-1"></a>error_centrada <span class="op">=</span> np.<span class="bu">abs</span>(</span>
+<span id="cb27-6"><a href="#cb27-6" aria-hidden="true" tabindex="-1"></a>    (np.sin(x0 <span class="op">+</span> pasos_h) <span class="op">-</span> np.sin(x0 <span class="op">-</span> pasos_h)) <span class="op">/</span> (<span class="dv">2</span> <span class="op">*</span> pasos_h) <span class="op">-</span> exacta</span>
+<span id="cb27-7"><a href="#cb27-7" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb27-8"><a href="#cb27-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-9"><a href="#cb27-9" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> nombre, error <span class="kw">in</span> ((<span class="st">"adelante"</span>, error_adelante), (<span class="st">"centrada"</span>, error_centrada)):</span>
+<span id="cb27-10"><a href="#cb27-10" aria-hidden="true" tabindex="-1"></a>    mejor <span class="op">=</span> np.argmin(error)</span>
+<span id="cb27-11"><a href="#cb27-11" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>nombre<span class="sc">}</span><span class="ss">: error mínimo </span><span class="sc">{</span>error[mejor]<span class="sc">:.1e}</span><span class="ss"> con h = </span><span class="sc">{</span>pasos_h[mejor]<span class="sc">:.0e}</span><span class="ss">"</span>)</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>adelante: error mínimo 1.2e-08 con h = 3e-08
+centrada: error mínimo 6.0e-13 con h = 3e-06</code></pre>
+</div>
+</div>
+<div id="cell-fig-derivada" class="cell" data-execution_count="16">
+<details class="code-fold">
+<summary>Código</summary>
+<div class="sourceCode cell-code" id="cb29"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a>plt.loglog(pasos_h, error_adelante, <span class="st">"o-"</span>, label<span class="op">=</span><span class="st">"hacia adelante"</span>)</span>
+<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a>plt.loglog(pasos_h, error_centrada, <span class="st">"s-"</span>, label<span class="op">=</span><span class="st">"centrada"</span>)</span>
+<span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">"$h$"</span>)</span>
+<span id="cb29-4"><a href="#cb29-4" aria-hidden="true" tabindex="-1"></a>plt.ylabel(<span class="st">"error absoluto"</span>)</span>
+<span id="cb29-5"><a href="#cb29-5" aria-hidden="true" tabindex="-1"></a>plt.legend()</span>
+<span id="cb29-6"><a href="#cb29-6" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+<div class="cell-output cell-output-display">
+<div id="fig-derivada" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-derivada-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="anexo-punto-flotante_files/figure-html/fig-derivada-output-1.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-derivada-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;3: Error de la derivada numérica de sen x en x = 1. A la derecha domina el truncamiento; a la izquierda, el redondeo.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>La misma tensión aparece en una tabla de convergencia: al achicar mucho el paso de un integrador, el error deja de bajar como <span class="math inline">\(h^p\)</span> y aparece un <strong>piso de redondeo</strong>. Los órdenes <span class="math inline">\(p_{\mathrm{obs}}\)</span> que se calculen allí ya no miden el método.</p>
+</section>
+</section>
+<section id="lo-que-nos-llevamos" class="level2">
+<h2 class="anchored" data-anchor-id="lo-que-nos-llevamos">6. Lo que nos llevamos</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 38%">
+<col style="width: 61%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Situación</th>
+<th>Qué hacer</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Comparar dos <code>float</code></td>
+<td><code>np.isclose</code> o <code>math.isclose</code>, con tolerancia elegida</td>
+</tr>
+<tr class="even">
+<td>Sumar muchos términos</td>
+<td><code>np.sum</code> o <code>math.fsum</code>; de menor a mayor</td>
+</tr>
+<tr class="odd">
+<td>Avanzar el tiempo</td>
+<td>contar pasos enteros; <span class="math inline">\(t_n=t_0+nh\)</span></td>
+</tr>
+<tr class="even">
+<td>Restar cantidades parecidas</td>
+<td>reescribir la fórmula para evitar la resta</td>
+</tr>
+<tr class="odd">
+<td>Detectar <code>nan</code> o <code>inf</code> temprano</td>
+<td><code>np.errstate(invalid="raise")</code>, <code>np.isfinite</code></td>
+</tr>
+<tr class="even">
+<td>Elegir la precisión</td>
+<td><code>float64</code> por omisión; <code>float32</code> sólo con motivo</td>
+</tr>
+<tr class="odd">
+<td>Elegir <span class="math inline">\(h\)</span> en derivadas numéricas</td>
+<td>ni muy grande ni muy chico: <span class="math inline">\(\sqrt{u}\)</span> como punto de partida</td>
+</tr>
+</tbody>
+</table>
+<p>Y una distinción para tener presente al leer cualquier resultado raro:</p>
+<ul>
+<li><strong>IEEE 754 fija</strong> el formato, el redondeo de las operaciones básicas y los valores especiales. Eso es igual en cualquier lenguaje.</li>
+<li><strong>El lenguaje o la biblioteca decide</strong> qué hacer ante una señal (excepción, aviso o nada), la precisión de las funciones matemáticas y el orden de las sumas. Eso puede cambiar de Python a NumPy, de una versión a otra o de una máquina a otra.</li>
+</ul>
+<p><strong>Para pensar:</strong></p>
+<ol type="1">
+<li>¿Cuánto vale <span class="math inline">\(1+2+\cdots+N\)</span> calculado en <code>float64</code> para <span class="math inline">\(N=10^8\)</span>? ¿Y para <span class="math inline">\(N=2\times10^8\)</span>? Predecir antes de correr.</li>
+<li>Las raíces de <span class="math inline">\(x^2+10^8x+1=0\)</span> se pueden calcular con la fórmula usual. ¿Cuál de las dos sufre cancelación? ¿Cómo se reescribe para evitarla?</li>
+<li>En <code>float64</code>, ¿en qué <span class="math inline">\(k\)</span> esperan que se estanque la serie armónica? A mil millones de sumas por segundo, ¿cuánto tardaría una computadora en comprobarlo?</li>
+</ol>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+window.document.addEventListener("DOMContentLoaded", function (event) {
+  const toggleBodyColorMode = (bsSheetEl) => {
+    const mode = bsSheetEl.getAttribute("data-mode");
+    const bodyEl = window.document.querySelector("body");
+    if (mode === "dark") {
+      bodyEl.classList.add("quarto-dark");
+      bodyEl.classList.remove("quarto-light");
+    } else {
+      bodyEl.classList.add("quarto-light");
+      bodyEl.classList.remove("quarto-dark");
+    }
+  }
+  const toggleBodyColorPrimary = () => {
+    const bsSheetEl = window.document.querySelector("link#quarto-bootstrap");
+    if (bsSheetEl) {
+      toggleBodyColorMode(bsSheetEl);
+    }
+  }
+  toggleBodyColorPrimary();  
+  const icon = "";
+  const anchorJS = new window.AnchorJS();
+  anchorJS.options = {
+    placement: 'right',
+    icon: icon
+  };
+  anchorJS.add('.anchored');
+  const isCodeAnnotation = (el) => {
+    for (const clz of el.classList) {
+      if (clz.startsWith('code-annotation-')) {                     
+        return true;
+      }
+    }
+    return false;
+  }
+  const onCopySuccess = function(e) {
+    // button target
+    const button = e.trigger;
+    // don't keep focus
+    button.blur();
+    // flash "checked"
+    button.classList.add('code-copy-button-checked');
+    var currentTitle = button.getAttribute("title");
+    button.setAttribute("title", "Copiado");
+    let tooltip;
+    if (window.bootstrap) {
+      button.setAttribute("data-bs-toggle", "tooltip");
+      button.setAttribute("data-bs-placement", "left");
+      button.setAttribute("data-bs-title", "Copiado");
+      tooltip = new bootstrap.Tooltip(button, 
+        { trigger: "manual", 
+          customClass: "code-copy-button-tooltip",
+          offset: [0, -8]});
+      tooltip.show();    
+    }
+    setTimeout(function() {
+      if (tooltip) {
+        tooltip.hide();
+        button.removeAttribute("data-bs-title");
+        button.removeAttribute("data-bs-toggle");
+        button.removeAttribute("data-bs-placement");
+      }
+      button.setAttribute("title", currentTitle);
+      button.classList.remove('code-copy-button-checked');
+    }, 1000);
+    // clear code selection
+    e.clearSelection();
+  }
+  const getTextToCopy = function(trigger) {
+      const codeEl = trigger.previousElementSibling.cloneNode(true);
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+  }
+  const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+    text: getTextToCopy
+  });
+  clipboard.on('success', onCopySuccess);
+  if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+    // For code content inside modals, clipBoardJS needs to be initialized with a container option
+    // TODO: Check when it could be a function (https://github.com/zenorocha/clipboard.js/issues/860)
+    const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+      text: getTextToCopy,
+      container: window.document.getElementById('quarto-embedded-source-code-modal')
+    });
+    clipboardModal.on('success', onCopySuccess);
+  }
+    var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+    var mailtoRegex = new RegExp(/^mailto:/);
+      var filterRegex = new RegExp("https:\/\/cursos\.colavecchia\.net\/fisica-computacional\/");
+    var isInternal = (href) => {
+        return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+    }
+    // Inspect non-navigation links and adorn them if external
+ 	var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+    for (var i=0; i<links.length; i++) {
+      const link = links[i];
+      if (!isInternal(link.href)) {
+        // undo the damage that might have been done by quarto-nav.js in the case of
+        // links that we want to consider external
+        if (link.dataset.originalHref !== undefined) {
+          link.href = link.dataset.originalHref;
+        }
+      }
+    }
+  function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+    const config = {
+      allowHTML: true,
+      maxWidth: 500,
+      delay: 100,
+      arrow: false,
+      appendTo: function(el) {
+          return el.parentElement;
+      },
+      interactive: true,
+      interactiveBorder: 10,
+      theme: 'quarto',
+      placement: 'bottom-start',
+    };
+    if (contentFn) {
+      config.content = contentFn;
+    }
+    if (onTriggerFn) {
+      config.onTrigger = onTriggerFn;
+    }
+    if (onUntriggerFn) {
+      config.onUntrigger = onUntriggerFn;
+    }
+    window.tippy(el, config); 
+  }
+  const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+  for (var i=0; i<noterefs.length; i++) {
+    const ref = noterefs[i];
+    tippyHover(ref, function() {
+      // use id or data attribute instead here
+      let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+      try { href = new URL(href).hash; } catch {}
+      const id = href.replace(/^#\/?/, "");
+      const note = window.document.getElementById(id);
+      if (note) {
+        return note.innerHTML;
+      } else {
+        return "";
+      }
+    });
+  }
+  const xrefs = window.document.querySelectorAll('a.quarto-xref');
+  const processXRef = (id, note) => {
+    // Strip column container classes
+    const stripColumnClz = (el) => {
+      el.classList.remove("page-full", "page-columns");
+      if (el.children) {
+        for (const child of el.children) {
+          stripColumnClz(child);
+        }
+      }
+    }
+    stripColumnClz(note)
+    if (id === null || id.startsWith('sec-')) {
+      // Special case sections, only their first couple elements
+      const container = document.createElement("div");
+      if (note.children && note.children.length > 2) {
+        container.appendChild(note.children[0].cloneNode(true));
+        for (let i = 1; i < note.children.length; i++) {
+          const child = note.children[i];
+          if (child.tagName === "P" && child.innerText === "") {
+            continue;
+          } else {
+            container.appendChild(child.cloneNode(true));
+            break;
+          }
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(container);
+        }
+        return container.innerHTML
+      } else {
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        return note.innerHTML;
+      }
+    } else {
+      // Remove any anchor links if they are present
+      const anchorLink = note.querySelector('a.anchorjs-link');
+      if (anchorLink) {
+        anchorLink.remove();
+      }
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(note);
+      }
+      // TODO in 1.5, we should make sure this works without a callout special case
+      if (note.classList.contains("callout")) {
+        return note.outerHTML;
+      } else {
+        return note.innerHTML;
+      }
+    }
+  }
+  for (var i=0; i<xrefs.length; i++) {
+    const xref = xrefs[i];
+    tippyHover(xref, undefined, function(instance) {
+      instance.disable();
+      let url = xref.getAttribute('href');
+      let hash = undefined; 
+      if (url.startsWith('#')) {
+        hash = url;
+      } else {
+        try { hash = new URL(url).hash; } catch {}
+      }
+      if (hash) {
+        const id = hash.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note !== null) {
+          try {
+            const html = processXRef(id, note.cloneNode(true));
+            instance.setContent(html);
+          } finally {
+            instance.enable();
+            instance.show();
+          }
+        } else {
+          // See if we can fetch this
+          fetch(url.split('#')[0])
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.getElementById(id);
+            if (note !== null) {
+              const html = processXRef(id, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      } else {
+        // See if we can fetch a full url (with no hash to target)
+        // This is a special case and we should probably do some content thinning / targeting
+        fetch(url)
+        .then(res => res.text())
+        .then(html => {
+          const parser = new DOMParser();
+          const htmlDoc = parser.parseFromString(html, "text/html");
+          const note = htmlDoc.querySelector('main.content');
+          if (note !== null) {
+            // This should only happen for chapter cross references
+            // (since there is no id in the URL)
+            // remove the first header
+            if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+              note.children[0].remove();
+            }
+            const html = processXRef(null, note);
+            instance.setContent(html);
+          } 
+        }).finally(() => {
+          instance.enable();
+          instance.show();
+        });
+      }
+    }, function(instance) {
+    });
+  }
+      let selectedAnnoteEl;
+      const selectorForAnnotation = ( cell, annotation) => {
+        let cellAttr = 'data-code-cell="' + cell + '"';
+        let lineAttr = 'data-code-annotation="' +  annotation + '"';
+        const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+        return selector;
+      }
+      const selectCodeLines = (annoteEl) => {
+        const doc = window.document;
+        const targetCell = annoteEl.getAttribute("data-target-cell");
+        const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+        const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+        const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+        const lineIds = lines.map((line) => {
+          return targetCell + "-" + line;
+        })
+        let top = null;
+        let height = null;
+        let parent = null;
+        if (lineIds.length > 0) {
+            //compute the position of the single el (top and bottom and make a div)
+            const el = window.document.getElementById(lineIds[0]);
+            top = el.offsetTop;
+            height = el.offsetHeight;
+            parent = el.parentElement.parentElement;
+          if (lineIds.length > 1) {
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+            height = bottom - top;
+          }
+          if (top !== null && height !== null && parent !== null) {
+            // cook up a div (if necessary) and position it 
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            div.style.top = top - 2 + "px";
+            div.style.height = height + 4 + "px";
+            div.style.left = 0;
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            gutterDiv.style.top = top - 2 + "px";
+            gutterDiv.style.height = height + 4 + "px";
+          }
+          selectedAnnoteEl = annoteEl;
+        }
+      };
+      const unselectCodeLines = () => {
+        const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+        elementsIds.forEach((elId) => {
+          const div = window.document.getElementById(elId);
+          if (div) {
+            div.remove();
+          }
+        });
+        selectedAnnoteEl = undefined;
+      };
+        // Handle positioning of the toggle
+    window.addEventListener(
+      "resize",
+      throttle(() => {
+        elRect = undefined;
+        if (selectedAnnoteEl) {
+          selectCodeLines(selectedAnnoteEl);
+        }
+      }, 10)
+    );
+    function throttle(fn, ms) {
+    let throttle = false;
+    let timer;
+      return (...args) => {
+        if(!throttle) { // first call gets through
+            fn.apply(this, args);
+            throttle = true;
+        } else { // all the others get throttled
+            if(timer) clearTimeout(timer); // cancel #2
+            timer = setTimeout(() => {
+              fn.apply(this, args);
+              timer = throttle = false;
+            }, ms);
+        }
+      };
+    }
+      // Attach click handler to the DT
+      const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+      for (const annoteDlNode of annoteDls) {
+        annoteDlNode.addEventListener('click', (event) => {
+          const clickedEl = event.target;
+          if (clickedEl !== selectedAnnoteEl) {
+            unselectCodeLines();
+            const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+            if (activeEl) {
+              activeEl.classList.remove('code-annotation-active');
+            }
+            selectCodeLines(clickedEl);
+            clickedEl.classList.add('code-annotation-active');
+          } else {
+            // Unselect the line
+            unselectCodeLines();
+            clickedEl.classList.remove('code-annotation-active');
+          }
+        });
+      }
+  const findCites = (el) => {
+    const parentEl = el.parentElement;
+    if (parentEl) {
+      const cites = parentEl.dataset.cites;
+      if (cites) {
+        return {
+          el,
+          cites: cites.split(' ')
+        };
+      } else {
+        return findCites(el.parentElement)
+      }
+    } else {
+      return undefined;
+    }
+  };
+  var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+  for (var i=0; i<bibliorefs.length; i++) {
+    const ref = bibliorefs[i];
+    const citeInfo = findCites(ref);
+    if (citeInfo) {
+      tippyHover(citeInfo.el, function() {
+        var popup = window.document.createElement('div');
+        citeInfo.cites.forEach(function(cite) {
+          var citeDiv = window.document.createElement('div');
+          citeDiv.classList.add('hanging-indent');
+          citeDiv.classList.add('csl-entry');
+          var biblioDiv = window.document.getElementById('ref-' + cite);
+          if (biblioDiv) {
+            citeDiv.innerHTML = biblioDiv.innerHTML;
+          }
+          popup.appendChild(citeDiv);
+        });
+        return popup.innerHTML;
+      });
+    }
+  }
+});
+</script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../../contenidos/clases/11-1-schrodinger-temporal.html" class="pagination-link" aria-label="Schrödinger dependiente del tiempo y colisiones cuánticas">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Schrödinger dependiente del tiempo y colisiones cuánticas</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../../contenidos/TPs/index.html" class="pagination-link" aria-label="Trabajos prácticos">
+        <span class="nav-page-text">Trabajos prácticos</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>Física Computacional · Instituto Balseiro · 2026</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/fcolavecchia/fisica-computacional-ib/blob/2026/contenidos/clases/anexo-punto-flotante.qmd" class="toc-action"><i class="bi bi-github"></i>Ver el código</a></li><li><a href="https://github.com/fcolavecchia/fisica-computacional-ib/issues/new" class="toc-action"><i class="bi empty"></i>Informar de un problema</a></li></ul></div></div>
+    <div class="nav-footer-right">
+      <ul class="footer-items list-unstyled">
+    <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/fcolavecchia/fisica-computacional-ib">
+      <i class="bi bi-github" role="img">
+</i> 
+    </a>
+  </li>  
+</ul>
+    </div>
+  </div>
+</footer>
+<script>
+document.querySelectorAll('a[href$=".ipynb"]:not([href^="http"])')
+  .forEach(a => a.setAttribute("download", ""));
+</script>
+
+
+
+
+</body></html>

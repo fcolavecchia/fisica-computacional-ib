@@ -1,0 +1,988 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es" xml:lang="es"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.5.57">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Doble pozo – Física Computacional</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../../">
+<link href="../../../contenidos/TPs/06-incendios/index.html" rel="prev">
+<script src="../../../site_libs/quarto-html/quarto.js"></script>
+<script src="../../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../../site_libs/quarto-html/quarto-syntax-highlighting.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../../site_libs/bootstrap/bootstrap.min.css" rel="stylesheet" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Sin resultados",
+    "search-matching-documents-text": "documentos encontrados",
+    "search-copy-link-title": "Copiar el enlace en la búsqueda",
+    "search-hide-matches-text": "Ocultar resultados adicionales",
+    "search-more-match-text": "resultado adicional en este documento",
+    "search-more-matches-text": "resultados adicionales en este documento",
+    "search-clear-button-title": "Borrar",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancelar",
+    "search-submit-button-title": "Enviar",
+    "search-label": "Buscar"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN") {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-sidebar docked nav-fixed">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../../index.html">
+    <span class="navbar-title">Física Computacional</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Buscar"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Navegación de palanca" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../../index.html"> 
+<span class="menu-text">Inicio</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/fcolavecchia/fisica-computacional-ib"> <i class="bi bi-github" role="img" aria-label="Repositorio en GitHub">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../../contenidos/TPs/index.html">Trabajos prácticos</a></li><li class="breadcrumb-item"><a href="../../../contenidos/TPs/07-doble-pozo/index.html">Doble pozo</a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../../contenidos/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">La materia</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false" aria-label="Alternar sección">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../contenidos/la-materia/01-organizacion.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Organización</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../contenidos/la-materia/02-trabajo-con-ia.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Trabajo con IA</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../contenidos/la-materia/03-entrega-tps.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Paquete de afirmación</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../contenidos/la-materia/04-evaluacion.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Evaluación</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../contenidos/la-materia/05-grupos-y-revision.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Grupos y presentaciones</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../contenidos/la-materia/06-instalacion.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Instalación</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../contenidos/la-materia/07-modelos.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Modelos de IA en VS Code</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../contenidos/la-materia/08-merge-how-to.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Cómo trabajar en grupo y resolver un merge</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="false">
+ <span class="menu-text">Clases</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="false" aria-label="Alternar sección">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../contenidos/clases/00-1-apertura-navier-stokes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">De Newton a Navier–Stokes a IA</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../contenidos/clases/00-2-euler.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">De Newton al método de Euler</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../contenidos/clases/01-1-implicitos.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Euler implícito: calcular el estado siguiente</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../contenidos/clases/02-1-integradores.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Orden, estabilidad y estructura</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../contenidos/clases/03-1-colisiones.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Colisiones y dispersión de Rutherford</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../contenidos/clases/04-1-n-cuerpos.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Tres cuerpos, caos y N cuerpos gravitatorios</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../contenidos/clases/05-1-dinamica-molecular.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Dinámica molecular</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../contenidos/clases/06-1-monte-carlo.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Monte Carlo y Metropolis</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../contenidos/clases/07-1-markov-agentes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Cadenas de Markov y modelos de agentes</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../contenidos/clases/08-1-difusion.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Ecuación de difusión y FTCS</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../contenidos/clases/09-1-reaccion-difusion.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Reacción-difusión en dos dimensiones</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../contenidos/clases/10-1-schrodinger-estacionaria.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Schrödinger independiente del tiempo</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../contenidos/clases/11-1-schrodinger-temporal.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Schrödinger dependiente del tiempo y colisiones cuánticas</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../contenidos/clases/anexo-punto-flotante.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Punto flotante: los números que la computadora puede escribir</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../../contenidos/TPs/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Trabajos prácticos</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Alternar sección">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../contenidos/TPs/00-euler/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Euler y tiro oblicuo</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../contenidos/TPs/01-oscilador/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Oscilador con los dos Euler</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../contenidos/TPs/02-oscilador-recargado/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Oscilador recargado</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../contenidos/TPs/03-dispersion/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Dispersión</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../contenidos/TPs/04-colapso/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Colapso frío y gravedad aproximada</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../contenidos/TPs/05-dinamica-molecular/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Dinámica molecular y Metropolis</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../contenidos/TPs/06-incendios/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Incendios en una grilla</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../contenidos/TPs/07-doble-pozo/index.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Doble pozo</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">En esta página</h2>
+   
+  <ul>
+  <li><a href="#el-modelo" id="toc-el-modelo" class="nav-link active" data-scroll-target="#el-modelo">El modelo</a></li>
+  <li><a href="#parte-1-espectro" id="toc-parte-1-espectro" class="nav-link" data-scroll-target="#parte-1-espectro">Parte 1 — Espectro</a></li>
+  <li><a href="#parte-2-auditoría" id="toc-parte-2-auditoría" class="nav-link" data-scroll-target="#parte-2-auditoría">Parte 2 — Auditoría</a></li>
+  <li><a href="#parte-3-primera-evolución" id="toc-parte-3-primera-evolución" class="nav-link" data-scroll-target="#parte-3-primera-evolución">Parte 3 — Primera evolución</a></li>
+  <li><a href="#parte-4-paquete-de-afirmación" id="toc-parte-4-paquete-de-afirmación" class="nav-link" data-scroll-target="#parte-4-paquete-de-afirmación">Parte 4 — Paquete de afirmación</a></li>
+  <li><a href="#versionar-y-entregar" id="toc-versionar-y-entregar" class="nav-link" data-scroll-target="#versionar-y-entregar">Versionar y entregar</a></li>
+  <li><a href="#qué-deberían-poder-explicar-al-terminar" id="toc-qué-deberían-poder-explicar-al-terminar" class="nav-link" data-scroll-target="#qué-deberían-poder-explicar-al-terminar">Qué deberían poder explicar al terminar</a></li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.com/fcolavecchia/fisica-computacional-ib/blob/2026/contenidos/TPs/07-doble-pozo/index.md" class="toc-action"><i class="bi bi-github"></i>Ver el código</a></li><li><a href="https://github.com/fcolavecchia/fisica-computacional-ib/issues/new" class="toc-action"><i class="bi empty"></i>Informar de un problema</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../../contenidos/TPs/index.html">Trabajos prácticos</a></li><li class="breadcrumb-item"><a href="../../../contenidos/TPs/07-doble-pozo/index.html">Doble pozo</a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title">Doble pozo</h1>
+<p class="subtitle lead">Trabajo práctico 07</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>Este práctico se apoya en dos clases:</p>
+<ul>
+<li>la <a href="../../../contenidos/clases/10-1-schrodinger-estacionaria.html">10</a>: el Hamiltoniano discretizado, el dominio y la grilla como dos aproximaciones, y el desdoblamiento por túnel;</li>
+<li>la <a href="../../../contenidos/clases/11-1-schrodinger-temporal.html">11</a>: Crank–Nicolson, la referencia espectral y qué prueba la conservación de la norma.</li>
+</ul>
+<p>Es individual. La pregunta es: <strong>¿cuánto tarda una partícula en pasar de un pozo al otro de un doble pozo, y cuánta confianza merece ese número?</strong></p>
+<p>El práctico tiene cuatro partes: un espectro con sus tests, la auditoría de un informe, una evolución temporal que no da lo esperado y el paquete de afirmación.</p>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Repositorio
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Este práctico es <strong>individual</strong>. La cátedra crea un repositorio privado para cada estudiante, <code>fiscom-2026-07-doble-pozo-&lt;usuario&gt;</code>, y les envía una invitación de GitHub. Acéptenla y clonen el repositorio desde ese enlace. El equipo docente tiene acceso para seguir y revisar el trabajo; no creen una copia desde un template.</p>
+</div>
+</div>
+<section id="el-modelo" class="level2">
+<h2 class="anchored" data-anchor-id="el-modelo">El modelo</h2>
+<p>Unidades con <span class="math inline">\(\hbar=m=1\)</span>. El Hamiltoniano es</p>
+<p><span class="math display">\[
+\hat H=-\frac12\frac{d^2}{dx^2}+V(x),
+\]</span></p>
+<p>con un potencial <code>doble_pozo</code> de dos pozos de ancho <span class="math inline">\(1\)</span> y potencial nulo, separados por una barrera de ancho <span class="math inline">\(s\)</span> y altura <span class="math inline">\(15\)</span>. La misma altura rodea a los pozos. Los dos niveles más bajos, <span class="math inline">\(E_0\)</span> y <span class="math inline">\(E_1\)</span>, quedan separados por el <strong>desdoblamiento</strong> <span class="math inline">\(\Delta E=E_1-E_0\)</span>.</p>
+<p>El código está en <code>src/doblepozo/</code>:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Módulo</th>
+<th>Qué tiene</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>modelos.py</code></td>
+<td>la grilla y el potencial</td>
+</tr>
+<tr class="even">
+<td><code>espectro.py</code></td>
+<td><code>espectro</code> (a completar) y <code>desdoblamiento</code></td>
+</tr>
+<tr class="odd">
+<td><code>evolucion.py</code></td>
+<td>Crank–Nicolson, la evolución espectral exacta, el estado localizado</td>
+</tr>
+<tr class="even">
+<td><code>analisis.py</code></td>
+<td>orden de convergencia, pendiente de <span class="math inline">\(\ln y\)</span>, instante de un extremo</td>
+</tr>
+</tbody>
+</table>
+<p>Los puntos de la grilla son los <strong>centros de las celdas</strong> que cubren <span class="math inline">\([-L,L]\)</span>: van de <span class="math inline">\(-L+dx/2\)</span> a <span class="math inline">\(L-dx/2\)</span>. Así, los bordes del potencial, que son múltiplos de <code>dx</code>, caen entre puntos; <code>doble_pozo</code> rechaza un borde que no lo sea.</p>
+<p>La condición de Dirichlet del Hamiltoniano discretizado impone <span class="math inline">\(\psi=0\)</span> un paso más allá del primer y del último centro. Por lo tanto, <code>L</code> fija la caja de celdas, pero no coincide exactamente con la posición de esos ceros. Al comparar con una solución continua deberán deducir el ancho efectivo correspondiente. Esta convención es parte del modelo numérico; <code>L</code> y <code>dx</code> son dos aproximaciones distintas y deben controlarse por separado.</p>
+</section>
+<section id="parte-1-espectro" class="level2">
+<h2 class="anchored" data-anchor-id="parte-1-espectro">Parte 1 — Espectro</h2>
+<ol type="1">
+<li>Completen <code>espectro</code> en <code>src/doblepozo/espectro.py</code>. No hace falta implementar un algoritmo de autovalores: usen <code>eigh_tridiagonal</code> y devuelvan las autofunciones normalizadas como funciones de onda.</li>
+<li>Escriban los tres tests de <code>tests/test_espectro.py</code>: la caja de ancho <span class="math inline">\(1\)</span> contra su fórmula exacta, las propiedades de las autofunciones del doble pozo, y el oscilador armónico con valores absolutos. Elijan las tolerancias y justifíquenlas en <code>lab.md</code> mediante una estimación del error esperado o un estudio de refinamiento.</li>
+<li>Comprueben que cada test falla si introducen a propósito un error en <code>espectro</code>. Un test que no detecta un <code>espectro</code> mal escrito no está controlando <code>espectro</code>. Registren en <code>lab.md</code> los errores que introdujeron y qué tests los detectaron.</li>
+</ol>
+</section>
+<section id="parte-2-auditoría" class="level2">
+<h2 class="anchored" data-anchor-id="parte-2-auditoría">Parte 2 — Auditoría</h2>
+<p>Un asistente de IA produjo un informe a partir de este repositorio. Corre, da números razonables y tiene una figura prolija. Audítenlo siguiendo <code>auditoria/README.md</code>.</p>
+<p>Escriban una entrada de <code>lab.md</code> con el formato de <a href="../../../contenidos/la-materia/03-entrega-tps.html#auditar-un-informe">auditar un informe</a>: si la conclusión vale, por qué y qué afirmación sí sostiene la evidencia.</p>
+</section>
+<section id="parte-3-primera-evolución" class="level2">
+<h2 class="anchored" data-anchor-id="parte-3-primera-evolución">Parte 3 — Primera evolución</h2>
+<ol type="1">
+<li>Corran <code>uv run python experiments/primera_evolucion.py</code>. Evoluciona con Crank–Nicolson un estado localizado en el pozo derecho e imprime el instante en que la probabilidad de ese pozo llega a su primer mínimo, junto con <span class="math inline">\(\pi/\Delta E\)</span>.</li>
+<li>Si los dos números no coinciden, averigüen <strong>por qué</strong> antes de tocar código o tolerancias. Clasifiquen el problema como de modelo, de método o de código.</li>
+<li>Completen <code>test_crank_nicolson_converge_a_la_referencia_espectral</code> en <code>tests/test_evolucion.py</code>. La referencia espectral ya está en <code>evolucion.py</code>: es exacta en el tiempo para el mismo Hamiltoniano discretizado, pero conserva el error espacial y el efecto del dominio finito.</li>
+<li>Si encontraron un defecto, el test y la corrección van en <strong>commits separados</strong>, el test primero.</li>
+</ol>
+<blockquote class="blockquote">
+<p><strong>Cambiar la tolerancia de un test para que pase no es arreglarlo.</strong> Si deciden hacerlo, justifíquenlo en <code>lab.md</code> con evidencia.</p>
+</blockquote>
+</section>
+<section id="parte-4-paquete-de-afirmación" class="level2">
+<h2 class="anchored" data-anchor-id="parte-4-paquete-de-afirmación">Parte 4 — Paquete de afirmación</h2>
+<p><strong>Pregunta:</strong> ¿cuánto tarda la partícula en pasar de un pozo al otro, cómo depende ese tiempo de la separación <span class="math inline">\(s\)</span> y cuánta confianza merece el número?</p>
+<p>“Pasar” tiene que definirse con un observable. Una opción: el instante en que la probabilidad de encontrar la partícula en <span class="math inline">\(x&gt;0\)</span> llega a su primer mínimo.</p>
+<ol type="1">
+<li><strong>Antes de ejecutar <code>experiments/doble_pozo.py</code> o hacer los barridos de esta parte</strong>, completen <code>question.md</code>: la pregunta precisa, el modelo y sus supuestos, las predicciones y los criterios de aceptación.</li>
+<li>Escriban <code>experiments/doble_pozo.py</code>, que genere en <code>results/</code> todo lo que citen. Como mínimo:
+<ul>
+<li><span class="math inline">\(\Delta E\)</span> para varias separaciones, con la pendiente de <span class="math inline">\(\ln\Delta E\)</span> contra <span class="math inline">\(s\)</span>;</li>
+<li>la convergencia de <span class="math inline">\(\Delta E\)</span> en <code>dx</code> y en <span class="math inline">\(L\)</span>, <strong>por separado</strong>;</li>
+<li>el instante de paso medido con Crank–Nicolson, comparado con la predicción y con el orden en <code>dt</code>. Guarden las tablas regenerables, al menos una figura de síntesis, los órdenes medidos y la variación que usan para decidir si cada resultado está convergido.</li>
+</ul></li>
+<li>Completen <code>lab.md</code> con las entradas del experimento y ciérrenlo con la afirmación vigente, las limitaciones y las explicaciones alternativas.</li>
+<li>Documenten en <code>ai-use.md</code> qué delegaron a la IA y cómo lo verificaron.</li>
+</ol>
+<p>Ver <a href="../../../contenidos/la-materia/03-entrega-tps.html">Paquete de afirmación</a>.</p>
+</section>
+<section id="versionar-y-entregar" class="level2">
+<h2 class="anchored" data-anchor-id="versionar-y-entregar">Versionar y entregar</h2>
+<p>Un commit por cada cambio que deja los tests en verde, con un mensaje que diga <strong>por qué</strong>. Se considera entregado el último commit subido al repositorio antes del horario límite indicado por la cátedra. Recuerden hacer <code>git push</code>: los cambios que sólo estén en su computadora no se revisan.</p>
+</section>
+<section id="qué-deberían-poder-explicar-al-terminar" class="level2">
+<h2 class="anchored" data-anchor-id="qué-deberían-poder-explicar-al-terminar">Qué deberían poder explicar al terminar</h2>
+<ul>
+<li>Por qué un Hamiltoniano discretizado necesita controles que no salgan de la misma matriz.</li>
+<li>Qué prueba y qué no prueba que la norma se conserve.</li>
+<li>Cómo se separan el error del paso temporal y el espacial con una referencia exacta en el tiempo para el mismo Hamiltoniano discretizado.</li>
+<li>Qué observable define un “tiempo de paso” y por qué el período no es ese tiempo.</li>
+</ul>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+window.document.addEventListener("DOMContentLoaded", function (event) {
+  const toggleBodyColorMode = (bsSheetEl) => {
+    const mode = bsSheetEl.getAttribute("data-mode");
+    const bodyEl = window.document.querySelector("body");
+    if (mode === "dark") {
+      bodyEl.classList.add("quarto-dark");
+      bodyEl.classList.remove("quarto-light");
+    } else {
+      bodyEl.classList.add("quarto-light");
+      bodyEl.classList.remove("quarto-dark");
+    }
+  }
+  const toggleBodyColorPrimary = () => {
+    const bsSheetEl = window.document.querySelector("link#quarto-bootstrap");
+    if (bsSheetEl) {
+      toggleBodyColorMode(bsSheetEl);
+    }
+  }
+  toggleBodyColorPrimary();  
+  const icon = "";
+  const anchorJS = new window.AnchorJS();
+  anchorJS.options = {
+    placement: 'right',
+    icon: icon
+  };
+  anchorJS.add('.anchored');
+  const isCodeAnnotation = (el) => {
+    for (const clz of el.classList) {
+      if (clz.startsWith('code-annotation-')) {                     
+        return true;
+      }
+    }
+    return false;
+  }
+  const onCopySuccess = function(e) {
+    // button target
+    const button = e.trigger;
+    // don't keep focus
+    button.blur();
+    // flash "checked"
+    button.classList.add('code-copy-button-checked');
+    var currentTitle = button.getAttribute("title");
+    button.setAttribute("title", "Copiado");
+    let tooltip;
+    if (window.bootstrap) {
+      button.setAttribute("data-bs-toggle", "tooltip");
+      button.setAttribute("data-bs-placement", "left");
+      button.setAttribute("data-bs-title", "Copiado");
+      tooltip = new bootstrap.Tooltip(button, 
+        { trigger: "manual", 
+          customClass: "code-copy-button-tooltip",
+          offset: [0, -8]});
+      tooltip.show();    
+    }
+    setTimeout(function() {
+      if (tooltip) {
+        tooltip.hide();
+        button.removeAttribute("data-bs-title");
+        button.removeAttribute("data-bs-toggle");
+        button.removeAttribute("data-bs-placement");
+      }
+      button.setAttribute("title", currentTitle);
+      button.classList.remove('code-copy-button-checked');
+    }, 1000);
+    // clear code selection
+    e.clearSelection();
+  }
+  const getTextToCopy = function(trigger) {
+      const codeEl = trigger.previousElementSibling.cloneNode(true);
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+  }
+  const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+    text: getTextToCopy
+  });
+  clipboard.on('success', onCopySuccess);
+  if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+    // For code content inside modals, clipBoardJS needs to be initialized with a container option
+    // TODO: Check when it could be a function (https://github.com/zenorocha/clipboard.js/issues/860)
+    const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+      text: getTextToCopy,
+      container: window.document.getElementById('quarto-embedded-source-code-modal')
+    });
+    clipboardModal.on('success', onCopySuccess);
+  }
+    var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+    var mailtoRegex = new RegExp(/^mailto:/);
+      var filterRegex = new RegExp("https:\/\/cursos\.colavecchia\.net\/fisica-computacional\/");
+    var isInternal = (href) => {
+        return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+    }
+    // Inspect non-navigation links and adorn them if external
+ 	var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+    for (var i=0; i<links.length; i++) {
+      const link = links[i];
+      if (!isInternal(link.href)) {
+        // undo the damage that might have been done by quarto-nav.js in the case of
+        // links that we want to consider external
+        if (link.dataset.originalHref !== undefined) {
+          link.href = link.dataset.originalHref;
+        }
+      }
+    }
+  function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+    const config = {
+      allowHTML: true,
+      maxWidth: 500,
+      delay: 100,
+      arrow: false,
+      appendTo: function(el) {
+          return el.parentElement;
+      },
+      interactive: true,
+      interactiveBorder: 10,
+      theme: 'quarto',
+      placement: 'bottom-start',
+    };
+    if (contentFn) {
+      config.content = contentFn;
+    }
+    if (onTriggerFn) {
+      config.onTrigger = onTriggerFn;
+    }
+    if (onUntriggerFn) {
+      config.onUntrigger = onUntriggerFn;
+    }
+    window.tippy(el, config); 
+  }
+  const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+  for (var i=0; i<noterefs.length; i++) {
+    const ref = noterefs[i];
+    tippyHover(ref, function() {
+      // use id or data attribute instead here
+      let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+      try { href = new URL(href).hash; } catch {}
+      const id = href.replace(/^#\/?/, "");
+      const note = window.document.getElementById(id);
+      if (note) {
+        return note.innerHTML;
+      } else {
+        return "";
+      }
+    });
+  }
+  const xrefs = window.document.querySelectorAll('a.quarto-xref');
+  const processXRef = (id, note) => {
+    // Strip column container classes
+    const stripColumnClz = (el) => {
+      el.classList.remove("page-full", "page-columns");
+      if (el.children) {
+        for (const child of el.children) {
+          stripColumnClz(child);
+        }
+      }
+    }
+    stripColumnClz(note)
+    if (id === null || id.startsWith('sec-')) {
+      // Special case sections, only their first couple elements
+      const container = document.createElement("div");
+      if (note.children && note.children.length > 2) {
+        container.appendChild(note.children[0].cloneNode(true));
+        for (let i = 1; i < note.children.length; i++) {
+          const child = note.children[i];
+          if (child.tagName === "P" && child.innerText === "") {
+            continue;
+          } else {
+            container.appendChild(child.cloneNode(true));
+            break;
+          }
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(container);
+        }
+        return container.innerHTML
+      } else {
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        return note.innerHTML;
+      }
+    } else {
+      // Remove any anchor links if they are present
+      const anchorLink = note.querySelector('a.anchorjs-link');
+      if (anchorLink) {
+        anchorLink.remove();
+      }
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(note);
+      }
+      // TODO in 1.5, we should make sure this works without a callout special case
+      if (note.classList.contains("callout")) {
+        return note.outerHTML;
+      } else {
+        return note.innerHTML;
+      }
+    }
+  }
+  for (var i=0; i<xrefs.length; i++) {
+    const xref = xrefs[i];
+    tippyHover(xref, undefined, function(instance) {
+      instance.disable();
+      let url = xref.getAttribute('href');
+      let hash = undefined; 
+      if (url.startsWith('#')) {
+        hash = url;
+      } else {
+        try { hash = new URL(url).hash; } catch {}
+      }
+      if (hash) {
+        const id = hash.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note !== null) {
+          try {
+            const html = processXRef(id, note.cloneNode(true));
+            instance.setContent(html);
+          } finally {
+            instance.enable();
+            instance.show();
+          }
+        } else {
+          // See if we can fetch this
+          fetch(url.split('#')[0])
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.getElementById(id);
+            if (note !== null) {
+              const html = processXRef(id, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      } else {
+        // See if we can fetch a full url (with no hash to target)
+        // This is a special case and we should probably do some content thinning / targeting
+        fetch(url)
+        .then(res => res.text())
+        .then(html => {
+          const parser = new DOMParser();
+          const htmlDoc = parser.parseFromString(html, "text/html");
+          const note = htmlDoc.querySelector('main.content');
+          if (note !== null) {
+            // This should only happen for chapter cross references
+            // (since there is no id in the URL)
+            // remove the first header
+            if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+              note.children[0].remove();
+            }
+            const html = processXRef(null, note);
+            instance.setContent(html);
+          } 
+        }).finally(() => {
+          instance.enable();
+          instance.show();
+        });
+      }
+    }, function(instance) {
+    });
+  }
+      let selectedAnnoteEl;
+      const selectorForAnnotation = ( cell, annotation) => {
+        let cellAttr = 'data-code-cell="' + cell + '"';
+        let lineAttr = 'data-code-annotation="' +  annotation + '"';
+        const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+        return selector;
+      }
+      const selectCodeLines = (annoteEl) => {
+        const doc = window.document;
+        const targetCell = annoteEl.getAttribute("data-target-cell");
+        const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+        const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+        const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+        const lineIds = lines.map((line) => {
+          return targetCell + "-" + line;
+        })
+        let top = null;
+        let height = null;
+        let parent = null;
+        if (lineIds.length > 0) {
+            //compute the position of the single el (top and bottom and make a div)
+            const el = window.document.getElementById(lineIds[0]);
+            top = el.offsetTop;
+            height = el.offsetHeight;
+            parent = el.parentElement.parentElement;
+          if (lineIds.length > 1) {
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+            height = bottom - top;
+          }
+          if (top !== null && height !== null && parent !== null) {
+            // cook up a div (if necessary) and position it 
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            div.style.top = top - 2 + "px";
+            div.style.height = height + 4 + "px";
+            div.style.left = 0;
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            gutterDiv.style.top = top - 2 + "px";
+            gutterDiv.style.height = height + 4 + "px";
+          }
+          selectedAnnoteEl = annoteEl;
+        }
+      };
+      const unselectCodeLines = () => {
+        const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+        elementsIds.forEach((elId) => {
+          const div = window.document.getElementById(elId);
+          if (div) {
+            div.remove();
+          }
+        });
+        selectedAnnoteEl = undefined;
+      };
+        // Handle positioning of the toggle
+    window.addEventListener(
+      "resize",
+      throttle(() => {
+        elRect = undefined;
+        if (selectedAnnoteEl) {
+          selectCodeLines(selectedAnnoteEl);
+        }
+      }, 10)
+    );
+    function throttle(fn, ms) {
+    let throttle = false;
+    let timer;
+      return (...args) => {
+        if(!throttle) { // first call gets through
+            fn.apply(this, args);
+            throttle = true;
+        } else { // all the others get throttled
+            if(timer) clearTimeout(timer); // cancel #2
+            timer = setTimeout(() => {
+              fn.apply(this, args);
+              timer = throttle = false;
+            }, ms);
+        }
+      };
+    }
+      // Attach click handler to the DT
+      const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+      for (const annoteDlNode of annoteDls) {
+        annoteDlNode.addEventListener('click', (event) => {
+          const clickedEl = event.target;
+          if (clickedEl !== selectedAnnoteEl) {
+            unselectCodeLines();
+            const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+            if (activeEl) {
+              activeEl.classList.remove('code-annotation-active');
+            }
+            selectCodeLines(clickedEl);
+            clickedEl.classList.add('code-annotation-active');
+          } else {
+            // Unselect the line
+            unselectCodeLines();
+            clickedEl.classList.remove('code-annotation-active');
+          }
+        });
+      }
+  const findCites = (el) => {
+    const parentEl = el.parentElement;
+    if (parentEl) {
+      const cites = parentEl.dataset.cites;
+      if (cites) {
+        return {
+          el,
+          cites: cites.split(' ')
+        };
+      } else {
+        return findCites(el.parentElement)
+      }
+    } else {
+      return undefined;
+    }
+  };
+  var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+  for (var i=0; i<bibliorefs.length; i++) {
+    const ref = bibliorefs[i];
+    const citeInfo = findCites(ref);
+    if (citeInfo) {
+      tippyHover(citeInfo.el, function() {
+        var popup = window.document.createElement('div');
+        citeInfo.cites.forEach(function(cite) {
+          var citeDiv = window.document.createElement('div');
+          citeDiv.classList.add('hanging-indent');
+          citeDiv.classList.add('csl-entry');
+          var biblioDiv = window.document.getElementById('ref-' + cite);
+          if (biblioDiv) {
+            citeDiv.innerHTML = biblioDiv.innerHTML;
+          }
+          popup.appendChild(citeDiv);
+        });
+        return popup.innerHTML;
+      });
+    }
+  }
+});
+</script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../../../contenidos/TPs/06-incendios/index.html" class="pagination-link" aria-label="Incendios en una grilla">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Incendios en una grilla</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>Física Computacional · Instituto Balseiro · 2026</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/fcolavecchia/fisica-computacional-ib/blob/2026/contenidos/TPs/07-doble-pozo/index.md" class="toc-action"><i class="bi bi-github"></i>Ver el código</a></li><li><a href="https://github.com/fcolavecchia/fisica-computacional-ib/issues/new" class="toc-action"><i class="bi empty"></i>Informar de un problema</a></li></ul></div></div>
+    <div class="nav-footer-right">
+      <ul class="footer-items list-unstyled">
+    <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/fcolavecchia/fisica-computacional-ib">
+      <i class="bi bi-github" role="img">
+</i> 
+    </a>
+  </li>  
+</ul>
+    </div>
+  </div>
+</footer>
+<script>
+document.querySelectorAll('a[href$=".ipynb"]:not([href^="http"])')
+  .forEach(a => a.setAttribute("download", ""));
+</script>
+
+
+
+
+</body></html>

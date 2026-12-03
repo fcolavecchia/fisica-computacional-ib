@@ -1,0 +1,1009 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es" xml:lang="es"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.5.57">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Colapso frío y gravedad aproximada – Física Computacional</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../../">
+<link href="../../../contenidos/TPs/05-dinamica-molecular/index.html" rel="next">
+<link href="../../../contenidos/TPs/03-dispersion/index.html" rel="prev">
+<script src="../../../site_libs/quarto-html/quarto.js"></script>
+<script src="../../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../../site_libs/quarto-html/quarto-syntax-highlighting.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../../site_libs/bootstrap/bootstrap.min.css" rel="stylesheet" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Sin resultados",
+    "search-matching-documents-text": "documentos encontrados",
+    "search-copy-link-title": "Copiar el enlace en la búsqueda",
+    "search-hide-matches-text": "Ocultar resultados adicionales",
+    "search-more-match-text": "resultado adicional en este documento",
+    "search-more-matches-text": "resultados adicionales en este documento",
+    "search-clear-button-title": "Borrar",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancelar",
+    "search-submit-button-title": "Enviar",
+    "search-label": "Buscar"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN") {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-sidebar docked nav-fixed">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../../index.html">
+    <span class="navbar-title">Física Computacional</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Buscar"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Navegación de palanca" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../../index.html"> 
+<span class="menu-text">Inicio</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/fcolavecchia/fisica-computacional-ib"> <i class="bi bi-github" role="img" aria-label="Repositorio en GitHub">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../../contenidos/TPs/index.html">Trabajos prácticos</a></li><li class="breadcrumb-item"><a href="../../../contenidos/TPs/04-colapso/index.html">Colapso frío y gravedad aproximada</a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../../contenidos/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">La materia</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false" aria-label="Alternar sección">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../contenidos/la-materia/01-organizacion.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Organización</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../contenidos/la-materia/02-trabajo-con-ia.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Trabajo con IA</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../contenidos/la-materia/03-entrega-tps.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Paquete de afirmación</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../contenidos/la-materia/04-evaluacion.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Evaluación</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../contenidos/la-materia/05-grupos-y-revision.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Grupos y presentaciones</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../contenidos/la-materia/06-instalacion.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Instalación</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../contenidos/la-materia/07-modelos.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Modelos de IA en VS Code</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../contenidos/la-materia/08-merge-how-to.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Cómo trabajar en grupo y resolver un merge</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="false">
+ <span class="menu-text">Clases</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="false" aria-label="Alternar sección">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../contenidos/clases/00-1-apertura-navier-stokes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">De Newton a Navier–Stokes a IA</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../contenidos/clases/00-2-euler.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">De Newton al método de Euler</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../contenidos/clases/01-1-implicitos.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Euler implícito: calcular el estado siguiente</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../contenidos/clases/02-1-integradores.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Orden, estabilidad y estructura</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../contenidos/clases/03-1-colisiones.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Colisiones y dispersión de Rutherford</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../contenidos/clases/04-1-n-cuerpos.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Tres cuerpos, caos y N cuerpos gravitatorios</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../contenidos/clases/05-1-dinamica-molecular.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Dinámica molecular</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../contenidos/clases/06-1-monte-carlo.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Monte Carlo y Metropolis</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../contenidos/clases/07-1-markov-agentes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Cadenas de Markov y modelos de agentes</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../contenidos/clases/08-1-difusion.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Ecuación de difusión y FTCS</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../contenidos/clases/09-1-reaccion-difusion.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Reacción-difusión en dos dimensiones</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../contenidos/clases/10-1-schrodinger-estacionaria.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Schrödinger independiente del tiempo</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../contenidos/clases/11-1-schrodinger-temporal.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Schrödinger dependiente del tiempo y colisiones cuánticas</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../contenidos/clases/anexo-punto-flotante.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Punto flotante: los números que la computadora puede escribir</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../../contenidos/TPs/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Trabajos prácticos</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Alternar sección">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../contenidos/TPs/00-euler/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Euler y tiro oblicuo</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../contenidos/TPs/01-oscilador/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Oscilador con los dos Euler</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../contenidos/TPs/02-oscilador-recargado/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Oscilador recargado</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../contenidos/TPs/03-dispersion/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Dispersión</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../contenidos/TPs/04-colapso/index.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Colapso frío y gravedad aproximada</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../contenidos/TPs/05-dinamica-molecular/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Dinámica molecular y Metropolis</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../contenidos/TPs/06-incendios/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Incendios en una grilla</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../contenidos/TPs/07-doble-pozo/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Doble pozo</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">En esta página</h2>
+   
+  <ul>
+  <li><a href="#el-problema" id="toc-el-problema" class="nav-link active" data-scroll-target="#el-problema">El problema</a>
+  <ul class="collapse">
+  <li><a href="#la-referencia-el-colapso-de-una-esfera-continua" id="toc-la-referencia-el-colapso-de-una-esfera-continua" class="nav-link" data-scroll-target="#la-referencia-el-colapso-de-una-esfera-continua">La referencia: el colapso de una esfera continua</a></li>
+  <li><a href="#observables" id="toc-observables" class="nav-link" data-scroll-target="#observables">Observables</a></li>
+  <li><a href="#métodos" id="toc-métodos" class="nav-link" data-scroll-target="#métodos">Métodos</a></li>
+  </ul></li>
+  <li><a href="#cómo-trabajar" id="toc-cómo-trabajar" class="nav-link" data-scroll-target="#cómo-trabajar">Cómo trabajar</a></li>
+  <li><a href="#parte-1-la-referencia" id="toc-parte-1-la-referencia" class="nav-link" data-scroll-target="#parte-1-la-referencia">Parte 1 — La referencia</a></li>
+  <li><a href="#parte-2-cáscaras-esféricas" id="toc-parte-2-cáscaras-esféricas" class="nav-link" data-scroll-target="#parte-2-cáscaras-esféricas">Parte 2 — Cáscaras esféricas</a></li>
+  <li><a href="#parte-3-malla" id="toc-parte-3-malla" class="nav-link" data-scroll-target="#parte-3-malla">Parte 3 — Malla</a></li>
+  <li><a href="#parte-4-auditoría" id="toc-parte-4-auditoría" class="nav-link" data-scroll-target="#parte-4-auditoría">Parte 4 — Auditoría</a></li>
+  <li><a href="#cierre-la-afirmación" id="toc-cierre-la-afirmación" class="nav-link" data-scroll-target="#cierre-la-afirmación">Cierre — La afirmación</a></li>
+  <li><a href="#versionar-y-entregar" id="toc-versionar-y-entregar" class="nav-link" data-scroll-target="#versionar-y-entregar">Versionar y entregar</a></li>
+  <li><a href="#qué-deberían-poder-explicar-al-terminar" id="toc-qué-deberían-poder-explicar-al-terminar" class="nav-link" data-scroll-target="#qué-deberían-poder-explicar-al-terminar">Qué deberían poder explicar al terminar</a></li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.com/fcolavecchia/fisica-computacional-ib/blob/2026/contenidos/TPs/04-colapso/index.md" class="toc-action"><i class="bi bi-github"></i>Ver el código</a></li><li><a href="https://github.com/fcolavecchia/fisica-computacional-ib/issues/new" class="toc-action"><i class="bi empty"></i>Informar de un problema</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../../contenidos/TPs/index.html">Trabajos prácticos</a></li><li class="breadcrumb-item"><a href="../../../contenidos/TPs/04-colapso/index.html">Colapso frío y gravedad aproximada</a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title">Colapso frío y gravedad aproximada</h1>
+<p class="subtitle lead">Trabajo práctico 04</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>Este práctico continúa la sección de N cuerpos de la clase <a href="../../../contenidos/clases/04-1-n-cuerpos.html">Tres cuerpos, caos y N cuerpos gravitatorios</a>. Es grupal y <strong>con entrega</strong>. La pregunta es: <strong>¿cuánto podemos aproximar la gravedad de muchos cuerpos sin cambiar lo que medimos?</strong></p>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Repositorio
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>La cátedra les enviará el enlace a su repositorio privado de grupo. Acepten la invitación de GitHub y clónenlo desde ese enlace. Todas las personas del grupo y el equipo docente trabajan sobre el mismo repositorio; no creen una copia desde un template.</p>
+</div>
+</div>
+<section id="el-problema" class="level2">
+<h2 class="anchored" data-anchor-id="el-problema">El problema</h2>
+<p>Usamos unidades con <span class="math inline">\(G=M=R=1\)</span>. Una esfera uniforme de <span class="math inline">\(N\)</span> partículas, de masa total <span class="math inline">\(M\)</span> y radio <span class="math inline">\(R\)</span>, empieza en reposo y colapsa por su propia gravedad. La simulamos con cada método y comparamos el resultado con una referencia exacta.</p>
+<section id="la-referencia-el-colapso-de-una-esfera-continua" class="level3">
+<h3 class="anchored" data-anchor-id="la-referencia-el-colapso-de-una-esfera-continua">La referencia: el colapso de una esfera continua</h3>
+<p>La simulación no tiene solución exacta. La que tiene solución es una versión idealizada del mismo sistema: una <strong>esfera continua</strong>, con la misma densidad uniforme, pero hecha de un medio continuo en lugar de partículas, y sin suavizado. Lo que se resuelve ahí es <strong>cómo cambia con el tiempo el radio de cada cáscara delgada de esa esfera</strong>.</p>
+<p>Tomemos la cáscara que empieza en el radio <span class="math inline">\(r_0\)</span>, y llamemos <span class="math inline">\(r(t)\)</span> a su radio en el instante <span class="math inline">\(t\)</span>. Por el teorema de la cáscara esférica (<em>shell theorem</em>), que se deduce de la ley de Gauss para la gravedad, la cáscara siente sólo la masa que tiene adentro, como si estuviera toda en el centro: <span class="math inline">\(M(&lt;r_0)=M\,(r_0/R)^3\)</span>. Esa masa no cambia mientras ninguna otra cáscara la cruce. Entonces <span class="math inline">\(r(t)\)</span> cumple la ecuación de una caída libre radial desde el reposo,</p>
+<p><span class="math display">\[
+\ddot r=-\frac{G\,M(&lt;r_0)}{r^2},\qquad r(0)=r_0,\qquad \dot r(0)=0 .
+\]</span></p>
+<p>La solución no se puede escribir como una función explícita <span class="math inline">\(r(t)\)</span>, pero sí en forma paramétrica:</p>
+<p><span class="math display">\[
+\frac{r}{r_0}=\cos^2\eta,\qquad
+\frac{t}{t_{ff}}=\frac2\pi\left(\eta+\sin\eta\cos\eta\right),\qquad
+0\le\eta\le\frac\pi2 .
+\]</span></p>
+<p>El parámetro <span class="math inline">\(\eta\)</span> no tiene otro significado: va de <span class="math inline">\(0\)</span>, al comienzo, a <span class="math inline">\(\pi/2\)</span>, cuando la cáscara llega al centro. Para un <span class="math inline">\(t\)</span> dado se obtiene <span class="math inline">\(\eta\)</span> de la segunda ecuación y <span class="math inline">\(r\)</span> de la primera; lo hace <code>radio_homologo</code>. La curva <span class="math inline">\(r(t)\)</span> es un arco de cicloide.</p>
+<p>Dos consecuencias:</p>
+<ul>
+<li><span class="math inline">\(M(&lt;r_0)/r_0^3\)</span> es igual para todas las cáscaras, así que todas siguen la <strong>misma</strong> curva <span class="math inline">\(r/r_0\)</span>: la esfera se achica sin dejar de ser uniforme, y ninguna cáscara alcanza a otra.</li>
+<li>Todas llegan juntas al centro en el <strong>tiempo de caída libre</strong>, <span class="math display">\[
+t_{ff}=\frac\pi2\sqrt{\frac{R^3}{2GM}} .
+\]</span> Ahí la solución deja de valer. En la simulación, después de <span class="math inline">\(t_{ff}\)</span> las cáscaras se cruzan y el sistema se relaja hacia un equilibrio.</li>
+</ul>
+<p>Además, el campo gravitatorio de la esfera continua en el instante inicial es</p>
+<p><span class="math display">\[
+\mathbf g(\mathbf r)=\begin{cases}
+-GM\,\mathbf r/R^3 &amp; r&lt;R,\\
+-GM\,\mathbf r/r^3 &amp; r\ge R .
+\end{cases}
+\]</span></p>
+<p>Lo calcula <code>campo_esfera_uniforme</code>, y es la referencia de las partes 2 y 3.</p>
+</section>
+<section id="observables" class="level3">
+<h3 class="anchored" data-anchor-id="observables">Observables</h3>
+<ul>
+<li><strong>Radios lagrangianos.</strong> En cada instante, el radio de la esfera centrada en el centro de masa que contiene una fracción fija de la masa: 10 %, 50 % y 90 %. Los calcula <code>radios_lagrangianos</code>. No siguen a partículas fijas: si las partículas se reordenan, la esfera que contiene esa fracción incluye a otras. En la esfera continua, como las cáscaras no se cruzan, el radio lagrangiano de cada fracción es el radio de una misma cáscara: hasta <span class="math inline">\(t_{ff}\)</span>, dividido por su valor inicial, tiene que seguir la curva <span class="math inline">\(r/r_0\)</span> de arriba. Esa es la comparación de la parte 1.</li>
+<li><strong>Energías.</strong> La cinética, <span class="math inline">\(K=\sum_i\frac12m_iv_i^2\)</span>, y la potencial, <span class="math display">\[
+W=-\sum_{i&lt;j}\frac{m_im_j}{\sqrt{r_{ij}^2+\varepsilon^2}},
+\]</span> con el mismo suavizado <span class="math inline">\(\varepsilon\)</span> que la fuerza. Las calculan <code>energia_cinetica</code> y <code>potencial_directo</code>. La energía total <span class="math inline">\(E=K+W\)</span> se conserva, y su variación relativa controla la integración.</li>
+<li><strong>Cociente del virial, <span class="math inline">\(2K/|W|\)</span>.</strong> Para partículas que interactúan con fuerzas <span class="math inline">\(1/r^2\)</span>, el teorema del virial dice que, si las posiciones y las velocidades se mantienen acotadas, los promedios temporales cumplen <span class="math inline">\(2\langle K\rangle+\langle W\rangle=0\)</span>: el cociente vale uno. La esfera empieza en reposo, con <span class="math inline">\(2K/|W|=0\)</span>; cómo evoluciona el cociente dice si el sistema llega a un equilibrio.</li>
+</ul>
+</section>
+<section id="métodos" class="level3">
+<h3 class="anchored" data-anchor-id="métodos">Métodos</h3>
+<p>La suma directa cuesta <span class="math inline">\(N^2\)</span>. Probamos dos alternativas de la tabla de la clase 04:</p>
+<ul>
+<li><strong>cáscaras esféricas</strong>: por el teorema de la cáscara esférica, cada partícula siente sólo la masa más cerca del centro que ella, como si estuviera toda en el centro. No hay que elegir un espesor: cada partícula hace de cáscara delgada de su propio radio, y la masa interior se cuenta partícula por partícula. Costo <span class="math inline">\(N\log N\)</span>;</li>
+<li><strong>malla</strong>: la masa se reparte en una grilla, el potencial se calcula con transformadas de Fourier y la fuerza se interpola a las partículas. Costo <span class="math inline">\(N+N_c\log N_c\)</span> para <span class="math inline">\(N_c\)</span> celdas.</li>
+</ul>
+</section>
+</section>
+<section id="cómo-trabajar" class="level2">
+<h2 class="anchored" data-anchor-id="cómo-trabajar">Cómo trabajar</h2>
+<p>Las preguntas de cada parte no se contestan sueltas: siguen el ciclo del <a href="../../../contenidos/la-materia/03-entrega-tps.html">paquete de afirmación</a>.</p>
+<ul>
+<li>Lo marcado <strong>Antes de correr</strong> va a <code>question.md</code> antes de ejecutar el experimento, con fecha y commit: qué esperan, por qué, y qué resultado les haría aceptarlo o rechazarlo. Si después cambian de idea, agregan una sección nueva; no reescriben la anterior.</li>
+<li>Las demás preguntas se contestan en <code>lab.md</code>, con una entrada por experimento: qué esperaban, qué corrieron, qué vieron y cómo lo interpretan.</li>
+<li>Al final, <code>lab.md</code> cierra con la afirmación sobre la pregunta del práctico.</li>
+<li>Todo el azar sale de un generador con <strong>semilla fija</strong>, declarada en el código, así cualquiera que corra el script obtiene los mismos números. Si cambian la semilla, por ejemplo para ver cuánto varía un resultado entre realizaciones, lo anotan en <code>lab.md</code> junto con las semillas que usaron.</li>
+</ul>
+</section>
+<section id="parte-1-la-referencia" class="level2">
+<h2 class="anchored" data-anchor-id="parte-1-la-referencia">Parte 1 — La referencia</h2>
+<ol type="1">
+<li>Completen <code>esfera_fria</code> en <code>src/colapso/condiciones.py</code>: <span class="math inline">\(N\)</span> partículas de igual masa, distribuidas de manera uniforme en la esfera de radio 1 y en reposo. ¿Cómo sortean la dirección y el radio para que la densidad sea uniforme?</li>
+<li><strong>Antes de correr:</strong> ¿qué diferencia esperan entre la masa encerrada de <span class="math inline">\(N\)</span> partículas y la de la esfera continua, y cuál les haría rechazar el sorteo? Después completen <code>masa_encerrada</code> en <code>experiments/inicial.py</code> y córranlo con <code>uv run python experiments/inicial.py</code>. El script compara la fracción de la masa encerrada de sus partículas con la de la esfera continua.</li>
+<li><strong>Antes de correr:</strong> ¿hasta cuándo esperan que los radios lagrangianos sigan la solución exacta, y qué esperan del cociente <span class="math inline">\(2K/|W|\)</span> después del colapso? Después corran <code>uv run python experiments/directa.py</code> con 1000 partículas.</li>
+<li>En <code>lab.md</code>: ¿hasta cuándo siguen los radios lagrangianos la solución exacta? ¿A qué valor tiende <span class="math inline">\(2K/|W|\)</span>? ¿Por qué no exactamente a uno? Miren qué pasa con el 90 % de la masa.</li>
+</ol>
+</section>
+<section id="parte-2-cáscaras-esféricas" class="level2">
+<h2 class="anchored" data-anchor-id="parte-2-cáscaras-esféricas">Parte 2 — Cáscaras esféricas</h2>
+<ol type="1">
+<li>Completen <code>aceleracion_capas</code> en <code>src/colapso/fuerzas.py</code>: con <code>np.argsort</code> y <code>np.cumsum</code> no hace falta ningún bucle.</li>
+<li><strong>Antes de escribirlo</strong>, justifiquen en <code>question.md</code> la tolerancia de <code>test_capas_reproducen_el_campo_de_la_esfera_uniforme</code> con un argumento de muestreo: ¿cuánto esperan que difiera una esfera de <span class="math inline">\(N\)</span> partículas de la continua? Después completen el test en <code>tests/test_fuerzas.py</code>. Una tolerancia elegida para que el test pase no es un control.</li>
+</ol>
+</section>
+<section id="parte-3-malla" class="level2">
+<h2 class="anchored" data-anchor-id="parte-3-malla">Parte 3 — Malla</h2>
+<ol type="1">
+<li>Completen <code>asignar_cic</code> y <code>test_cic_conserva_la_masa_y_reparte_por_volumen</code>.</li>
+<li><strong>Antes de correr:</strong> ¿qué método esperan que se acerque más al campo de la esfera continua: suma directa, cáscaras o malla? Después corran <code>uv run python experiments/malla.py</code>. El script compara la aceleración de cada método con el campo de la <strong>esfera continua</strong>, no con la suma directa. En <code>lab.md</code>: ¿por qué la suma directa tiene el error más grande? ¿Por qué hay un tamaño de celda óptimo y de qué depende?</li>
+<li><strong>Antes de correr:</strong> ¿qué esperan de las cáscaras y de la malla antes y después de <span class="math inline">\(t_{ff}\)</span>? Después corran <code>uv run python experiments/capas.py</code>, que repite el colapso con cáscaras y con malla; la malla, por su costo, sólo hasta <span class="math inline">\(1.5\,t_{ff}\)</span>. En <code>lab.md</code>: ¿qué método reproduce mejor qué parte del colapso? ¿Qué física deja afuera cada uno?</li>
+</ol>
+</section>
+<section id="parte-4-auditoría" class="level2">
+<h2 class="anchored" data-anchor-id="parte-4-auditoría">Parte 4 — Auditoría</h2>
+<p>Las cáscaras son, por lejos, el método más barato. Un asistente de IA las usó para una nube que <strong>no</strong> es esférica: un elipsoide uniforme frío, de semiejes 1, 0.9 y 0.8, apenas achatado. Produjo tres informes, en <code>auditoria/</code>, y los tres concluyen que la aproximación vale. Audítenlos siguiendo <code>auditoria/README.md</code>.</p>
+<p>Cada informe es un experimento: escriban una entrada de <code>lab.md</code> por informe, con el formato de <a href="../../../contenidos/la-materia/03-entrega-tps.html#auditar-un-informe">auditar un informe</a>. La entrada dice si la conclusión vale y, si no, <strong>hasta cuándo y para qué observable</strong> vale la aproximación de cáscaras, con la evidencia de un control independiente. Las herramientas de las partes 1 a 3 alcanzan; el README de la auditoría lista las que se agregan para la nube y cuánto tarda cada corrida.</p>
+</section>
+<section id="cierre-la-afirmación" class="level2">
+<h2 class="anchored" data-anchor-id="cierre-la-afirmación">Cierre — La afirmación</h2>
+<p>Con la evidencia de las partes 1 a 4, cierren <code>lab.md</code> con la afirmación sobre la pregunta del práctico: <strong>¿cuánto podemos aproximar la gravedad de muchos cuerpos sin cambiar lo que medimos?</strong> Para cada método: qué observable reproduce, hasta cuándo, con qué evidencia y qué deja afuera. Usen la forma de la materia,</p>
+<blockquote class="blockquote">
+<p>Con la evidencia disponible podemos afirmar <strong>X</strong>, siempre que se cumplan <strong>A</strong> y <strong>B</strong>. Todavía no sabemos <strong>C</strong> y el siguiente experimento debería distinguir <strong>D</strong> de <strong>E</strong>.</p>
+</blockquote>
+<p>y agreguen las limitaciones y las explicaciones alternativas que siguen siendo compatibles con los datos.</p>
+</section>
+<section id="versionar-y-entregar" class="level2">
+<h2 class="anchored" data-anchor-id="versionar-y-entregar">Versionar y entregar</h2>
+<p>Un commit por cada cambio que deja los tests en verde, con un mensaje que diga <strong>por qué</strong>. Se entrega el <strong>jueves 12 de noviembre</strong>, al comienzo de la práctica de la clase 07, con un tag sobre el último commit. La entrega es el paquete de afirmación: <code>question.md</code>, <code>lab.md</code> y <code>ai-use.md</code>, con lo que delegaron a la IA y cómo lo verificaron. Ver <a href="../../../contenidos/la-materia/03-entrega-tps.html">Paquete de afirmación</a>.</p>
+</section>
+<section id="qué-deberían-poder-explicar-al-terminar" class="level2">
+<h2 class="anchored" data-anchor-id="qué-deberían-poder-explicar-al-terminar">Qué deberían poder explicar al terminar</h2>
+<ul>
+<li>Qué aproximación hace cada método y qué observable deja de representar.</li>
+<li>Por qué la suma directa, que calcula exactamente la fuerza entre cada par de partículas, tampoco da el campo de la esfera continua, y qué le agrega que la esfera continua no tiene.</li>
+<li>Qué fija el suavizado y qué escala física deja de resolver.</li>
+<li>Por qué una aproximación que vale al principio puede dejar de valer durante la evolución, y cómo se detecta.</li>
+</ul>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+window.document.addEventListener("DOMContentLoaded", function (event) {
+  const toggleBodyColorMode = (bsSheetEl) => {
+    const mode = bsSheetEl.getAttribute("data-mode");
+    const bodyEl = window.document.querySelector("body");
+    if (mode === "dark") {
+      bodyEl.classList.add("quarto-dark");
+      bodyEl.classList.remove("quarto-light");
+    } else {
+      bodyEl.classList.add("quarto-light");
+      bodyEl.classList.remove("quarto-dark");
+    }
+  }
+  const toggleBodyColorPrimary = () => {
+    const bsSheetEl = window.document.querySelector("link#quarto-bootstrap");
+    if (bsSheetEl) {
+      toggleBodyColorMode(bsSheetEl);
+    }
+  }
+  toggleBodyColorPrimary();  
+  const icon = "";
+  const anchorJS = new window.AnchorJS();
+  anchorJS.options = {
+    placement: 'right',
+    icon: icon
+  };
+  anchorJS.add('.anchored');
+  const isCodeAnnotation = (el) => {
+    for (const clz of el.classList) {
+      if (clz.startsWith('code-annotation-')) {                     
+        return true;
+      }
+    }
+    return false;
+  }
+  const onCopySuccess = function(e) {
+    // button target
+    const button = e.trigger;
+    // don't keep focus
+    button.blur();
+    // flash "checked"
+    button.classList.add('code-copy-button-checked');
+    var currentTitle = button.getAttribute("title");
+    button.setAttribute("title", "Copiado");
+    let tooltip;
+    if (window.bootstrap) {
+      button.setAttribute("data-bs-toggle", "tooltip");
+      button.setAttribute("data-bs-placement", "left");
+      button.setAttribute("data-bs-title", "Copiado");
+      tooltip = new bootstrap.Tooltip(button, 
+        { trigger: "manual", 
+          customClass: "code-copy-button-tooltip",
+          offset: [0, -8]});
+      tooltip.show();    
+    }
+    setTimeout(function() {
+      if (tooltip) {
+        tooltip.hide();
+        button.removeAttribute("data-bs-title");
+        button.removeAttribute("data-bs-toggle");
+        button.removeAttribute("data-bs-placement");
+      }
+      button.setAttribute("title", currentTitle);
+      button.classList.remove('code-copy-button-checked');
+    }, 1000);
+    // clear code selection
+    e.clearSelection();
+  }
+  const getTextToCopy = function(trigger) {
+      const codeEl = trigger.previousElementSibling.cloneNode(true);
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+  }
+  const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+    text: getTextToCopy
+  });
+  clipboard.on('success', onCopySuccess);
+  if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+    // For code content inside modals, clipBoardJS needs to be initialized with a container option
+    // TODO: Check when it could be a function (https://github.com/zenorocha/clipboard.js/issues/860)
+    const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+      text: getTextToCopy,
+      container: window.document.getElementById('quarto-embedded-source-code-modal')
+    });
+    clipboardModal.on('success', onCopySuccess);
+  }
+    var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+    var mailtoRegex = new RegExp(/^mailto:/);
+      var filterRegex = new RegExp("https:\/\/cursos\.colavecchia\.net\/fisica-computacional\/");
+    var isInternal = (href) => {
+        return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+    }
+    // Inspect non-navigation links and adorn them if external
+ 	var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+    for (var i=0; i<links.length; i++) {
+      const link = links[i];
+      if (!isInternal(link.href)) {
+        // undo the damage that might have been done by quarto-nav.js in the case of
+        // links that we want to consider external
+        if (link.dataset.originalHref !== undefined) {
+          link.href = link.dataset.originalHref;
+        }
+      }
+    }
+  function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+    const config = {
+      allowHTML: true,
+      maxWidth: 500,
+      delay: 100,
+      arrow: false,
+      appendTo: function(el) {
+          return el.parentElement;
+      },
+      interactive: true,
+      interactiveBorder: 10,
+      theme: 'quarto',
+      placement: 'bottom-start',
+    };
+    if (contentFn) {
+      config.content = contentFn;
+    }
+    if (onTriggerFn) {
+      config.onTrigger = onTriggerFn;
+    }
+    if (onUntriggerFn) {
+      config.onUntrigger = onUntriggerFn;
+    }
+    window.tippy(el, config); 
+  }
+  const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+  for (var i=0; i<noterefs.length; i++) {
+    const ref = noterefs[i];
+    tippyHover(ref, function() {
+      // use id or data attribute instead here
+      let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+      try { href = new URL(href).hash; } catch {}
+      const id = href.replace(/^#\/?/, "");
+      const note = window.document.getElementById(id);
+      if (note) {
+        return note.innerHTML;
+      } else {
+        return "";
+      }
+    });
+  }
+  const xrefs = window.document.querySelectorAll('a.quarto-xref');
+  const processXRef = (id, note) => {
+    // Strip column container classes
+    const stripColumnClz = (el) => {
+      el.classList.remove("page-full", "page-columns");
+      if (el.children) {
+        for (const child of el.children) {
+          stripColumnClz(child);
+        }
+      }
+    }
+    stripColumnClz(note)
+    if (id === null || id.startsWith('sec-')) {
+      // Special case sections, only their first couple elements
+      const container = document.createElement("div");
+      if (note.children && note.children.length > 2) {
+        container.appendChild(note.children[0].cloneNode(true));
+        for (let i = 1; i < note.children.length; i++) {
+          const child = note.children[i];
+          if (child.tagName === "P" && child.innerText === "") {
+            continue;
+          } else {
+            container.appendChild(child.cloneNode(true));
+            break;
+          }
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(container);
+        }
+        return container.innerHTML
+      } else {
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        return note.innerHTML;
+      }
+    } else {
+      // Remove any anchor links if they are present
+      const anchorLink = note.querySelector('a.anchorjs-link');
+      if (anchorLink) {
+        anchorLink.remove();
+      }
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(note);
+      }
+      // TODO in 1.5, we should make sure this works without a callout special case
+      if (note.classList.contains("callout")) {
+        return note.outerHTML;
+      } else {
+        return note.innerHTML;
+      }
+    }
+  }
+  for (var i=0; i<xrefs.length; i++) {
+    const xref = xrefs[i];
+    tippyHover(xref, undefined, function(instance) {
+      instance.disable();
+      let url = xref.getAttribute('href');
+      let hash = undefined; 
+      if (url.startsWith('#')) {
+        hash = url;
+      } else {
+        try { hash = new URL(url).hash; } catch {}
+      }
+      if (hash) {
+        const id = hash.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note !== null) {
+          try {
+            const html = processXRef(id, note.cloneNode(true));
+            instance.setContent(html);
+          } finally {
+            instance.enable();
+            instance.show();
+          }
+        } else {
+          // See if we can fetch this
+          fetch(url.split('#')[0])
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.getElementById(id);
+            if (note !== null) {
+              const html = processXRef(id, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      } else {
+        // See if we can fetch a full url (with no hash to target)
+        // This is a special case and we should probably do some content thinning / targeting
+        fetch(url)
+        .then(res => res.text())
+        .then(html => {
+          const parser = new DOMParser();
+          const htmlDoc = parser.parseFromString(html, "text/html");
+          const note = htmlDoc.querySelector('main.content');
+          if (note !== null) {
+            // This should only happen for chapter cross references
+            // (since there is no id in the URL)
+            // remove the first header
+            if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+              note.children[0].remove();
+            }
+            const html = processXRef(null, note);
+            instance.setContent(html);
+          } 
+        }).finally(() => {
+          instance.enable();
+          instance.show();
+        });
+      }
+    }, function(instance) {
+    });
+  }
+      let selectedAnnoteEl;
+      const selectorForAnnotation = ( cell, annotation) => {
+        let cellAttr = 'data-code-cell="' + cell + '"';
+        let lineAttr = 'data-code-annotation="' +  annotation + '"';
+        const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+        return selector;
+      }
+      const selectCodeLines = (annoteEl) => {
+        const doc = window.document;
+        const targetCell = annoteEl.getAttribute("data-target-cell");
+        const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+        const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+        const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+        const lineIds = lines.map((line) => {
+          return targetCell + "-" + line;
+        })
+        let top = null;
+        let height = null;
+        let parent = null;
+        if (lineIds.length > 0) {
+            //compute the position of the single el (top and bottom and make a div)
+            const el = window.document.getElementById(lineIds[0]);
+            top = el.offsetTop;
+            height = el.offsetHeight;
+            parent = el.parentElement.parentElement;
+          if (lineIds.length > 1) {
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+            height = bottom - top;
+          }
+          if (top !== null && height !== null && parent !== null) {
+            // cook up a div (if necessary) and position it 
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            div.style.top = top - 2 + "px";
+            div.style.height = height + 4 + "px";
+            div.style.left = 0;
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            gutterDiv.style.top = top - 2 + "px";
+            gutterDiv.style.height = height + 4 + "px";
+          }
+          selectedAnnoteEl = annoteEl;
+        }
+      };
+      const unselectCodeLines = () => {
+        const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+        elementsIds.forEach((elId) => {
+          const div = window.document.getElementById(elId);
+          if (div) {
+            div.remove();
+          }
+        });
+        selectedAnnoteEl = undefined;
+      };
+        // Handle positioning of the toggle
+    window.addEventListener(
+      "resize",
+      throttle(() => {
+        elRect = undefined;
+        if (selectedAnnoteEl) {
+          selectCodeLines(selectedAnnoteEl);
+        }
+      }, 10)
+    );
+    function throttle(fn, ms) {
+    let throttle = false;
+    let timer;
+      return (...args) => {
+        if(!throttle) { // first call gets through
+            fn.apply(this, args);
+            throttle = true;
+        } else { // all the others get throttled
+            if(timer) clearTimeout(timer); // cancel #2
+            timer = setTimeout(() => {
+              fn.apply(this, args);
+              timer = throttle = false;
+            }, ms);
+        }
+      };
+    }
+      // Attach click handler to the DT
+      const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+      for (const annoteDlNode of annoteDls) {
+        annoteDlNode.addEventListener('click', (event) => {
+          const clickedEl = event.target;
+          if (clickedEl !== selectedAnnoteEl) {
+            unselectCodeLines();
+            const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+            if (activeEl) {
+              activeEl.classList.remove('code-annotation-active');
+            }
+            selectCodeLines(clickedEl);
+            clickedEl.classList.add('code-annotation-active');
+          } else {
+            // Unselect the line
+            unselectCodeLines();
+            clickedEl.classList.remove('code-annotation-active');
+          }
+        });
+      }
+  const findCites = (el) => {
+    const parentEl = el.parentElement;
+    if (parentEl) {
+      const cites = parentEl.dataset.cites;
+      if (cites) {
+        return {
+          el,
+          cites: cites.split(' ')
+        };
+      } else {
+        return findCites(el.parentElement)
+      }
+    } else {
+      return undefined;
+    }
+  };
+  var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+  for (var i=0; i<bibliorefs.length; i++) {
+    const ref = bibliorefs[i];
+    const citeInfo = findCites(ref);
+    if (citeInfo) {
+      tippyHover(citeInfo.el, function() {
+        var popup = window.document.createElement('div');
+        citeInfo.cites.forEach(function(cite) {
+          var citeDiv = window.document.createElement('div');
+          citeDiv.classList.add('hanging-indent');
+          citeDiv.classList.add('csl-entry');
+          var biblioDiv = window.document.getElementById('ref-' + cite);
+          if (biblioDiv) {
+            citeDiv.innerHTML = biblioDiv.innerHTML;
+          }
+          popup.appendChild(citeDiv);
+        });
+        return popup.innerHTML;
+      });
+    }
+  }
+});
+</script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../../../contenidos/TPs/03-dispersion/index.html" class="pagination-link" aria-label="Dispersión">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Dispersión</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../../../contenidos/TPs/05-dinamica-molecular/index.html" class="pagination-link" aria-label="Dinámica molecular y Metropolis">
+        <span class="nav-page-text">Dinámica molecular y Metropolis</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>Física Computacional · Instituto Balseiro · 2026</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/fcolavecchia/fisica-computacional-ib/blob/2026/contenidos/TPs/04-colapso/index.md" class="toc-action"><i class="bi bi-github"></i>Ver el código</a></li><li><a href="https://github.com/fcolavecchia/fisica-computacional-ib/issues/new" class="toc-action"><i class="bi empty"></i>Informar de un problema</a></li></ul></div></div>
+    <div class="nav-footer-right">
+      <ul class="footer-items list-unstyled">
+    <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/fcolavecchia/fisica-computacional-ib">
+      <i class="bi bi-github" role="img">
+</i> 
+    </a>
+  </li>  
+</ul>
+    </div>
+  </div>
+</footer>
+<script>
+document.querySelectorAll('a[href$=".ipynb"]:not([href^="http"])')
+  .forEach(a => a.setAttribute("download", ""));
+</script>
+
+
+
+
+</body></html>
